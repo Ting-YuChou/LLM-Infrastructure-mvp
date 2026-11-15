@@ -107,7 +107,9 @@ rerun() {  # the VM already has the venvs and the model
 case "${1:-start}" in
   start) start ;;
   rerun) rerun ;;
-  tail) echo "tail -n ${TAIL_LINES:-40} ${REMOTE_ROOT}/console.log" | colab console -s "${SESSION}" ;;
+  # Colab CLI 0.8 has no `colab console`, and exec waits for the busy kernel; download works mid-run.
+  tail) tmp="$(mktemp)"; colab download -s "${SESSION}" "${REMOTE_ROOT}/console.log" "${tmp}" >/dev/null &&
+    tail -n "${TAIL_LINES:-40}" "${tmp}"; rm -f "${tmp}" ;;
   fetch) fetch ;;
   stop) colab stop -s "${SESSION}" ;;
   *) echo "usage: $0 [start|rerun|tail|fetch|stop]" >&2; exit 2 ;;

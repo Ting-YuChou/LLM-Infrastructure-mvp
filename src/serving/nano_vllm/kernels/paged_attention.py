@@ -25,6 +25,8 @@ from typing import Optional
 
 import torch
 
+from .cuda_ext import max_smem_per_block
+from .device import A100_SMEM_BYTES, DEFAULT_PROFILE, SM120_PROFILE, device_profile
 from .fp8 import FP8_HALF_SCALE, fp8_dequantize_reference
 
 try:  # pragma: no cover - exercised only in CUDA/Triton environments
@@ -61,6 +63,27 @@ DECODE_CONFIGS_FP8 = (
 # Prefill: query rows x context tokens per program iteration. Within 1.3%
 # of the best config on every swept shape (1.3-1.4x over 64 x 64).
 PREFILL_CONFIG = {"block_m": 128, "block_n": 32, "num_warps": 4, "num_stages": 2}
+# Programs to launch per SM, about (decode_splits).
+DECODE_FILL = 4
+# Tiers of another GPU's profile (device.py), in the layouts above: (profile,
+# fp8 cache) -> decode tiers, profile -> the prefill config and the fill. A
+# profile without an entry takes the A100's.
+# sm120 (an RTX PRO 6000 Blackwell, 188 SMs; tune.py, run g4-s1b): half the
+# splits, i.e. the A100's counts at each batch size (one split from 64
+# sequences, which the tiers assume): 3.4% at B=64, 1-2% at 16-32. Prefill:
+# 65 against 81 us for one 1,024-token prompt, within 1% on the other shapes.
+DECODE_CONFIGS_BY_PROFILE: dict[tuple[str, bool], tuple] = {}
+PREFILL_CONFIG_BY_PROFILE: dict[str, dict] = {
+    SM120_PROFILE: {"block_m": 128, "block_n": 64, "num_warps": 8, "num_stages": 2}
+}
+DECODE_FILL_BY_PROFILE: dict[str, int] = {SM120_PROFILE: 2}
+# fp32 queries (tests and the fp32 reference; serving runs bf16) double every
+# operand tile, and the larger tiers then need 104-114 KB of shared memory
+# per block. On a device with less than the A100's 163 KB (99 KB on sm_120)
+# they take these, which fit, at every batch size.
+NARROW_DECODE_CONFIG = DECODE_CONFIGS[0][1]
+NARROW_DECODE_CONFIG_FP8 = DECODE_CONFIGS_FP8[0][1]
+NARROW_PREFILL_CONFIG = {"block_m": 64, "block_n": 32, "num_warps": 4, "num_stages": 2}
 
 if TRITON_AVAILABLE:  # pragma: no cover - depends on CUDA/Triton
     from .fp8 import fp8_decode_scaled, fp8_prescale_query
@@ -422,21 +445,50 @@ def _num_sms(device_index: int) -> int:
     return torch.cuda.get_device_properties(device_index).multi_processor_count
 
 
+def _device_index(device: torch.device) -> int:
+    return device.index if device.index is not None else torch.cuda.current_device()
+
+
+def decode_splits(batch_size: int, kv_heads: int, sm_count: int, profile: str = DEFAULT_PROFILE) -> int:
+    """Splits per sequence, a power of two: enough programs to fill the GPU
+    about four times (DECODE_FILL)."""
+    fill = DECODE_FILL_BY_PROFILE.get(profile, DECODE_FILL)
+    wanted = max(1, math.ceil(fill * sm_count / (batch_size * kv_heads)))
+    return min(MAX_DECODE_SPLITS, 1 << (wanted - 1).bit_length())
+
+
 def decode_num_splits(batch_size: int, kv_heads: int, device: torch.device) -> int:
-    """Splits per sequence: enough programs to fill the GPU about four times.
+    """decode_splits on ``device``.
 
     Depends only on the batch shape (never on context lengths), so one CUDA
     graph per batch size stays valid as sequences grow.
     """
-    device_index = device.index if device.index is not None else torch.cuda.current_device()
-    wanted = math.ceil(4 * _num_sms(device_index) / (batch_size * kv_heads))
-    return min(MAX_DECODE_SPLITS, triton.next_power_of_2(max(1, wanted)))
+    index = _device_index(device)
+    return decode_splits(batch_size, kv_heads, _num_sms(index), device_profile(index))
 
 
-def decode_config(batch_size: int, kv_fp8: bool = False) -> dict:
+def launch_env(query: torch.Tensor) -> tuple[str, bool]:
+    """(the device's profile, narrow) for a query on a CUDA device: narrow
+    when it is fp32 and the device has less shared memory per block than the
+    A100 (see NARROW_DECODE_CONFIG)."""
+    index = _device_index(query.device)
+    narrow = query.dtype == torch.float32 and max_smem_per_block(index) < A100_SMEM_BYTES
+    return device_profile(index), narrow
+
+
+def decode_config(
+    batch_size: int, kv_fp8: bool = False, profile: str = DEFAULT_PROFILE, narrow: bool = False
+) -> dict:
     """Launch settings of the Triton decode kernel for a batch size (and cache dtype)."""
-    tiers = DECODE_CONFIGS_FP8 if kv_fp8 else DECODE_CONFIGS
+    if narrow:
+        return NARROW_DECODE_CONFIG_FP8 if kv_fp8 else NARROW_DECODE_CONFIG
+    tiers = DECODE_CONFIGS_BY_PROFILE.get((profile, kv_fp8)) or (DECODE_CONFIGS_FP8 if kv_fp8 else DECODE_CONFIGS)
     return next(c for smallest, c in reversed(tiers) if batch_size >= smallest)
+
+
+def prefill_config(profile: str = DEFAULT_PROFILE, narrow: bool = False) -> dict:
+    """Launch settings of the Triton prefill kernel."""
+    return NARROW_PREFILL_CONFIG if narrow else PREFILL_CONFIG_BY_PROFILE.get(profile, PREFILL_CONFIG)
 
 
 def _gather_blocks(cache: torch.Tensor, block_table: torch.Tensor) -> torch.Tensor:
@@ -556,8 +608,8 @@ def paged_decode_attention(
     if use_triton and TRITON_AVAILABLE and query.is_cuda:  # pragma: no cover
         return _paged_decode_attention_triton(
             query, key_cache, value_cache, block_tables, context_lens, scale, num_splits,
-            config or decode_config(query.shape[0], key_scales is not None), out, key_scales,
-            value_scales,
+            config or decode_config(query.shape[0], key_scales is not None, *launch_env(query)),
+            out, key_scales, value_scales,
         )
     result = paged_decode_attention_reference(
         query, key_cache, value_cache, block_tables, context_lens, scale, key_scales, value_scales
@@ -711,7 +763,7 @@ def paged_prefill_attention(
             context_lens,
             max(query_lens_host, default=0),
             scale,
-            config or PREFILL_CONFIG,
+            config or prefill_config(*launch_env(query)),
             out,
             key_scales,
             value_scales,

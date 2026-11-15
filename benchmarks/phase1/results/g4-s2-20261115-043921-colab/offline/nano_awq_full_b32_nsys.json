@@ -1,0 +1,29 @@
+[
+  {
+    "engine": "nano_vllm",
+    "path": "paged",
+    "batch": 32,
+    "input_len": 1024,
+    "output_len": 64,
+    "prefill_s": 1.6962294740003472,
+    "decode_steps_measured": 63,
+    "decode_ms_per_step": 7.483905460294264,
+    "decode_ms_p50": 7.547730999931446,
+    "decode_tok_per_s": 4275.842361955995,
+    "decode_model_ms_per_step": 7.357222920637426,
+    "decode_engine_overhead_ms": 0.12668253965683868,
+    "load_s": 4.134940825000058,
+    "attention_backend": "triton",
+    "linear_backend": "triton",
+    "weight_quant": "awq",
+    "lm_head_quant": "none",
+    "kv_cache_dtype": "auto",
+    "w4a16_layout": "tiled",
+    "async_scheduling": true,
+    "device_profile": "sm120",
+    "cuda_graph_max_bs": 64,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "cuda_graphs": true
+  }
+]

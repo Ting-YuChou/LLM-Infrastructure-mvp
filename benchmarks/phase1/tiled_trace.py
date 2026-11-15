@@ -211,12 +211,14 @@ def trace_shape(
     import torch
 
     from src.serving.nano_vllm.kernels.w4a16 import (
-        W4A16_CONFIG,
+        _max_smem,
+        _profile,
         _sm_count,
         quantize_w4a16,
         tiled_chunk_rows,
         tiled_launch_config,
         tiled_schedule,
+        w4a16_config,
         w4a16_linear,
         w4a16_tiled_trace,
     )
@@ -229,7 +231,10 @@ def trace_shape(
         for _ in range(copies - 1)
     ]
     x = torch.randn(rows, k, device="cuda", dtype=torch.bfloat16)
-    tile_k, tile_n, grid = tiled_launch_config(rows, n, k, W4A16_CONFIG, _sm_count(x.device))
+    profile = _profile(x.device)  # the launch w4a16_linear and w4a16_tiled_trace make on this GPU
+    tile_k, tile_n, grid = tiled_launch_config(
+        rows, n, k, w4a16_config(profile), _sm_count(x.device), _max_smem(x.device), profile
+    )
     chunks, chunk_rows = tiled_chunk_rows(rows)
     schedule = tiled_schedule(n, k, tile_k, tile_n, grid, chunks)
     # Past 64 rows the launch's blocks are the chunk's schedule once per chunk of rows.

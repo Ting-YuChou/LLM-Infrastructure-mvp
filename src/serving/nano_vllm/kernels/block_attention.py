@@ -26,7 +26,8 @@ from typing import Optional
 import torch
 
 from .fp8 import FP8_HALF_SCALE
-from .paged_attention import TRITON_AVAILABLE, _fp8_operands, _gather_kv, decode_num_splits
+from .device import DEFAULT_PROFILE
+from .paged_attention import TRITON_AVAILABLE, _fp8_operands, _gather_kv, decode_num_splits, launch_env
 
 if TRITON_AVAILABLE:  # pragma: no cover - exercised only in CUDA/Triton environments
     import triton
@@ -50,6 +51,12 @@ BLOCK_CONFIGS = (  # (smallest batch, config)
     (4, {"block_n": 64, "num_warps": 4, "num_stages": 2, "block_r": 16, "splits_shift": 2}),
     (64, {"block_n": 64, "num_warps": 4, "num_stages": 2}),
 )
+# Tiers of another GPU's profile (device.py); without an entry, the A100's.
+BLOCK_CONFIGS_BY_PROFILE: dict[str, tuple] = {}
+# The most query rows per program for fp32 queries on a device with less
+# shared memory per block than the A100 (paged_attention.launch_env): a
+# 64-row program of fp32 tiles needs 112 KB, sm_120 has 99.
+NARROW_BLOCK_R = 32
 
 if TRITON_AVAILABLE:  # pragma: no cover - depends on CUDA/Triton
     from .fp8 import fp8_decode_scaled, fp8_prescale_query
@@ -281,9 +288,13 @@ if TRITON_AVAILABLE:  # pragma: no cover - depends on CUDA/Triton
         )
 
 
-def block_config(batch_size: int) -> dict:
+def block_config(batch_size: int, profile: str = DEFAULT_PROFILE, narrow: bool = False) -> dict:
     """Launch settings of the Triton block kernel for a batch size."""
-    return next(c for smallest, c in reversed(BLOCK_CONFIGS) if batch_size >= smallest)
+    tiers = BLOCK_CONFIGS_BY_PROFILE.get(profile, BLOCK_CONFIGS)
+    config = next(c for smallest, c in reversed(tiers) if batch_size >= smallest)
+    if narrow and config.get("block_r", NARROW_BLOCK_R + 1) > NARROW_BLOCK_R:
+        config = {**config, "block_r": NARROW_BLOCK_R}
+    return config
 
 
 def paged_block_attention_reference(
@@ -365,7 +376,7 @@ def paged_block_attention(
     if use_triton and TRITON_AVAILABLE and query.is_cuda:  # pragma: no cover
         return _paged_block_attention_triton(
             query, key_cache, value_cache, block_tables, context_lens, q_lens, q_max, scale,
-            causal, num_splits, config or block_config(block_tables.shape[0]),
+            causal, num_splits, config or block_config(block_tables.shape[0], *launch_env(query)),
             out, key_scales, value_scales,
         )
     result = paged_block_attention_reference(

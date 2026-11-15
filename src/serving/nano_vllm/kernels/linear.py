@@ -35,6 +35,7 @@ except ModuleNotFoundError:  # pragma: no cover
     TRITON_AVAILABLE = False
 
 from .cuda_ext import load_cuda_extension  # noqa: E402
+from .device import DEFAULT_PROFILE, device_profile  # noqa: E402
 from .w4a16 import W4A16Weight, w4a16_linear  # noqa: E402
 from .w8a16 import W8A16Weight, w8a16_linear  # noqa: E402
 
@@ -50,6 +51,8 @@ MAX_SPLIT_K = 8
 # within 2% of the best config of each Llama 3.1 8B decode shape.
 GEMV_CONFIG = {"block_n": GEMV_BLOCK_N, "block_k": GEMV_BLOCK_K, "num_warps": 4, "num_stages": 3}
 CUDA_GEMV_CONFIG = {"rows_per_warp": 2}
+# GEMV_CONFIG of another GPU's profile (device.py); without an entry, the A100's.
+GEMV_CONFIG_BY_PROFILE: dict[str, dict] = {}
 
 
 if TRITON_AVAILABLE:  # pragma: no cover - depends on CUDA/Triton
@@ -135,20 +138,30 @@ def _num_sms(device_index: int) -> int:
     return torch.cuda.get_device_properties(device_index).multi_processor_count
 
 
-def gemv_split_k(
-    n: int, k: int, device: torch.device, block_n: int = GEMV_BLOCK_N, block_k: int = GEMV_BLOCK_K
-) -> int:
+def split_k_for(n: int, k: int, sm_count: int, block_n: int = GEMV_BLOCK_N, block_k: int = GEMV_BLOCK_K) -> int:
     """Split K until there are about two thread blocks per SM."""
-    device_index = device.index if device.index is not None else torch.cuda.current_device()
     blocks = math.ceil(n / block_n)
     split = 1
     while (
         split < MAX_SPLIT_K
-        and blocks * split < 2 * _num_sms(device_index)
+        and blocks * split < 2 * sm_count
         and k // (2 * split) >= 2 * block_k  # keep >= 2 K tiles per split
     ):
         split *= 2
     return split
+
+
+def gemv_split_k(
+    n: int, k: int, device: torch.device, block_n: int = GEMV_BLOCK_N, block_k: int = GEMV_BLOCK_K
+) -> int:
+    """split_k_for on ``device``."""
+    device_index = device.index if device.index is not None else torch.cuda.current_device()
+    return split_k_for(n, k, _num_sms(device_index), block_n, block_k)
+
+
+def gemv_config(profile: str = DEFAULT_PROFILE) -> dict:
+    """Launch settings of the Triton GEMV."""
+    return GEMV_CONFIG_BY_PROFILE.get(profile, GEMV_CONFIG)
 
 
 def linear(
@@ -180,7 +193,8 @@ def linear(
         and 0 < rows <= GEMV_MAX_ROWS
         and x.dtype in (torch.bfloat16, torch.float16)
     ):  # pragma: no cover - depends on CUDA/Triton
-        return _gemv_triton(x, weight, split_k, config or GEMV_CONFIG)
+        index = x.device.index if x.device.index is not None else torch.cuda.current_device()
+        return _gemv_triton(x, weight, split_k, config or gemv_config(device_profile(index)))
     if (
         backend == "cuda"
         and x.is_cuda

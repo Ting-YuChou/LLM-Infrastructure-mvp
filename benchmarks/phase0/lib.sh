@@ -82,10 +82,13 @@ cuda129() {
   fi
   echo "/usr/local/cuda -> $(readlink -f /usr/local/cuda) after"
   "${cuda}/bin/nvcc" --version || return 1
+  # The GPU's own compute capability (8.0 on the A100, 12.0 on Colab's G4).
+  local arch
+  arch="$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader | head -1 | tr -d ' ')"
   cat > "${CUDA_ENV}" <<EOF
 export CUDA_HOME=${cuda}
 export PATH=${cuda}/bin:\${PATH}
-export TORCH_CUDA_ARCH_LIST=8.0
+export TORCH_CUDA_ARCH_LIST=${arch:-8.0}
 export TORCH_EXTENSIONS_DIR=${ROOT}/torch_ext
 EOF
   cat "${CUDA_ENV}"

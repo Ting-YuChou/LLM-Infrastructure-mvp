@@ -42,7 +42,8 @@
 # points sampled too), tiled / rows for the W4A16 weight layout, int8head for an int8 lm_head
 # (int8dense: int8 up to 64 rows, bf16 past that),
 # fullgraph for decode CUDA graphs
-# up to the largest batch (default: piecewise graphs past 64 rows), fp8kv for an fp8 KV cache
+# up to the largest batch (default: piecewise graphs past 64 rows), a100tables for the A100's launch
+# tables on another GPU (kernels/device.py; the control next to that GPU's own), fp8kv for an fp8 KV cache
 # (with any fp8kv config vLLM runs its points with --kv-cache-dtype fp8 and
 # P1_VLLM_FP8_BACKEND, default TRITON_ATTN: FLASH_ATTN refuses fp8 on sm80)), P1_NSYS_RUNS (the e2e
 # step's nsys points, batch:input_len, 64 output tokens; default "1:128 16:1024 64:1024"), P1_QUALITY_CONFIGS
@@ -53,7 +54,11 @@
 # (extra ncu sections, space-separated; SourceCounters also exports the per-instruction
 # source page), P1_TRACE_ARGS (extra tiled_trace.py arguments), P1_GOLDEN (default
 # ${P0_ROOT}/w4a16_golden.pt), P1_CUDA_VERSION (cuda129 step, default: the venv's torch.version.cuda),
-# P0_VLLM_VERSION (default 0.19.1).
+# P0_VLLM_VERSION (default 0.19.1), P1_SKIP_VLLM=1 (e2e: nano only; a rerun on a VM whose vLLM points are
+# already measured), P1_DEVICE_PROFILE (NANO_VLLM_DEVICE_PROFILE for every step), P1_PEAK_GBPS /
+# P1_PEAK_TFLOPS (kbench's peaks on a GPU that is not an A100), P1_QUALITY_LENGTHS (chunk lengths of the
+# quality step, default "2048": that many rows per forward, so only lengths up to 512 reach gemm_w4a16_tiled;
+# a second length writes to quality_len<length>/).
 set -uo pipefail
 
 CODE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -92,6 +97,7 @@ QUALITY_VLLM="${P1_QUALITY_VLLM-vllm_bf16=bf16 vllm_awq=awq}"
 
 export HF_HOME="${ROOT}/hf_cache" UV_CACHE_DIR="${ROOT}/uv_cache" UV_PYTHON_INSTALL_DIR="${ROOT}/uv_python"
 export PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false MPLBACKEND=Agg
+if [[ -n "${P1_DEVICE_PROFILE:-}" ]]; then export NANO_VLLM_DEVICE_PROFILE="${P1_DEVICE_PROFILE}"; fi
 mkdir -p "${OUT}"/{logs,tests,kbench,ncu,nsys,offline,quality,trace}
 exec 3>&1  # console; step output goes to ${OUT}/logs/<step>.log
 
@@ -123,7 +129,8 @@ kbench() {
     [[ -d "${W4_MODEL}" ]] || download_w4_model || rc=1
   fi
   "${PY}" "${CODE_DIR}/kbench.py" --out "${OUT}/kbench" ${KERNELS:+--kernels "${KERNELS}"} \
-    ${KBENCH_SHAPES:+--shapes "${KBENCH_SHAPES}"} $([[ -d "${W4_MODEL}" ]] && echo --awq-model "${W4_MODEL}") || rc=1
+    ${KBENCH_SHAPES:+--shapes "${KBENCH_SHAPES}"} $([[ -d "${W4_MODEL}" ]] && echo --awq-model "${W4_MODEL}") \
+    ${P1_PEAK_GBPS:+--peak-gbps "${P1_PEAK_GBPS}"} ${P1_PEAK_TFLOPS:+--peak-tflops "${P1_PEAK_TFLOPS}"} || rc=1
   cat "${OUT}/kbench/kbench.md" >&3
   return "${rc}"
 }
@@ -178,6 +185,7 @@ nano_config_args() {  # label:attention:linear:eager|graph[:weight_quant[:flags]
   [[ "+${flags}+" == *+fullgraph+* ]] && args+=" --full-graphs"
   [[ "+${flags}+" == *+int8head+* ]] && args+=" --lm-head-quant int8"
   [[ "+${flags}+" == *+int8dense+* ]] && args+=" --lm-head-quant int8_dense"
+  [[ "+${flags}+" == *+a100tables+* ]] && args+=" --device-profile a100"
   echo "${args}"
 }
 
@@ -206,7 +214,7 @@ e2e() {
   [[ "${NANO_CONFIGS}" == *fp8kv* ]] && modes+=" fp8kv"
   for run in ${E2E_RUNS//,/ }; do
     IFS=: read -r kind batch input output <<< "${run}"
-    [[ "${kind}" == paged ]] || continue
+    [[ "${kind}" == paged && "${P1_SKIP_VLLM:-0}" != 1 ]] || continue
     for mode in ${modes}; do
       case "${mode}" in
         greedy) tag="" args="" ;;
@@ -235,13 +243,14 @@ e2e() {
       --runs "paged:${b}:${input}:64" $(nano_config_args "${last}") \
       --out "${OUT}/offline/nano_${label}_b${b}_nsys.json" || rc=1
     w4_configs "${last}" && [[ -d "${W4_MODEL}" ]] || continue
+    # gemm_w4a16_tiled up to tiled_max_rows (512), dequantize + cuBLAS past it.
+    specs+=("nano_b${b}=${OUT}/nsys/nano_${label}_b${b}.sqlite:gemm_w4a16:dequantize")
+    [[ "${P1_SKIP_VLLM:-0}" != 1 ]] || continue
     # vLLM's AWQ (Marlin) under nsys too, then each projection's GEMM time inside decode, both sides.
     nsys_run "vllmw4_b${b}" "${PY}" "${P0_DIR}/vllm_offline.py" --model "${W4_MODEL}" --batch "${b}" \
       --input-len "${input}" --output-len 64 --profile-steps 32 \
       --out "${OUT}/offline/vllmw4_b${b}_nsys.json" || rc=1
-    # gemm_w4a16_tiled up to tiled_max_rows (512), dequantize + cuBLAS past it.
-    specs+=("nano_b${b}=${OUT}/nsys/nano_${label}_b${b}.sqlite:gemm_w4a16:dequantize"
-      "vllm_awq_b${b}=${OUT}/nsys/vllmw4_b${b}.sqlite:Marlin")
+    specs+=("vllm_awq_b${b}=${OUT}/nsys/vllmw4_b${b}.sqlite:Marlin")
   done
   if ((${#specs[@]})); then
     "${PY}" "${CODE_DIR}/gemm_breakdown.py" --out "${OUT}/offline/gemm_breakdown.md" "${specs[@]}" >&3 || rc=1
@@ -261,13 +270,19 @@ quality() {
   if [[ "${QUALITY_CONFIGS}" == *:awq* || "${QUALITY_VLLM}" == *=awq* ]]; then
     [[ -d "${W4_MODEL}" ]] || download_w4_model || return 1
   fi
-  PYTHONPATH="${REPO_DIR}" "${PY}" "${CODE_DIR}/quality.py" --model "${MODEL}" --awq-model "${W4_MODEL}" \
-    --out "${OUT}/quality" --configs "${QUALITY_CONFIGS}" || return 1
-  for spec in ${QUALITY_VLLM}; do  # vLLM in its own process per model
-    PYTHONPATH="${REPO_DIR}" "${PY}" "${CODE_DIR}/quality_vllm.py" --label "${spec%%=*}" --out "${OUT}/quality" \
-      --model "$([[ "${spec#*=}" == awq ]] && echo "${W4_MODEL}" || echo "${MODEL}")" || rc=1
+  local length dir=""
+  for length in ${P1_QUALITY_LENGTHS:-2048}; do
+    # The first length stays where summarize.py reads it.
+    if [[ -z "${dir}" ]]; then dir="${OUT}/quality"; else dir="${OUT}/quality_len${length}"; fi
+    mkdir -p "${dir}"
+    PYTHONPATH="${REPO_DIR}" "${PY}" "${CODE_DIR}/quality.py" --model "${MODEL}" --awq-model "${W4_MODEL}" \
+      --out "${dir}" --configs "${QUALITY_CONFIGS}" --length "${length}" || return 1
+    for spec in ${QUALITY_VLLM}; do  # vLLM in its own process per model, on quality.py's chunks
+      PYTHONPATH="${REPO_DIR}" "${PY}" "${CODE_DIR}/quality_vllm.py" --label "${spec%%=*}" --out "${dir}" \
+        --model "$([[ "${spec#*=}" == awq ]] && echo "${W4_MODEL}" || echo "${MODEL}")" || rc=1
+    done
+    cat "${dir}/quality.md" >&3
   done
-  cat "${OUT}/quality/quality.md" >&3
   return "${rc}"
 }
 
@@ -277,6 +292,13 @@ environment() {
     nvidia-smi --query-gpu=name,driver_version,memory.total,clocks.max.sm,clocks.max.mem,power.limit --format=csv
     grep RmProfilingAdminOnly /proc/driver/nvidia/params
     "${PY}" -c "import importlib.metadata as m, torch, triton; print('vllm', m.version('vllm'), '| torch', torch.__version__, 'cuda', torch.version.cuda, '| triton', triton.__version__)"
+    PYTHONPATH="${REPO_DIR}" "${PY}" -c "
+import torch
+from src.serving.nano_vllm.kernels.cuda_ext import max_smem_per_block
+from src.serving.nano_vllm.kernels.device import device_profile
+p = torch.cuda.get_device_properties(0)
+print(f'sm_{p.major}{p.minor}, {p.multi_processor_count} SMs, {max_smem_per_block(0)} B shared memory per block,',
+      f'L2 {getattr(p, \"L2_cache_size\", 0) >> 20} MiB, launch tables: {device_profile(0)}')"
     echo "CUDA_HOME=${CUDA_HOME:-unset}; nvcc: $(nvcc --version 2>/dev/null | tail -1)"
     "$(find_nsys)" --version
     "$(find_ncu)" --version | tail -1

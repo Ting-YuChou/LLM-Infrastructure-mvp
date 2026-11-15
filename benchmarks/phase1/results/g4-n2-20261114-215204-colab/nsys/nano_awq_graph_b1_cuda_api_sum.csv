@@ -1,0 +1,8 @@
+Time (%),Total Time (ns),Num Calls,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+95.5,269569473,63,4278880.5,4280250.0,4181820,4293081,13344.6,cudaEventSynchronize
+4.1,11679520,63,185389.2,180110.0,175170,460900,35555.9,cudaGraphLaunch_v10000
+0.3,719970,252,2857.0,2685.0,2050,20610,1316.1,cudaMemcpyAsync
+0.1,271620,63,4311.4,4000.0,3690,19260,1952.5,cudaLaunchKernel
+0.0,56840,63,902.2,830.0,700,4660,493.2,cudaEventRecordWithFlags_v11010
+0.0,35440,126,281.3,270.0,240,900,61.4,cudaStreamIsCapturing_v10000
+0.0,30050,1,30050.0,30050.0,30050,30050,0.0,cuProfilerStart

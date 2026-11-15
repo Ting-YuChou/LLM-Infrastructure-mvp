@@ -1,0 +1,19 @@
+{
+  "engine": "vllm",
+  "quantization": null,
+  "cuda_graphs": true,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "kv_cache_dtype": "auto",
+  "attention_backend": null,
+  "batch": 16,
+  "input_len": 1024,
+  "output_len": 256,
+  "prefill_steps": 2,
+  "prefill_s": 0.0302859000000808,
+  "decode_steps": 254,
+  "decode_ms_per_step": 13.406260059056203,
+  "decode_ms_p50": 13.421055000094384,
+  "decode_tok_per_s": 1193.4722979800524,
+  "profiled_decode_ms_per_step": 13.407895984331237
+}

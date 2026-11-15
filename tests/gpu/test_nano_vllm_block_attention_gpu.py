@@ -17,12 +17,14 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "unit"))
 from serving.nano_vllm.dflash import DFlashDrafter  # noqa: E402
 from serving.nano_vllm.kernels.block_attention import (  # noqa: E402
     BLOCK_CONFIGS,
+    NARROW_BLOCK_R,
     paged_block_attention,
     paged_block_attention_reference,
 )
 from serving.nano_vllm.kernels.fp8 import fp8_dequantize_reference, fp8_quantize_reference  # noqa: E402
 from serving.nano_vllm.kernels.paged_attention import (  # noqa: E402
     is_triton_available,
+    launch_env,
     paged_decode_attention,
     paged_prefill_attention,
 )
@@ -119,23 +121,33 @@ LAUNCH_CONFIGS = [c for _, c in BLOCK_CONFIGS] + [
 ]
 
 
+def _launchable(config, query):
+    """``config`` as block_config hands it out for ``query``: fp32 queries on
+    a device with less shared memory per block than the A100 (99 KB on
+    sm_120) take at most NARROW_BLOCK_R rows per program."""
+    _, narrow = launch_env(query)
+    if narrow and config.get("block_r", NARROW_BLOCK_R + 1) > NARROW_BLOCK_R:
+        return {**config, "block_r": NARROW_BLOCK_R}
+    return config
+
+
 @pytest.mark.parametrize("causal", [True, False], ids=["causal", "bidirectional"])
+@pytest.mark.parametrize("dtype, tolerance", [(torch.float32, 1e-4), (torch.bfloat16, 2e-2)], ids=["fp32", "bf16"])
 @pytest.mark.parametrize("config", LAUNCH_CONFIGS, ids=str)
-def test_every_launch_config_matches_reference(config, causal):
-    query, keys, values, tables, lens, q_lens, _ = _block_case(
-        5, 10, 16, LLAMA_8B, torch.float32, varlen=True, seed=2
-    )
+def test_every_launch_config_matches_reference(config, dtype, tolerance, causal):
+    # bf16 (what serving runs) takes every config as it is on every device.
+    query, keys, values, tables, lens, q_lens, _ = _block_case(5, 10, 16, LLAMA_8B, dtype, varlen=True, seed=2)
     scale = 1.0 / math.sqrt(128)
 
     out = paged_block_attention(
         query, keys, values, tables, lens, q_lens, 10, scale, causal, use_triton=True,
-        num_splits=4, config=config,
+        num_splits=4, config=_launchable(config, query),
     )
     expected = paged_block_attention_reference(
         query, keys, values, tables, lens, q_lens, 10, scale, causal
     )
 
-    torch.testing.assert_close(out, expected, rtol=1e-4, atol=1e-4)
+    torch.testing.assert_close(out.float(), expected.float(), rtol=tolerance, atol=tolerance)
 
 
 @pytest.mark.parametrize("causal", [True, False], ids=["causal", "bidirectional"])
@@ -149,7 +161,8 @@ def test_row_tiles_and_fewer_splits_give_the_same_attention(splits_shift, q_max,
     launch = {"block_n": 64, "num_warps": 4, "num_stages": 2, "splits_shift": splits_shift}
     args = (query, keys, values, tables, lens, q_lens, q_max, scale, causal)
 
-    whole = paged_block_attention(*args, use_triton=True, config=launch)
+    # One program for the whole block where its fp32 tiles fit, else the most rows that do.
+    whole = paged_block_attention(*args, use_triton=True, config=_launchable(launch, query))
     for block_r in (16, 32):
         tiled = paged_block_attention(*args, use_triton=True, config={**launch, "block_r": block_r})
         torch.testing.assert_close(tiled, whole, rtol=1e-5, atol=1e-5)

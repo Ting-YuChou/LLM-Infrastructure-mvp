@@ -1,0 +1,59 @@
+{
+ "vllm_awq_b1": {
+  "qkv": {
+   "n": 1024,
+   "median_us": 14.016
+  },
+  "o_proj": {
+   "n": 1024,
+   "median_us": 10.016
+  },
+  "gate_up": {
+   "n": 1024,
+   "median_us": 44.737
+  },
+  "down": {
+   "n": 1024,
+   "median_us": 24.096
+  },
+  "sum_us": 92.86500000000001
+ },
+ "vllm_awq_b16": {
+  "qkv": {
+   "n": 1024,
+   "median_us": 14.624
+  },
+  "o_proj": {
+   "n": 1024,
+   "median_us": 10.304
+  },
+  "gate_up": {
+   "n": 1024,
+   "median_us": 46.944
+  },
+  "down": {
+   "n": 1024,
+   "median_us": 24.608
+  },
+  "sum_us": 96.48
+ },
+ "vllm_awq_b64": {
+  "qkv": {
+   "n": 1024,
+   "median_us": 20.608
+  },
+  "o_proj": {
+   "n": 1024,
+   "median_us": 17.536
+  },
+  "gate_up": {
+   "n": 1024,
+   "median_us": 55.232
+  },
+  "down": {
+   "n": 1024,
+   "median_us": 35.168
+  },
+  "sum_us": 128.544
+ }
+}
