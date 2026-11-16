@@ -87,6 +87,9 @@ def test_sm120_tiled_launches():
             assert w4a16.tiled_stages(chunk_rows // 16, tile_k, tile_n, smem) >= 2
             assert w4a16.tiled_schedule(n, k, tile_k, tile_n, grid, chunks)["blocks"] <= 188
     assert config["large"] is True  # past 512 rows
+    for rows in (768, 1024, 2048):
+        assert w4a16.large_launch_config(rows, 4096, config, 188, "sm120") == (128, 256, 188)
+    assert w4a16.large_launch_config(1024, 384, config, 188, "sm120")[:2] == (256, 128)  # 256 does not divide N
 
 
 def test_a_profiles_w4a16_settings_yield_to_explicit_ones(monkeypatch):

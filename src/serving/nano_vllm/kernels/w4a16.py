@@ -147,6 +147,10 @@ W4A16_TILED_N_MULTIPLE = 128
 # and rows per launch (kLargeMaxRows: chunks x slices counters fit
 # w4a16_workspace's N / 16).
 W4A16_LARGE_TILES = {"128x256": (128, 256), "256x128": (256, 128)}
+# "auto"'s tile under another GPU's profile, where it divides N. sm120 (kbench
+# g4-final): 128x256 is 13-20% faster than 256x128 on every projection from
+# 768 to 2,048 rows, where the A100's rule picks 256x128 from 1,024.
+W4A16_LARGE_TILE_BY_PROFILE: dict[str, str] = {SM120_PROFILE: "128x256"}
 W4A16_LARGE_MAX_ROWS = 2048
 # Rows of one chunk at most (16 x the largest m16 tile count built), and of
 # one launch (csrc/w4a16.cu's kTiledMaxChunkRows, kTiledMaxRows).
@@ -463,19 +467,27 @@ def _tiled_linear(
             else:
                 for start in range(0, rows, W4A16_LARGE_MAX_ROWS):
                     stop = min(start + W4A16_LARGE_MAX_ROWS, rows)
-                    tile_m, tile_n, grid = large_launch_config(stop - start, n, config, _sm_count(x.device))
+                    tile_m, tile_n, grid = large_launch_config(
+                        stop - start, n, config, _sm_count(x.device), _profile(x.device)
+                    )
                     extension.gemm_w4a16_large(flat[start:stop], *args, out[start:stop], tile_m, tile_n, grid)
             out = out.view(*x.shape[:-1], n)
             return out if bias is None else out + bias
     return F.linear(x, dequantize_w4a16(weight, x.dtype), bias)
 
 
-def large_launch_config(rows: int, n: int, config: dict, sm_count: int) -> tuple[int, int, int]:
+def large_launch_config(
+    rows: int, n: int, config: dict, sm_count: int, profile: str = DEFAULT_PROFILE
+) -> tuple[int, int, int]:
     """(rows per chunk, TILE_N, grid) of one gemm_w4a16_large launch. "auto"
     takes the tile whose chunks of rows keep the most blocks busy (each
-    chunk gets grid // chunks of the persistent grid), 128x256 on a tie."""
+    chunk gets grid // chunks of the persistent grid), 128x256 on a tie;
+    under a profile with a tile of its own (W4A16_LARGE_TILE_BY_PROFILE), that one."""
     grid = config["tiled_grid"] or sm_count * config["tiled_blocks_per_sm"]
     name = config["large_tile"]
+    preferred = W4A16_LARGE_TILE_BY_PROFILE.get(profile)
+    if name == "auto" and preferred and n % W4A16_LARGE_TILES[preferred][1] == 0:
+        name = preferred
     if name == "auto":
         fits = [t for t, (_, tile_n) in W4A16_LARGE_TILES.items() if n % tile_n == 0]
         if not fits:

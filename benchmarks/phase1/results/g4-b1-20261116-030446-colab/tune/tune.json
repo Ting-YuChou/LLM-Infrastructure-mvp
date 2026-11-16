@@ -1,0 +1,4800 @@
+[
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "qkv",
+      "M": 1,
+      "N": 6144,
+      "K": 4096
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 96
+      },
+      "us": 12.697209452473839
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 96
+      },
+      "us": 12.697209452473839
+    },
+    "speedup_vs_default": 1.0,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 14.108558033787927
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 96
+        },
+        "us": 12.697209452473839
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 13.557023087213206
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 13.726139484449874
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 192
+        },
+        "us": 17.190418964208558
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 16.344279050827026
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 94
+        },
+        "us": 13.788650895273964
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 96
+        },
+        "us": 12.773674587870753
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 141
+        },
+        "us": 13.503907031791154
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 188
+        },
+        "us": 13.483627591022225
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 192
+        },
+        "us": 15.999628360881362
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 376
+        },
+        "us": 15.98372085149898
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 94
+        },
+        "us": 14.178790325342224
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 96
+        },
+        "us": 12.806231892386148
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 141
+        },
+        "us": 13.56967382652815
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 188
+        },
+        "us": 13.52297635965569
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 192
+        },
+        "us": 16.880278670510577
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 376
+        },
+        "us": 16.427442084911256
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "qkv",
+      "M": 16,
+      "N": 6144,
+      "K": 4096
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 96
+      },
+      "us": 12.970511303391568
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 96
+      },
+      "us": 12.970511303391568
+    },
+    "speedup_vs_default": 1.0,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 14.61888399235038
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 96
+        },
+        "us": 12.970511303391568
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 14.427442190259002
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 14.524278945701067
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 192
+        },
+        "us": 17.77469834616018
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 17.453302477681362
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 94
+        },
+        "us": 14.332279216411502
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 96
+        },
+        "us": 13.135721517163653
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 141
+        },
+        "us": 14.189860848493353
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 188
+        },
+        "us": 14.238511407098105
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 192
+        },
+        "us": 16.590139200521072
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 376
+        },
+        "us": 16.961395740509033
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 94
+        },
+        "us": 16.529674446860025
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 96
+        },
+        "us": 14.59144159804943
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 141
+        },
+        "us": 16.75990709038668
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 188
+        },
+        "us": 17.207813817401266
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 192
+        },
+        "us": 20.478139783060826
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 376
+        },
+        "us": 23.389580637909646
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "qkv",
+      "M": 32,
+      "N": 6144,
+      "K": 4096
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 96
+      },
+      "us": 16.137302614921747
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 96
+      },
+      "us": 16.137302614921747
+    },
+    "speedup_vs_default": 1.0,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 19.44176748741505
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 96
+        },
+        "us": 16.137302614921747
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 17.887814100398572
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 17.654604690019475
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 192
+        },
+        "us": 21.652837132298668
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 22.182418856509898
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 94
+        },
+        "us": 22.953953160796054
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 96
+        },
+        "us": 19.82204650723657
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 141
+        },
+        "us": 19.252093032348988
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 188
+        },
+        "us": 18.5705118401106
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 192
+        },
+        "us": 22.987069778664168
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 376
+        },
+        "us": 22.54558094712191
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 94
+        },
+        "us": 20.989395851312683
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 96
+        },
+        "us": 17.72306963454845
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 141
+        },
+        "us": 20.457673904507658
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 188
+        },
+        "us": 21.191907483477927
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 192
+        },
+        "us": 26.239999504976495
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 376
+        },
+        "us": 30.91981383257134
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 94
+        },
+        "us": 19.95339504508085
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 96
+        },
+        "us": 17.733860847561857
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 141
+        },
+        "us": 16.639628382616266
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 188
+        },
+        "us": 16.459349282952243
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 192
+        },
+        "us": 22.436186324718385
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 376
+        },
+        "us": 20.90883740158968
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "qkv",
+      "M": 48,
+      "N": 6144,
+      "K": 4096
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 96
+      },
+      "us": 18.929209126982578
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 96
+      },
+      "us": 18.929209126982578
+    },
+    "speedup_vs_default": 1.0,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 94
+        },
+        "us": 27.55293042160744
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 96
+        },
+        "us": 23.048743952152343
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 141
+        },
+        "us": 25.324743847514306
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 188
+        },
+        "us": 25.89032539101534
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 192
+        },
+        "us": 33.06706977445026
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 376
+        },
+        "us": 39.93776787159055
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 94
+        },
+        "us": 24.436279784801396
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 96
+        },
+        "us": 21.429302387459334
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 141
+        },
+        "us": 19.712929808816245
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 188
+        },
+        "us": 18.94586030827012
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 192
+        },
+        "us": 26.39488425365714
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 376
+        },
+        "us": 25.089022725127464
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 24.47293109672014
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 96
+        },
+        "us": 18.929209126982578
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 21.725116774093273
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 19.71730243328006
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 192
+        },
+        "us": 24.732093478358067
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 25.738418102264404
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "qkv",
+      "M": 64,
+      "N": 6144,
+      "K": 4096
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 22.223348534384442
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 22.223348534384442
+    },
+    "speedup_vs_default": 1.0,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 94
+        },
+        "us": 28.766791487849034
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 96
+        },
+        "us": 24.576371492341508
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 141
+        },
+        "us": 23.175069759058395
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 188
+        },
+        "us": 22.223348534384442
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 192
+        },
+        "us": 30.451999154201772
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 376
+        },
+        "us": 29.628743959027666
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 35.80604597579601
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 96
+        },
+        "us": 29.855535473934438
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 30.698790106662486
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 26.717395283455073
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 192
+        },
+        "us": 34.294698127480444
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 33.38641898576603
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "qkv",
+      "M": 128,
+      "N": 6144,
+      "K": 4096
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 28.707627640214078
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 28.707627640214078
+    },
+    "speedup_vs_default": 1.0,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 94
+        },
+        "us": 45.2495813369751
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 96
+        },
+        "us": 39.4999994788059
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 141
+        },
+        "us": 33.773581648981846
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 188
+        },
+        "us": 28.707627640214078
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 192
+        },
+        "us": 47.038233557412795
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 376
+        },
+        "us": 40.909115658249966
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 54.95674388353215
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 96
+        },
+        "us": 47.21107039340707
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 40.81944116326265
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 35.80679172693297
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 192
+        },
+        "us": 51.25618535418843
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 45.87432534195656
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "128x256",
+          "tiled_grid": 188
+        },
+        "us": 46.62399791007818
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "128x256",
+          "tiled_grid": 376
+        },
+        "us": 77.33711808226829
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "256x128",
+          "tiled_grid": 188
+        },
+        "us": 58.56167438418366
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "256x128",
+          "tiled_grid": 376
+        },
+        "us": 69.2691165347432
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "qkv",
+      "M": 256,
+      "N": 6144,
+      "K": 4096
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 46.427628328633865
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 46.427628328633865
+    },
+    "speedup_vs_default": 1.0,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 94
+        },
+        "us": 86.20669675427814
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 96
+        },
+        "us": 76.55125440553178
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 141
+        },
+        "us": 58.872372605079825
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 188
+        },
+        "us": 46.427628328633865
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 192
+        },
+        "us": 79.6722783598789
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 376
+        },
+        "us": 55.67907178124716
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 106.33702056352482
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 96
+        },
+        "us": 92.7097658778346
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 72.41478908893674
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 55.41823353878287
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 192
+        },
+        "us": 87.76642000952432
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 64.69655868618987
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "128x256",
+          "tiled_grid": 188
+        },
+        "us": 63.15069697624029
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "128x256",
+          "tiled_grid": 376
+        },
+        "us": 73.3161859734114
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "256x128",
+          "tiled_grid": 188
+        },
+        "us": 72.62985928114071
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "256x128",
+          "tiled_grid": 376
+        },
+        "us": 82.71581350370894
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "qkv",
+      "M": 512,
+      "N": 6144,
+      "K": 4096
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 88.18130160486976
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 88.18130160486976
+    },
+    "speedup_vs_default": 1.0,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 94
+        },
+        "us": 169.4484644157942
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 128
+        },
+        "us": 113.63516297451285
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 141
+        },
+        "us": 112.8224162168281
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 188
+        },
+        "us": 88.18130160486976
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 192
+        },
+        "us": 154.97237028077592
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 376
+        },
+        "us": 90.81516432207684
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 210.46363475710848
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 128
+        },
+        "us": 139.16139824445858
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 139.7347006686898
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 107.80092727306277
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 192
+        },
+        "us": 175.74120676794718
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 103.40474372686342
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "128x256",
+          "tiled_grid": 188
+        },
+        "us": 94.58641673243324
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "128x256",
+          "tiled_grid": 376
+        },
+        "us": 122.46790597605151
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "256x128",
+          "tiled_grid": 188
+        },
+        "us": 112.93441750282466
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "256x128",
+          "tiled_grid": 376
+        },
+        "us": 140.37748824718386
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "o_proj",
+      "M": 1,
+      "N": 4096,
+      "K": 4096
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 141
+      },
+      "us": 9.499999694526196
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 128
+      },
+      "us": 9.500875137746334
+    },
+    "speedup_vs_default": 1.0000921519208725,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 10.630375239998102
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 128
+        },
+        "us": 9.500875137746334
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 9.499999694526196
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 10.942624881863594
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 256
+        },
+        "us": 12.684999965131283
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 14.188250061124563
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 94
+        },
+        "us": 10.542375035583973
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 128
+        },
+        "us": 9.803874883800745
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 141
+        },
+        "us": 9.79712512344122
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 188
+        },
+        "us": 10.869875084608793
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 256
+        },
+        "us": 13.046124950051308
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 376
+        },
+        "us": 13.047750107944012
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 94
+        },
+        "us": 10.63562510535121
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 128
+        },
+        "us": 10.057874955236912
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 141
+        },
+        "us": 10.046875104308128
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 188
+        },
+        "us": 10.748125147074461
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 256
+        },
+        "us": 12.812500353902578
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 376
+        },
+        "us": 14.04650043696165
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "o_proj",
+      "M": 16,
+      "N": 4096,
+      "K": 4096
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 141
+      },
+      "us": 10.284875053912401
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 128
+      },
+      "us": 10.285249911248684
+    },
+    "speedup_vs_default": 1.0000364474370682,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 11.391874868422747
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 128
+        },
+        "us": 10.285249911248684
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 10.284875053912401
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 11.836625169962645
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 256
+        },
+        "us": 13.9252501539886
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 16.140750609338284
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 94
+        },
+        "us": 11.20637496933341
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 128
+        },
+        "us": 10.540124960243702
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 141
+        },
+        "us": 10.539874900132418
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 188
+        },
+        "us": 11.69237494468689
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 256
+        },
+        "us": 14.156375080347061
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 376
+        },
+        "us": 14.154249802231789
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 94
+        },
+        "us": 13.583875261247158
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 128
+        },
+        "us": 13.575125019997358
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 141
+        },
+        "us": 13.57725029811263
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 188
+        },
+        "us": 15.666750259697437
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 256
+        },
+        "us": 20.49812488257885
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 376
+        },
+        "us": 24.28287547081709
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "o_proj",
+      "M": 32,
+      "N": 4096,
+      "K": 4096
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 141
+      },
+      "us": 12.156874872744083
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 128
+      },
+      "us": 12.161000166088343
+    },
+    "speedup_vs_default": 1.0003393383075372,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 16.12399984151125
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 128
+        },
+        "us": 12.161000166088343
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 12.156874872744083
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 14.858874958008528
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 256
+        },
+        "us": 17.975499853491783
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 25.031874887645245
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 94
+        },
+        "us": 17.525125294923782
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 128
+        },
+        "us": 14.190624933689833
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 141
+        },
+        "us": 14.189249835908413
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 188
+        },
+        "us": 15.325124841183424
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 256
+        },
+        "us": 17.933250404894352
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 376
+        },
+        "us": 17.94249936938286
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 94
+        },
+        "us": 18.138499930500984
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 128
+        },
+        "us": 17.072499729692936
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 141
+        },
+        "us": 17.07562431693077
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 188
+        },
+        "us": 21.253375336527824
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 256
+        },
+        "us": 27.88074966520071
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 376
+        },
+        "us": 33.6031261831522
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 94
+        },
+        "us": 15.386249870061874
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 128
+        },
+        "us": 12.239000294357538
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 141
+        },
+        "us": 14.621749985963106
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 188
+        },
+        "us": 13.997625093907118
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 256
+        },
+        "us": 17.327874898910522
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 376
+        },
+        "us": 18.85512564331293
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "o_proj",
+      "M": 48,
+      "N": 4096,
+      "K": 4096
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 141
+      },
+      "us": 14.316500164568424
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 128
+      },
+      "us": 14.317500405013561
+    },
+    "speedup_vs_default": 1.000069866268546,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 94
+        },
+        "us": 23.861750029027462
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 128
+        },
+        "us": 21.66924998164177
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 141
+        },
+        "us": 21.654624491930008
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 188
+        },
+        "us": 27.41312514990568
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 256
+        },
+        "us": 36.70450113713741
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 376
+        },
+        "us": 45.048125088214874
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 94
+        },
+        "us": 19.162124954164028
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 128
+        },
+        "us": 14.861625153571367
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 141
+        },
+        "us": 17.890249378979206
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 188
+        },
+        "us": 16.997000202536583
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 256
+        },
+        "us": 21.398624405264854
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 376
+        },
+        "us": 24.29487556219101
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 20.395624451339245
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 128
+        },
+        "us": 14.317500405013561
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 14.316500164568424
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 17.3548748716712
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 256
+        },
+        "us": 21.01225033402443
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 31.85662440955639
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "o_proj",
+      "M": 64,
+      "N": 4096,
+      "K": 4096
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 128
+      },
+      "us": 17.643624916672707
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 128
+      },
+      "us": 17.643624916672707
+    },
+    "speedup_vs_default": 1.0,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 94
+        },
+        "us": 22.732374258339405
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 128
+        },
+        "us": 17.643624916672707
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 141
+        },
+        "us": 21.190375089645386
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 188
+        },
+        "us": 20.32562531530857
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 256
+        },
+        "us": 25.830624625086784
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 376
+        },
+        "us": 29.531124979257584
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 28.732124716043472
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 128
+        },
+        "us": 20.182374864816666
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 20.181375555694103
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 22.668249905109406
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 256
+        },
+        "us": 27.021249756217003
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 40.5846256762743
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "o_proj",
+      "M": 128,
+      "N": 4096,
+      "K": 4096
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 23.54862540960312
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 23.54862540960312
+    },
+    "speedup_vs_default": 1.0,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 94
+        },
+        "us": 33.4051251411438
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 128
+        },
+        "us": 24.74112529307604
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 141
+        },
+        "us": 27.592625468969345
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 188
+        },
+        "us": 23.54862540960312
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 256
+        },
+        "us": 31.07762522995472
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 376
+        },
+        "us": 37.126123905181885
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 40.19400104880333
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 128
+        },
+        "us": 28.406750410795212
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 32.333750277757645
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 29.14337534457445
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 256
+        },
+        "us": 33.2653746008873
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 33.969251438975334
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "128x256",
+          "tiled_grid": 188
+        },
+        "us": 51.929499953985214
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "128x256",
+          "tiled_grid": 376
+        },
+        "us": 81.17887377738953
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "256x128",
+          "tiled_grid": 188
+        },
+        "us": 47.20374941825867
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "256x128",
+          "tiled_grid": 376
+        },
+        "us": 59.93549898266792
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "o_proj",
+      "M": 256,
+      "N": 4096,
+      "K": 4096
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 34.26262550055981
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 34.26262550055981
+    },
+    "speedup_vs_default": 1.0,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 94
+        },
+        "us": 60.46162545681
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 128
+        },
+        "us": 39.61687348783016
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 141
+        },
+        "us": 42.451124638319016
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 188
+        },
+        "us": 34.26262550055981
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 256
+        },
+        "us": 47.39437438547611
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 376
+        },
+        "us": 44.208625331521034
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 74.03862476348877
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 128
+        },
+        "us": 46.9952505081892
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 51.018126308918
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 40.97224958240986
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 256
+        },
+        "us": 54.35512401163578
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 51.96874961256981
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "128x256",
+          "tiled_grid": 188
+        },
+        "us": 56.1748743057251
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "128x256",
+          "tiled_grid": 376
+        },
+        "us": 72.01962545514107
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "256x128",
+          "tiled_grid": 188
+        },
+        "us": 61.76249869167805
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "256x128",
+          "tiled_grid": 376
+        },
+        "us": 77.20562443137169
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "o_proj",
+      "M": 512,
+      "N": 4096,
+      "K": 4096
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 62.50075250864029
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 62.50075250864029
+    },
+    "speedup_vs_default": 1.0,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 94
+        },
+        "us": 115.61974883079529
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 128
+        },
+        "us": 76.68399810791016
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 141
+        },
+        "us": 78.10550183057785
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 188
+        },
+        "us": 62.50075250864029
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 256
+        },
+        "us": 79.51449975371361
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 376
+        },
+        "us": 67.1323761343956
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 143.0288702249527
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 128
+        },
+        "us": 92.88962557911873
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 96.3442511856556
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 75.40037482976913
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 256
+        },
+        "us": 93.21612492203712
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 75.67274942994118
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "128x256",
+          "tiled_grid": 188
+        },
+        "us": 71.32937386631966
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "128x256",
+          "tiled_grid": 376
+        },
+        "us": 108.51849988102913
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "256x128",
+          "tiled_grid": 188
+        },
+        "us": 81.37400075793266
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "256x128",
+          "tiled_grid": 376
+        },
+        "us": 120.95825001597404
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "gate_up",
+      "M": 1,
+      "N": 28672,
+      "K": 4096
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "64x256",
+        "tiled_grid": 112
+      },
+      "us": 43.48070161384449
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 112
+      },
+      "us": 43.50301675629197
+    },
+    "speedup_vs_default": 1.00051321946563,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 46.954667359067685
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 112
+        },
+        "us": 43.50301675629197
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 44.5308057885421
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 45.095439542803845
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 224
+        },
+        "us": 51.071158626623316
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 46.065543827257656
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 94
+        },
+        "us": 47.22582457358377
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 112
+        },
+        "us": 43.52505165233947
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 141
+        },
+        "us": 45.04378845817165
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 188
+        },
+        "us": 45.24084350519013
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 224
+        },
+        "us": 48.61347508012203
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 376
+        },
+        "us": 45.80701652326082
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 94
+        },
+        "us": 47.04982565160384
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 112
+        },
+        "us": 43.48070161384449
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 141
+        },
+        "us": 44.46007076062654
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 188
+        },
+        "us": 44.39578976547509
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 224
+        },
+        "us": 51.69473614609032
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 376
+        },
+        "us": 46.15438611883866
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "gate_up",
+      "M": 16,
+      "N": 28672,
+      "K": 4096
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 112
+      },
+      "us": 43.60364821919224
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 112
+      },
+      "us": 43.60364821919224
+    },
+    "speedup_vs_default": 1.0,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 47.195930229990104
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 112
+        },
+        "us": 43.60364821919224
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 44.67480642753735
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 45.26820935701069
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 224
+        },
+        "us": 51.1063860173811
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 46.793404378389056
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 94
+        },
+        "us": 47.29333467650832
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 112
+        },
+        "us": 43.70582312868353
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 141
+        },
+        "us": 45.20266725305925
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 188
+        },
+        "us": 45.43887732321756
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 224
+        },
+        "us": 48.82371843906871
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 376
+        },
+        "us": 46.597754746152646
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 94
+        },
+        "us": 47.69740188330935
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 112
+        },
+        "us": 43.78357895633631
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 141
+        },
+        "us": 45.723789616634974
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 188
+        },
+        "us": 46.10778992636162
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 224
+        },
+        "us": 53.10919201164915
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 376
+        },
+        "us": 49.057824569836
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "gate_up",
+      "M": 32,
+      "N": 28672,
+      "K": 4096
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "64x256",
+        "tiled_grid": 112
+      },
+      "us": 44.84084196258009
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 112
+      },
+      "us": 45.97080590432151
+    },
+    "speedup_vs_default": 1.0251994363237955,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 59.197333821079184
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 112
+        },
+        "us": 45.97080590432151
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 47.024561647783244
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 48.13978964822334
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 224
+        },
+        "us": 59.81459743098209
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 50.8204928615637
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 94
+        },
+        "us": 73.84869926854184
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 112
+        },
+        "us": 60.36308773776941
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 141
+        },
+        "us": 56.01024418546442
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 188
+        },
+        "us": 50.694034810651814
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 224
+        },
+        "us": 65.65586098453454
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 376
+        },
+        "us": 53.89164832600376
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 94
+        },
+        "us": 53.682948413648106
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 112
+        },
+        "us": 44.84084196258009
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 141
+        },
+        "us": 47.90442031726503
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 188
+        },
+        "us": 48.723929806759486
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 224
+        },
+        "us": 62.5844210909124
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 376
+        },
+        "us": 54.114245531851786
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 94
+        },
+        "us": 66.8444926278633
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 112
+        },
+        "us": 53.8338255463985
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 141
+        },
+        "us": 49.20252582483124
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 188
+        },
+        "us": 47.503998405055
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 224
+        },
+        "us": 65.04771793097781
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 376
+        },
+        "us": 51.06470250246818
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "gate_up",
+      "M": 48,
+      "N": 28672,
+      "K": 4096
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 49.672842025756836
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 49.672842025756836
+    },
+    "speedup_vs_default": 1.0,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 94
+        },
+        "us": 71.11438533716034
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 112
+        },
+        "us": 55.08701843127869
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 141
+        },
+        "us": 54.17852652700324
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 188
+        },
+        "us": 52.34792985414204
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 224
+        },
+        "us": 71.42245560361627
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 376
+        },
+        "us": 61.01866563161214
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 94
+        },
+        "us": 80.89473373011538
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 112
+        },
+        "us": 64.6641400822422
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 141
+        },
+        "us": 57.23494814153303
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 188
+        },
+        "us": 49.672842025756836
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 224
+        },
+        "us": 72.38596782349704
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 376
+        },
+        "us": 55.724351029647025
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 74.61291447020413
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 112
+        },
+        "us": 57.056843188771026
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 54.26399958761115
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 51.11480595772727
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 224
+        },
+        "us": 66.94975443053664
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 55.35354321463066
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "gate_up",
+      "M": 64,
+      "N": 28672,
+      "K": 4096
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 55.83284194009346
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 55.83284194009346
+    },
+    "speedup_vs_default": 1.0,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 94
+        },
+        "us": 96.66638625295539
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 112
+        },
+        "us": 77.12070147196451
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 141
+        },
+        "us": 68.01024445316247
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 188
+        },
+        "us": 55.83284194009346
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 224
+        },
+        "us": 81.17768220734177
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 376
+        },
+        "us": 63.351578879774664
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 122.6103849578322
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 112
+        },
+        "us": 97.77459763644035
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 86.10806967082776
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 72.00715834634346
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 224
+        },
+        "us": 96.87887576588413
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 77.80154127823678
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "gate_up",
+      "M": 128,
+      "N": 28672,
+      "K": 4096
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 99.12308893705669
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 99.12308893705669
+    },
+    "speedup_vs_default": 1.0,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 94
+        },
+        "us": 184.18329640438682
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 141
+        },
+        "us": 127.08912397685805
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 150
+        },
+        "us": 113.99115595901222
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 188
+        },
+        "us": 99.12308893705669
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 224
+        },
+        "us": 156.2631590324536
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 376
+        },
+        "us": 107.8544583236962
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 230.35481101588198
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 160.28280425489993
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 150
+        },
+        "us": 142.3458216483133
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 123.04379228960003
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 224
+        },
+        "us": 177.24013746830457
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 129.59480703922742
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "128x256",
+          "tiled_grid": 188
+        },
+        "us": 107.96098541795162
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "128x256",
+          "tiled_grid": 376
+        },
+        "us": 122.70947506553247
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "256x128",
+          "tiled_grid": 188
+        },
+        "us": 202.73417757268538
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "256x128",
+          "tiled_grid": 376
+        },
+        "us": 224.79031378762764
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "gate_up",
+      "M": 256,
+      "N": 28672,
+      "K": 4096
+    },
+    "best": {
+      "config": {
+        "large": true,
+        "tiled_max_rows": 0,
+        "large_tile": "128x256",
+        "tiled_grid": 188
+      },
+      "us": 189.64098210920366
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 193.2677888033683
+    },
+    "speedup_vs_default": 1.0191245935020319,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 94
+        },
+        "us": 366.85361360248766
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 141
+        },
+        "us": 245.18119243153353
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 180
+        },
+        "us": 196.44646059002793
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 188
+        },
+        "us": 193.2677888033683
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 300
+        },
+        "us": 230.08870241934795
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 376
+        },
+        "us": 196.73262980946322
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 457.8329722086588
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 305.9339021381579
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 180
+        },
+        "us": 236.30694339149875
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 230.58821025647615
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 300
+        },
+        "us": 271.67340328818875
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 234.34441549736158
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "128x256",
+          "tiled_grid": 188
+        },
+        "us": 189.64098210920366
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "128x256",
+          "tiled_grid": 376
+        },
+        "us": 211.3922771654631
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "256x128",
+          "tiled_grid": 188
+        },
+        "us": 243.5897525988127
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "256x128",
+          "tiled_grid": 376
+        },
+        "us": 267.72659703304896
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "gate_up",
+      "M": 512,
+      "N": 28672,
+      "K": 4096
+    },
+    "best": {
+      "config": {
+        "large": true,
+        "tiled_max_rows": 0,
+        "large_tile": "128x256",
+        "tiled_grid": 188
+      },
+      "us": 362.91831836365816
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 380.54933046039787
+    },
+    "speedup_vs_default": 1.0485812129193015,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 94
+        },
+        "us": 759.1602927760074
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 141
+        },
+        "us": 495.7197256255568
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 184
+        },
+        "us": 379.4560014155873
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 188
+        },
+        "us": 380.54933046039787
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 360
+        },
+        "us": 392.50482592666356
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 376
+        },
+        "us": 383.394810191372
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 949.0380203514769
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 619.906509131716
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 184
+        },
+        "us": 461.64365400347793
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 461.6503799170779
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 360
+        },
+        "us": 459.15143531665467
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 447.15663842987595
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "128x256",
+          "tiled_grid": 188
+        },
+        "us": 362.91831836365816
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "128x256",
+          "tiled_grid": 376
+        },
+        "us": 377.7221043904622
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "256x128",
+          "tiled_grid": 188
+        },
+        "us": 445.8917818571392
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "256x128",
+          "tiled_grid": 376
+        },
+        "us": 478.6773313555801
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "down",
+      "M": 1,
+      "N": 4096,
+      "K": 14336
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 128
+      },
+      "us": 24.16936878685479
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 128
+      },
+      "us": 24.16936878685479
+    },
+    "speedup_vs_default": 1.0,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 25.191352174088763
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 128
+        },
+        "us": 24.16936878685479
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 25.0437474465585
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 27.258090070776035
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 256
+        },
+        "us": 26.982341800724065
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 26.858090280412554
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 94
+        },
+        "us": 27.077766152115554
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 128
+        },
+        "us": 24.229189297100447
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 141
+        },
+        "us": 24.91012564650527
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 188
+        },
+        "us": 26.65369360296576
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 256
+        },
+        "us": 26.02075671290492
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 376
+        },
+        "us": 26.416143855533086
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 94
+        },
+        "us": 25.880216478227496
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 128
+        },
+        "us": 24.58983713442141
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 141
+        },
+        "us": 25.311855582503586
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 188
+        },
+        "us": 25.25045098485173
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 256
+        },
+        "us": 27.123170929986077
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 376
+        },
+        "us": 27.300468436232556
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "down",
+      "M": 16,
+      "N": 4096,
+      "K": 14336
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 128
+      },
+      "us": 25.024576230092094
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 128
+      },
+      "us": 25.024576230092094
+    },
+    "speedup_vs_default": 1.0,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 26.009801271799446
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 128
+        },
+        "us": 25.024576230092094
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 26.097585489084054
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 28.47005440308167
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 256
+        },
+        "us": 28.584072181770395
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 28.85088297697875
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 94
+        },
+        "us": 27.988757099117244
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 128
+        },
+        "us": 25.061910216872757
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 141
+        },
+        "us": 26.028109026384783
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 188
+        },
+        "us": 27.949549056388236
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 256
+        },
+        "us": 27.59034247011752
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 376
+        },
+        "us": 28.40144140226347
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 94
+        },
+        "us": 28.79668463457812
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 128
+        },
+        "us": 28.209729237599415
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 141
+        },
+        "us": 29.493045162510228
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 188
+        },
+        "us": 30.281946465775775
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 256
+        },
+        "us": 35.42616131069424
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 376
+        },
+        "us": 37.8833869556049
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "down",
+      "M": 32,
+      "N": 4096,
+      "K": 14336
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 128
+      },
+      "us": 27.105440964569915
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 128
+      },
+      "us": 27.105440964569915
+    },
+    "speedup_vs_default": 1.0,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 33.05369347065418
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 128
+        },
+        "us": 27.105440964569915
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 29.469261298308503
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 32.26522604624431
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 256
+        },
+        "us": 34.577729465725184
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 34.53160406232954
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 94
+        },
+        "us": 41.1776572734386
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 128
+        },
+        "us": 31.31704502277546
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 141
+        },
+        "us": 32.45088323816523
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 188
+        },
+        "us": 33.813044831559466
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 256
+        },
+        "us": 36.728792362384965
+      },
+      {
+        "config": {
+          "tiled_tile": "256x128",
+          "tiled_grid": 376
+        },
+        "us": 34.82335107820528
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 94
+        },
+        "us": 34.570523210473965
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 128
+        },
+        "us": 31.858594567926083
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 141
+        },
+        "us": 34.66118885590149
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 188
+        },
+        "us": 36.18450422544737
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 256
+        },
+        "us": 44.43127829749305
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 376
+        },
+        "us": 48.75747792355649
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 94
+        },
+        "us": 36.7948106817297
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 128
+        },
+        "us": 28.131027479429502
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 141
+        },
+        "us": 30.88403607273961
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 188
+        },
+        "us": 28.642594277321756
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 256
+        },
+        "us": 35.806702063964295
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 376
+        },
+        "us": 33.29801774239755
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "down",
+      "M": 48,
+      "N": 4096,
+      "K": 14336
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 128
+      },
+      "us": 30.268252432883322
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "128x128",
+        "tiled_grid": 128
+      },
+      "us": 30.268252432883322
+    },
+    "speedup_vs_default": 1.0,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 94
+        },
+        "us": 46.259459074553064
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 128
+        },
+        "us": 37.77556591205769
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 141
+        },
+        "us": 41.628541173161686
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 188
+        },
+        "us": 42.61693653759656
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 256
+        },
+        "us": 56.725190566466736
+      },
+      {
+        "config": {
+          "tiled_tile": "64x256",
+          "tiled_grid": 376
+        },
+        "us": 62.71279180372083
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 94
+        },
+        "us": 44.76684707779068
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 128
+        },
+        "us": 33.5881806708671
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 141
+        },
+        "us": 35.23517191947043
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 188
+        },
+        "us": 31.96324314083065
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 256
+        },
+        "us": 41.85081172633815
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 376
+        },
+        "us": 39.033369975047066
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 41.25304479856749
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 128
+        },
+        "us": 30.268252432883322
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 33.58601879429173
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 36.10205435538077
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 256
+        },
+        "us": 39.89045040027516
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 39.14709778519364
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "down",
+      "M": 64,
+      "N": 4096,
+      "K": 14336
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 37.332614262898765
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 37.332614262898765
+    },
+    "speedup_vs_default": 1.0,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 94
+        },
+        "us": 53.45527975408881
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 128
+        },
+        "us": 39.84951328586888
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 141
+        },
+        "us": 42.15106448611698
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 188
+        },
+        "us": 37.332614262898765
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 256
+        },
+        "us": 49.181551546663854
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 376
+        },
+        "us": 47.048792108759145
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 65.73145883577365
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 128
+        },
+        "us": 48.6320718988642
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 51.285333461589644
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 45.382342897019946
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 256
+        },
+        "us": 55.63300794309324
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 53.133839959496854
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "down",
+      "M": 128,
+      "N": 4096,
+      "K": 14336
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 56.040360046936584
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 56.040360046936584
+    },
+    "speedup_vs_default": 1.0,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 94
+        },
+        "us": 95.08122194994678
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 128
+        },
+        "us": 69.37066713968913
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 141
+        },
+        "us": 70.18810779124766
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 188
+        },
+        "us": 56.040360046936584
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 256
+        },
+        "us": 77.07300701656857
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 376
+        },
+        "us": 70.86991189836382
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 114.67243314863325
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 128
+        },
+        "us": 83.84720484415689
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 82.94673868127771
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 67.79373014295423
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 256
+        },
+        "us": 84.96561995497694
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 79.37181747711456
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "128x256",
+          "tiled_grid": 188
+        },
+        "us": 79.16468542975349
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "128x256",
+          "tiled_grid": 376
+        },
+        "us": 112.80793112677497
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "256x128",
+          "tiled_grid": 188
+        },
+        "us": 115.75682957967122
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "256x128",
+          "tiled_grid": 376
+        },
+        "us": 125.09333550393043
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "down",
+      "M": 256,
+      "N": 4096,
+      "K": 14336
+    },
+    "best": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 99.2922525148134
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 99.2922525148134
+    },
+    "speedup_vs_default": 1.0,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 94
+        },
+        "us": 183.7971833375123
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 128
+        },
+        "us": 128.7654026134594
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 141
+        },
+        "us": 124.79971121023368
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 188
+        },
+        "us": 99.2922525148134
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 256
+        },
+        "us": 138.08518916636973
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 376
+        },
+        "us": 108.05361979716533
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 223.24425465351828
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 128
+        },
+        "us": 155.532828322402
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 150.45232171410913
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 116.60958625174857
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 256
+        },
+        "us": 161.20029140163112
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 123.78969708004513
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "128x256",
+          "tiled_grid": 188
+        },
+        "us": 117.23819509282842
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "128x256",
+          "tiled_grid": 376
+        },
+        "us": 129.92980458714942
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "256x128",
+          "tiled_grid": 188
+        },
+        "us": 142.1171910053975
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "256x128",
+          "tiled_grid": 376
+        },
+        "us": 150.45030267388972
+      }
+    ]
+  },
+  {
+    "kernel": "w4a16_tiled",
+    "shape": {
+      "layer": "down",
+      "M": 512,
+      "N": 4096,
+      "K": 14336
+    },
+    "best": {
+      "config": {
+        "large": true,
+        "tiled_max_rows": 0,
+        "large_tile": "128x256",
+        "tiled_grid": 188
+      },
+      "us": 186.29881712767457
+    },
+    "default": {
+      "config": {
+        "tiled_tile": "64x128",
+        "tiled_grid": 188
+      },
+      "us": 191.82097804438962
+    },
+    "speedup_vs_default": 1.0296414169550556,
+    "all": [
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 94
+        },
+        "us": 372.5546587694873
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 128
+        },
+        "us": 254.22039547482052
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 141
+        },
+        "us": 247.02933027937604
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 188
+        },
+        "us": 191.82097804438962
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 256
+        },
+        "us": 260.9243994360571
+      },
+      {
+        "config": {
+          "tiled_tile": "64x128",
+          "tiled_grid": 376
+        },
+        "us": 194.61606859086868
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 94
+        },
+        "us": 453.72815175099413
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 128
+        },
+        "us": 308.0021626240498
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 141
+        },
+        "us": 298.19991996696405
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 188
+        },
+        "us": 226.89772940970755
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 256
+        },
+        "us": 306.278623976149
+      },
+      {
+        "config": {
+          "tiled_tile": "128x128",
+          "tiled_grid": 376
+        },
+        "us": 219.2275330827043
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "128x256",
+          "tiled_grid": 188
+        },
+        "us": 186.29881712767457
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "128x256",
+          "tiled_grid": 376
+        },
+        "us": 245.20331030493384
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "256x128",
+          "tiled_grid": 188
+        },
+        "us": 222.9685053095087
+      },
+      {
+        "config": {
+          "large": true,
+          "tiled_max_rows": 0,
+          "large_tile": "256x128",
+          "tiled_grid": 376
+        },
+        "us": 277.54162453316354
+      }
+    ]
+  }
+]
