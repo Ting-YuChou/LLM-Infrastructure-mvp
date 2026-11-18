@@ -62,6 +62,10 @@ class NanoVLLMConfig:
     # of max_num_batched_tokens on prefill chunks; "prefill_first": prefill
     # steps and decode steps alternate, and a prefill stalls the decodes.
     scheduling: str = "mixed"
+    # A step's later prompts may be cut too, so its prefill chunks use up
+    # max_num_batched_tokens (vLLM's chunked prefill); false: only the
+    # step's first prompt is ever a partial chunk.
+    fill_prefill_budget: bool = True
     enable_prefix_cache: bool = True
     # "python": block_manager.BlockManager; "cpp": the same radix tree and
     # allocator in C++ (csrc/radix_tree.cpp, built with nanobind on first use).
@@ -258,6 +262,10 @@ class NanoVLLMConfig:
                 )
             ),
             scheduling=str(_env("SCHEDULING", engine.get("scheduling", cls.scheduling))),
+            fill_prefill_budget=_bool_value(
+                _env("FILL_PREFILL_BUDGET", engine.get("fill_prefill_budget")),
+                default=cls.fill_prefill_budget,
+            ),
             enable_prefix_cache=_bool_value(
                 _env("ENABLE_PREFIX_CACHE", engine.get("enable_prefix_cache")),
                 default=cls.enable_prefix_cache,

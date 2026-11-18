@@ -269,8 +269,10 @@ def main() -> None:
         num_kvcache_blocks=max_blocks + 64,
         max_num_seqs=max_batch,
         max_num_batched_tokens=max(4096, max_len),
-        # Phase 0/1 methodology: all prompts prefill, then the batch decodes.
+        # Phase 0/1 methodology: all prompts prefill, then the batch decodes;
+        # whole prompts per prefill step, as in every earlier run.
         scheduling="prefill_first",
+        fill_prefill_budget=False,
         async_scheduling=args.async_scheduling,
         attention_backend=args.attention_backend,
         linear_backend=args.linear_backend,

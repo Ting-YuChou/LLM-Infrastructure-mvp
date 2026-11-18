@@ -6,6 +6,7 @@ the nsys/*.json reports and status.tsv, and writes tables per workload:
   w1  throughput, TTFT and ITL by concurrency, per server config
   w1u the same at c=1 and 16 with prompts no earlier run sent
   w1s the same at c=1, 16 and 64, sampled (temperature 0.7, top-p 0.9)
+  w1r the same by arrival rate (open loop)
   w2  shared-prefix runs
   w3  the background decodes' ITL tail and the long prompts' TTFT
 plus per-step GPU idle and the engine's host phases from nsys.
@@ -46,23 +47,40 @@ def fmt(value, digits=1) -> str:
     return f"{value:.{digits}f}" if isinstance(value, float) else str(value)
 
 
-def w1_tables(rows: list[dict], workload: str = "w1", title: str = "W1: random 1024/256") -> list[str]:
+def w1_tables(
+    rows: list[dict], workload: str = "w1", title: str = "W1: random 1024/256", level: str = "c"
+) -> list[str]:
+    """Tables by ``level``: "c" (concurrency, runs <workload>_c<n>) or "r" (req/s, <workload>_r<n>).
+
+    TTFT and ITL get the mean and the tail next to the median: a server that
+    takes a burst's prompts one at a time has a low TTFT median and many
+    short ITL stalls, one that takes them together the reverse.
+    """
     by_label: dict[str, dict[int, dict]] = defaultdict(dict)
     for r in rows:
-        m = re.fullmatch(rf"{workload}_c(\d+)", r["run"])
+        m = re.fullmatch(rf"{workload}_{level}(\d+)", r["run"])
         if m:
             by_label[r["engine"]][int(m.group(1))] = r
     if not by_label:
         return []
     levels = sorted({c for runs in by_label.values() for c in runs})
+    header = (lambda c: f"c={c}") if level == "c" else (lambda c: f"{c} req/s")
     lines = [f"## {title}", ""]
     for title, key, digits in (
         ("output tok/s", "out_tok_s", 0),
         ("TTFT p50 (ms)", "ttft_p50_ms", 1),
+        ("TTFT mean (ms)", "ttft_mean_ms", 1),
+        ("TTFT p90 (ms)", "ttft_p90_ms", 1),
+        ("TTFT p99 (ms)", "ttft_p99_ms", 1),
         ("ITL p50 (ms)", "itl_p50_ms", 2),
+        ("ITL mean (ms)", "itl_mean_ms", 2),
+        ("ITL p90 (ms)", "itl_p90_ms", 2),
         ("ITL p99 (ms)", "itl_p99_ms", 2),
+        ("end-to-end latency mean (ms)", "e2el_mean_ms", 0),
     ):
-        lines += [f"**{title}**", "", "| config | " + " | ".join(f"c={c}" for c in levels) + " |",
+        if not any(key in r for runs in by_label.values() for r in runs.values()):
+            continue  # a run from before serve_summary.py printed it
+        lines += [f"**{title}**", "", "| config | " + " | ".join(header(c) for c in levels) + " |",
                   "|---|" + "---:|" * len(levels)]
         for label, runs in by_label.items():
             cells = []
@@ -231,6 +249,7 @@ def main() -> None:
     lines += w1_tables(rows)
     lines += w1_tables(rows, "w1u", "W1u: random 1024/128, prompts no earlier run sent (uncached)")
     lines += w1_tables(rows, "w1s", "W1s: random 1024/256, temperature 0.7, top-p 0.9")
+    lines += w1_tables(rows, "w1r", "W1r: random 1024/256 at a fixed arrival rate (Poisson, uncached)", level="r")
     lines += w2_table(rows, out) + w3_table(rows) + offline_table(out)
     lines += nsys_table(out) + server_settings(out)
     (out / "summary.md").write_text("\n".join(lines) + "\n")

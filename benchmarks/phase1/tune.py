@@ -9,7 +9,7 @@ CUDA_GEMV_CONFIG, tiled_launch_config). Configs that fail to compile or run
 (e.g. too much shared memory) are recorded and skipped.
 
   python tune.py --out results/tune                  # all kernels
-  python tune.py --kernels gemv --out results/tune   # decode, decode_fp8, prefill, gemv, cuda_gemv, w4a16, w4a16_tiled
+  python tune.py --kernels gemv --out results/tune   # decode, decode_fp8, prefill, gemv, cuda_gemv, w4a16, w4a16_tiled, w4a16_large
 """
 
 from __future__ import annotations
@@ -366,6 +366,54 @@ def tune_w4a16_tiled():
     return sweep("w4a16_tiled", shapes, configs, make_call, input_bytes, default)
 
 
+def tune_w4a16_large():
+    """gemm_w4a16_large at prefill sizes: each tile on grids of half to twice
+    the SMs and on the ones whose stripes line up with the slices, next to
+    dequantize + cuBLAS (what a profile without "large" runs past 512 rows)."""
+    w4a16 = importlib.import_module("src.serving.nano_vllm.kernels.w4a16")
+    if linear_mod.load_cuda_extension("w4a16") is None:
+        raise RuntimeError("the W4A16 kernels did not build")
+    shapes = [
+        {"layer": layer, "M": m, "N": n, "K": k}
+        for layer, (n, k) in {
+            "qkv": (6144, 4096), "o_proj": (4096, 4096), "gate_up": (28672, 4096),
+            "down": (4096, 14336),
+        }.items()
+        for m in (768, 1024, 2048)
+    ]
+    sms, profile = gpu()["sms"], gpu()["profile"]
+
+    def configs(shape):
+        n, k = shape["N"], shape["K"]
+        out = [{"large": False, "tiled_max_rows": 0}]
+        for name, (tile_m, tile_n) in w4a16.W4A16_LARGE_TILES.items():
+            if n % tile_n:
+                continue
+            chunks = -(-shape["M"] // tile_m)
+            aligned = [w4a16.aligned_grid(n, k, 64, tile_n, limit, chunks) for limit in (sms, 2 * sms)]
+            for grid_size in sorted({sms // 2, 3 * sms // 4, sms, 2 * sms, *aligned}):
+                out.append({"large": True, "tiled_max_rows": 0, "large_tile": name, "tiled_grid": grid_size})
+        return out
+
+    def weight(shape, copy):
+        return w4a16.quantize_w4a16(
+            randn(shape["N"], shape["K"], device="cuda", scale=shape["K"] ** -0.5), layout="tiled"
+        )
+
+    weights = memo_inputs(weight, key=lambda shape: [shape["N"], shape["K"]])
+
+    def make_call(shape, config, copy):
+        x = randn(shape["M"], shape["K"], device="cuda")
+        w = weights(shape, copy)
+        return lambda: w4a16.w4a16_linear(x, w, config=config)
+
+    def default(shape):
+        config = w4a16.w4a16_config(profile)
+        return {"tiled_max_rows": config["tiled_max_rows"], "large": config["large"]}
+
+    return sweep("w4a16_large", shapes, configs, make_call, lambda shape: shape["N"] * shape["K"] // 2, default)
+
+
 def markdown(rows) -> str:
     # "switch": the best config is more than 2% ahead of the current one (run-to-run noise is ~1%).
     info = gpu() if torch.cuda.is_available() else {}
@@ -410,6 +458,7 @@ def main() -> None:
             "cuda_gemv": tune_cuda_gemv,
             "w4a16": tune_w4a16,
             "w4a16_tiled": tune_w4a16_tiled,
+            "w4a16_large": tune_w4a16_large,
         }[name]()
         # Written after each kernel so a failure in a later one keeps these.
         (out / "tune.json").write_text(json.dumps(rows, indent=2))

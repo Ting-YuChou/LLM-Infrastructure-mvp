@@ -85,6 +85,9 @@ engine:
   # "mixed": decodes and prefill chunks share each step's token budget
   # (chunked prefill); "prefill_first": prefill steps stall the decodes.
   scheduling: "mixed"
+  # Cut a step's later prompts too, so prefill chunks use up the budget
+  # (vLLM's chunked prefill); false: only a step's first prompt is cut.
+  fill_prefill_budget: true
   enable_prefix_cache: true
   # "python" or "cpp": the radix tree and block allocator in C++ (nanobind;
   # needs `pip install nanobind` and a C++ compiler, built on first use).

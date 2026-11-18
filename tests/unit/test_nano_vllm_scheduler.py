@@ -293,6 +293,42 @@ def test_mixed_policy_decodes_first_and_fills_the_budget_with_prefill_chunks():
     assert scheduled == [a, b] and not has_prefill
 
 
+@pytest.mark.parametrize("policy", ["mixed", "prefill_first"])
+def test_fill_prefill_budget_cuts_the_last_prompt_instead_of_stopping(policy):
+    def steps(fill):
+        manager = BlockManager(num_blocks=16, block_size=4, enable_prefix_cache=False)
+        scheduler = Scheduler(
+            manager, max_num_seqs=4, max_num_batched_tokens=8, policy=policy,
+            fill_prefill_budget=fill,
+        )
+        a, b, c = _seq([1] * 5, max_tokens=4), _seq([2] * 6, max_tokens=4), _seq([3] * 2, max_tokens=4)
+        for seq in (a, b, c):
+            scheduler.add(seq)
+        scheduled, _ = scheduler.schedule()
+        first = [(seq, seq.num_scheduled_tokens) for seq in scheduled]
+        appended = scheduler.postprocess(scheduled, [7] * len(scheduled))
+        return first, appended, scheduler, (a, b, c)
+
+    first, appended, scheduler, (a, b, c) = steps(fill=False)
+    assert first == [(a, 5)]  # b's 6 tokens do not fit in the 3 left: the step stops
+    assert list(scheduler.waiting) == [b, c] and not b.block_table
+
+    first, appended, scheduler, (a, b, c) = steps(fill=True)
+    assert first == [(a, 5), (b, 3)]  # b's first 3 tokens use up the budget
+    assert appended == [(a, 7)]  # b's partial chunk samples nothing
+    assert list(scheduler.waiting) == [b, c] and b.num_cached_tokens == 3
+
+    scheduled, has_prefill = scheduler.schedule()
+    assert has_prefill
+    rows = [(seq, seq.is_prefill, seq.num_scheduled_tokens) for seq in scheduled]
+    if policy == "mixed":  # a decodes, b finishes its prompt, c fits whole
+        assert rows == [(a, False, 1), (b, True, 3), (c, True, 2)]
+    else:  # prefill steps stall a; b finishes, c fits whole
+        assert rows == [(b, True, 3), (c, True, 2)]
+    assert scheduler.postprocess(scheduled, [8] * len(scheduled))[-2:] == [(b, 8), (c, 8)]
+    assert not scheduler.waiting
+
+
 def test_decode_frees_a_partial_prefill_before_preempting_running_sequences():
     manager = BlockManager(num_blocks=5, block_size=2, enable_prefix_cache=False)
     scheduler = Scheduler(manager, max_num_seqs=2, max_num_batched_tokens=3, policy="mixed")

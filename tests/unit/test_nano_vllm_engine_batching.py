@@ -471,9 +471,12 @@ def test_cancelled_consumer_aborts_sequence_and_frees_kv_blocks():
     _assert_all_blocks_free(engine)
 
 
+@pytest.mark.parametrize("fill_prefill_budget", [False, True])
 @pytest.mark.parametrize("async_scheduling", [False, True])
 @pytest.mark.parametrize("scheduling", ["mixed", "prefill_first"])
-def test_paged_engine_matches_transformers_greedy_decode(tmp_path, scheduling, async_scheduling):
+def test_paged_engine_matches_transformers_greedy_decode(
+    tmp_path, scheduling, async_scheduling, fill_prefill_budget
+):
     from transformers import LlamaConfig, LlamaForCausalLM
 
     from serving.nano_vllm.model import NanoLlamaForCausalLM
@@ -525,6 +528,7 @@ def test_paged_engine_matches_transformers_greedy_decode(tmp_path, scheduling, a
             enable_prefix_cache=True,
             scheduling=scheduling,
             async_scheduling=async_scheduling,
+            fill_prefill_budget=fill_prefill_budget,
         )
         sampling = SamplingOptions(max_tokens=8, **GREEDY)
         try:
@@ -571,13 +575,19 @@ def _run_prompts(model_factory, prompts, sampling, **overrides):
     return asyncio.run(scenario())
 
 
+@pytest.mark.parametrize("fill_prefill_budget", [False, True])
 @pytest.mark.parametrize("scheduling", ["mixed", "prefill_first"])
-def test_async_scheduling_matches_sync_through_preemption(scheduling):
+def test_async_scheduling_matches_sync_through_preemption(scheduling, fill_prefill_budget):
     # 8 blocks of 4 slots for 4 requests growing to 24 tokens: decodes must
     # preempt, and the async run has a token in flight when they do.
     prompts = {name: [10 * i + 1 + j for j in range(6)] for i, name in enumerate("abcd")}
     sampling = SamplingOptions(max_tokens=18, **GREEDY)
-    settings = dict(num_kvcache_blocks=8, max_num_batched_tokens=8, scheduling=scheduling)
+    settings = dict(
+        num_kvcache_blocks=8,
+        max_num_batched_tokens=8,
+        scheduling=scheduling,
+        fill_prefill_budget=fill_prefill_budget,
+    )
     _, sync = _run_prompts(successor_model, prompts, sampling, **settings)
     engine, overlapped = _run_prompts(
         successor_model, prompts, sampling, async_scheduling=True, **settings

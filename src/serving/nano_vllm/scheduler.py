@@ -49,6 +49,12 @@ class Scheduler:
     only up to that cycle's drafts, so the row's KV slots reach as many
     positions further, and a row whose sequence the cycle in flight turns
     out to finish is discarded when it lands.
+
+    A step's prefill chunks: the first waiting prompt gets as much of the
+    budget as it needs. With ``fill_prefill_budget`` every later prompt
+    does too, so the last one may be a partial chunk and the budget is
+    used up (vLLM's chunked prefill); without it the step stops at the
+    first later prompt that does not fit whole.
     """
 
     def __init__(
@@ -59,6 +65,7 @@ class Scheduler:
         policy: str = "prefill_first",
         num_draft_tokens: int = 0,
         chain_cycles: bool = False,
+        fill_prefill_budget: bool = False,
     ) -> None:
         if policy not in SCHEDULING_POLICIES:
             raise ValueError(f"scheduling policy must be one of {SCHEDULING_POLICIES}")
@@ -66,6 +73,7 @@ class Scheduler:
         self.max_num_seqs = max(1, max_num_seqs)
         self.max_num_batched_tokens = max(1, max_num_batched_tokens)
         self.policy = policy
+        self.fill_prefill_budget = fill_prefill_budget
         self.num_draft_tokens = num_draft_tokens  # the most a step drafts per row
         self.step_draft_tokens = num_draft_tokens  # what the step being scheduled does
         # KV slots a sequence may need past its last token: a cycle's
@@ -296,7 +304,7 @@ class Scheduler:
                 cached_blocks = 0
                 num_tokens = seq.num_tokens - seq.num_cached_tokens
 
-            if remaining < num_tokens and scheduled:
+            if remaining < num_tokens and scheduled and not self.fill_prefill_budget:
                 break
 
             if not seq.block_table:

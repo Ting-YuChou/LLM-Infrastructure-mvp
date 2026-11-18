@@ -153,6 +153,7 @@ class EngineCore:
             policy=config.scheduling,
             num_draft_tokens=num_draft_tokens,
             chain_cycles=chain_cycles,
+            fill_prefill_budget=config.fill_prefill_budget,
         )
         self.paged_cache = model.new_paged_cache(
             num_blocks=config.num_kvcache_blocks, block_size=config.kvcache_block_size
