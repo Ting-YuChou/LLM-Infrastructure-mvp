@@ -60,7 +60,8 @@ class _DecodeGraphs:
     max_batch: int
     width: int  # block-table width: enough blocks for max_model_len
     # pinned [2, 5, max_batch]: input_ids, positions, slots, gather rows, and
-    # each row's place among the pending context rows (_PendingContext)
+    # each row's place among the pending context rows (_PendingContext); a
+    # hybrid model's graphs have a sixth row, each sequence's state slot
     host_longs: torch.Tensor
     host_ints: torch.Tensor  # pinned [2, max_batch * (1 + width)]: context_lens, tables
     longs: torch.Tensor
@@ -159,7 +160,8 @@ class _SpecGraphs:
     width: int  # block-table width: max_model_len plus the lookahead
     vocab: int
     # pinned [2, 3, max_batch]: per row its anchor id, the anchor's position,
-    # and the row of the cycle in flight it follows (-1: the two before hold)
+    # and the row of the cycle in flight it follows (-1: the two before hold);
+    # [2, 4, max_batch] for a hybrid model, the fourth its state slot
     host_rows: torch.Tensor
     host_tables: torch.Tensor  # pinned [2, max_batch, width] int32
     rows: torch.Tensor
@@ -258,12 +260,19 @@ class ModelRunner:
         self.cache = cache
         self.block_manager = block_manager
         self.proposer = proposer
+        # A hybrid model's cache (qwen35.py): batches name each row's state slot.
+        self._state_slots = hasattr(cache, "num_state_slots")
+        # With a prefix cache its block manager (state_pool.StatePool) names
+        # the state checkpoints a step takes.
+        self._checkpoints = self._state_slots and getattr(block_manager, "num_checkpoints", 0) > 0
         # Rows a step samples per sequence at most: a verify row's whole block.
         self.block = proposer.num_draft_tokens + 1 if proposer is not None else 1
         lens = sorted({length for length in verify_lens or () if length > 1} | {self.block})
         if proposer is not None and lens[-1] > self.block:
             raise ValueError(f"verify lengths {lens} exceed the proposer's block of {self.block}")
         self.verify_lens = tuple(lens) if proposer is not None else ()
+        if proposer is not None and hasattr(model, "prepare_speculation"):
+            model.prepare_speculation()  # a hybrid model's verify kernels, checked before any step
         self.max_seqs = max_rows
         max_rows *= self.block
         self._graphs: Optional[_DecodeGraphs] = None
@@ -281,6 +290,10 @@ class ModelRunner:
         # The sampled tokens, then a speculative step's accepted counts.
         self.host_out = torch.zeros(2, max_rows + self.max_seqs, dtype=torch.long, pin_memory=cuda)
         self.sampler = Sampler(max_rows, device, seed=seed)
+        # A model whose lm_head reads each row's temperature (qwen35.py's
+        # two-stage head, bind_sampling) is given this sampler's; its steps
+        # then stage the rows' settings before the forward pass, not after.
+        self._stage_first = self._bind_sampling()
         # Coupled sampling (spec.py): the drafts are drawn by a sampler with
         # the same seed, so a draft row and the verify row for its position
         # use the same noise, at ``draft_temperature`` times the request's
@@ -339,18 +352,15 @@ class ModelRunner:
         graph_size = 0
         if not is_prefill and self._graphs is not None:
             graph_size = self._graphs.bucket(rows) or 0
+        flags = None
+        if self._stage_first:
+            flags = self._stage_before_forward(*self._step_sampling(seqs), slot, graph_size)
         logits = self.forward(seqs, is_prefill, gather_rows=gather_rows, slot=slot)
         with nvtx_range("sample"):
-            # A row samples the token at position num_tokens + num_inflight
-            # (the scheduler counts this step's token as in flight after launch).
-            self.sampler.sample(
-                logits,
-                [seq.sampling for seq in seqs],
-                [seq.seq_id for seq in seqs],
-                [seq.num_tokens + seq.num_inflight for seq in seqs],
-                self.sampled,
-                slot=slot,
-            )
+            if flags is None:
+                self.sampler.sample(logits, *self._step_sampling(seqs), self.sampled, slot=slot)
+            else:
+                self.sampler.draw(logits, self.sampled, flags)
             self.host_out[slot, :rows].copy_(self.sampled[:rows], non_blocking=True)
             event = self._events[slot]
             if event is not None:
@@ -409,7 +419,13 @@ class ModelRunner:
             raise ValueError("a cycle that follows one in flight must be one graph")
         with nvtx_range("prepare"):
             input_ids, positions, metadata = self.prepare(seqs, True, spec_rows=num_spec, block=block)
+        # A hybrid model's state checkpoints the prompt chunks after the verify rows pass.
+        planned = self._checkpoints and num_spec < len(seqs)
+        copies = self._plan_checkpoints(seqs, metadata) if planned else None
         spec_tokens = num_spec * block
+        flags = None
+        if self._stage_first:
+            flags = self._stage_before_forward(*self._spec_sampling(seqs, num_spec, block), slot)
         with nvtx_range("draft"):
             block_ids = input_ids[:spec_tokens].view(num_spec, block)
             if bucket is not None:
@@ -432,22 +448,68 @@ class ModelRunner:
                 )
             block_ids[:, 1:] = drafts
         logits = self._forward_prepared(input_ids, positions, metadata, observe=True)
+        if planned:
+            self._take_checkpoints(copies)
         rows = logits.shape[0]
         with nvtx_range("sample"):
-            self.sampler.sample(
-                logits, *self._spec_sampling(seqs, num_spec, block), self.sampled, slot=slot
-            )
+            if flags is None:
+                self.sampler.sample(
+                    logits, *self._spec_sampling(seqs, num_spec, block), self.sampled, slot=slot
+                )
+            else:
+                self.sampler.draw(logits, self.sampled, flags)
             target = self.sampled[:spec_tokens].view(num_spec, block)
             host = self.host_out[slot]
             host[:rows].copy_(self.sampled[:rows], non_blocking=True)
-            host[rows : rows + num_spec].copy_(accept_prefix(drafts, target), non_blocking=True)
+            accepted = accept_prefix(drafts, target)
+            host[rows : rows + num_spec].copy_(accepted, non_blocking=True)
             event = self._events[slot]
             if event is not None:
                 event.record()
+        self._commit_states(metadata.state_slots, num_spec, accepted)
         return StepHandle(
             rows, slot, event, spec_seqs=num_spec, block=block, decode_seqs=num_spec,
             mixed=num_spec < len(seqs),
         )
+
+    @staticmethod
+    def _step_sampling(seqs: list[Sequence]) -> tuple[list, list[int], list[int]]:
+        """Per row of a plain step: sampling options, sequence id and the
+        position it samples, num_tokens + num_inflight (the scheduler counts
+        this step's token as in flight after launch)."""
+        return (
+            [seq.sampling for seq in seqs],
+            [seq.seq_id for seq in seqs],
+            [seq.num_tokens + seq.num_inflight for seq in seqs],
+        )
+
+    def _bind_sampling(self) -> bool:
+        """Give the model this runner's per-row temperatures, if it reads them
+        (``bind_sampling``); whether it does. Again before every capture and
+        step, in case another runner of the model bound its own since."""
+        bind = getattr(self.model, "bind_sampling", None)
+        return bool(bind is not None and bind(self.sampler.params[Sampler.TEMPERATURE].view(torch.float32)))
+
+    def _stage_before_forward(
+        self, options: list, seq_ids: list[int], positions: list[int], slot: int, padded_rows: int = 0
+    ) -> tuple[bool, bool, bool]:
+        """The rows' sampling staged before the forward pass that reads it
+        (``_stage_first``), rows up to ``padded_rows`` (a graph's) greedy;
+        the flags for :meth:`Sampler.draw`."""
+        self._bind_sampling()
+        return self.sampler.stage(
+            options, seq_ids, positions, self.model.config.vocab_size, slot=slot, padded_rows=padded_rows
+        )
+
+    def _commit_states(
+        self, state_slots: Optional[torch.Tensor], num_spec: int, accepted: torch.Tensor
+    ) -> None:
+        """A hybrid model's verify rows leave their sequences' states as
+        they were (qwen35.py): advance each by its anchor and accepted
+        drafts. After the host copy is queued, so the tokens are not behind it."""
+        if self._state_slots:
+            with nvtx_range("commit"):
+                self.model.commit_verify(self.cache, state_slots[:num_spec], accepted + 1)
 
     def has_spec_graph(self, rows: int, block: int) -> bool:
         """Whether a cycle of ``rows`` sequences at verify length ``block``
@@ -527,7 +589,45 @@ class ModelRunner:
         pending_at = self._reserve_pending(self._prepared_slots) if observe else None
         if pending_at is None:
             self.flush_context()
-        return self._forward_prepared(input_ids, positions, metadata, use_graphs, observe, pending_at)
+        planned = self._checkpoints and is_prefill
+        copies = self._plan_checkpoints(seqs, metadata) if planned else None
+        logits = self._forward_prepared(input_ids, positions, metadata, use_graphs, observe, pending_at)
+        if planned:
+            self._take_checkpoints(copies)
+        return logits
+
+    def _take_checkpoints(self, copies: Optional[tuple[list[int], list[int]]]) -> None:
+        """After the forward pass of a step _plan_checkpoints planned: the
+        copies where its chunks end (checkpoint slots), and the block
+        manager's stores (state_pool.StatePool with checkpoints in KV blocks)."""
+        if copies:
+            self.cache.copy_states(*copies)
+        self.block_manager.store_checkpoints()
+
+    def _plan_checkpoints(
+        self, seqs: list[Sequence], metadata: BatchMetadata
+    ) -> Optional[tuple[list[int], list[int]]]:
+        """The state checkpoints this step's prompt chunks pass
+        (state_pool.py). The ones inside a chunk go to the model with the
+        batch (``metadata.state_snapshots``); the ones where a chunk ends are
+        copies of the slots as the step leaves them: returned as (source
+        slots, checkpoint slots) for after the forward pass."""
+        snapshots: list[tuple[int, int, int]] = []
+        src: list[int] = []
+        dst: list[int] = []
+        for index, seq in enumerate(seqs):
+            if not seq.is_prefill:
+                continue
+            start = seq.num_cached_tokens
+            end = start + seq.num_scheduled_tokens
+            for tokens, slot in self.block_manager.checkpoints_for_step(seq, start, end):
+                if tokens < end:
+                    snapshots.append((index, tokens - start, slot))
+                else:
+                    src.append(seq.state_slot)
+                    dst.append(slot)
+        metadata.state_snapshots = snapshots or None
+        return (src, dst) if src else None
 
     def _forward_prepared(
         self,
@@ -643,6 +743,7 @@ class ModelRunner:
             num_slots=self.cache.total_slots,
             device=self.model.device,
             block_rows=spec_rows,
+            state_slots=[seq.state_slot for seq in seqs] if self._state_slots else None,
         )
 
     def _gather_inputs(
@@ -661,7 +762,7 @@ class ModelRunner:
 
     # --- eager kernel variants ------------------------------------------
 
-    def warm_up_eager(self, max_seqs: int) -> None:
+    def warm_up_eager(self, max_seqs: int, max_tokens: Optional[int] = None) -> None:
         """Compile every kernel variant an eager step can use, before serving.
 
         The decode kernel's split count and launch settings are compile-time
@@ -674,12 +775,21 @@ class ModelRunner:
         other specialization (pointer alignment, block-table stride) the same
         for all batches. With a proposer the batches' tokens also go through
         its context writes, as every step's do.
+
+        A model with a ``warm_up_batches(max_seqs, max_tokens)`` method adds
+        its own (query lengths: decode rows, then prompts of at most
+        ``max_tokens`` tokens in all): kernels it picks by the shape of a
+        step's prompts (qwen35.py: the delta rule's builds by the number of
+        prompts, the chunked rule from a number of prompt tokens on).
         """
         if self.model.device.type != "cuda":
             return
         null = self.cache.null_block
         start = time.perf_counter()
         batches = [[1] * rows + [2] for rows in range(max_seqs)] + [[1], [1] * max_seqs]
+        own = getattr(self.model, "warm_up_batches", None)
+        if own is not None:
+            batches += own(max_seqs, max_tokens)
         for query_lens in batches:
             prefill = query_lens[-1] > 1
             tokens = sum(query_lens)
@@ -687,7 +797,7 @@ class ModelRunner:
                 input_ids=[0] * tokens,
                 positions=[p for n in query_lens for p in range(n)],
                 slots=[null * self.cache.block_size] * tokens,
-                block_tables=[[null]] * len(query_lens),
+                block_tables=[[null] * -(-n // self.cache.block_size) for n in query_lens],
                 context_lens=list(query_lens),
                 query_lens=query_lens,
                 is_prefill=prefill,
@@ -743,6 +853,7 @@ class ModelRunner:
             num_slots=self.cache.total_slots,
             device=self.model.device,
             block_rows=rows,
+            state_slots=[self.cache.null_state_slot] * rows if self._state_slots else None,
         )
         self.proposer.propose(
             DraftBatch(
@@ -755,6 +866,8 @@ class ModelRunner:
             )
         )
         self._forward_prepared(input_ids, positions, metadata, use_graphs=False, observe=True)
+        accepted = torch.zeros(rows, dtype=torch.long, device=self.model.device)
+        self._commit_states(metadata.state_slots, rows, accepted)
 
     # --- CUDA graphs for the speculative cycle -----------------------------
 
@@ -779,17 +892,20 @@ class ModelRunner:
         proposer, longest = self.proposer, self.block
         if proposer is None or not getattr(proposer, "device_only", False):
             return
+        self._bind_sampling()
         device = self.model.device
         cuda = device.type == "cuda"
         sizes = [size for size in GRAPH_BATCH_SIZES if size < max_batch] + [max_batch]
         width = self._table_width(max_model_len)
+        # A hybrid model's rows have a fourth entry: the sequence's state slot.
+        entries = 4 if self._state_slots else 3
         graphs = _SpecGraphs(
             max_batch=max_batch,
             width=width,
             vocab=0,
-            host_rows=torch.zeros(2, 3, max_batch, dtype=torch.long, pin_memory=cuda),
+            host_rows=torch.zeros(2, entries, max_batch, dtype=torch.long, pin_memory=cuda),
             host_tables=torch.zeros(2, max_batch, width, dtype=torch.int32, pin_memory=cuda),
-            rows=torch.zeros(3, max_batch, dtype=torch.long, device=device),
+            rows=torch.zeros(entries, max_batch, dtype=torch.long, device=device),
             tables=torch.zeros(max_batch, width, dtype=torch.int32, device=device),
             state=torch.zeros(2, max_batch, dtype=torch.long, device=device),
             offsets=torch.arange(longest, dtype=torch.long, device=device),
@@ -805,7 +921,13 @@ class ModelRunner:
         )
         start = time.perf_counter()
         pool = torch.cuda.graph_pool_handle() if cuda else None
-        with _no_gc_while_capturing():
+        # A model whose captured cycles take other kernels than its eager
+        # steps (qwen35.py's graph_verify_kernels: the verify and commit
+        # kernels) captures them, and compiles them in the eager runs, in
+        # that mode; any other model as it is.
+        graph_kernels = getattr(self.model, "graph_verify_kernels", None)
+        mode = graph_kernels() if graph_kernels is not None else contextlib.nullcontext()
+        with _no_gc_while_capturing(), mode:
             # The longest block and the largest size first: the pool fits all.
             for block in sorted(self.verify_lens, reverse=True):
                 self._stage_null_cycles(graphs, block)
@@ -888,6 +1010,7 @@ class ModelRunner:
             logits_indices=None,  # every row
             num_block_rows=size,
             block_len=block,
+            state_slots=graphs.rows[3, :size] if self._state_slots else None,
         )
         if proposer.tap_layers:
             logits, taps = self.model.forward_batch_taps(
@@ -907,6 +1030,7 @@ class ModelRunner:
         # last: this cycle's rows may have read it.
         graphs.state[0, :size].copy_(target.gather(1, accepted.view(size, 1)).view(-1))
         graphs.state[1, :size].copy_(sample_at.gather(1, accepted.view(size, 1)).view(-1))
+        self._commit_states(metadata.state_slots, size, accepted)
         return logits, drafts
 
     def _spec_drafts(self, graphs: _SpecGraphs, size: int, block: int) -> tuple[torch.Tensor, ...]:
@@ -961,6 +1085,8 @@ class ModelRunner:
         rows = graphs.host_rows[slot]
         rows[:2, start:] = 0
         rows[2, start:] = -1
+        if self._state_slots:
+            rows[3, start:] = self.cache.null_state_slot
         graphs.host_tables[slot, start:] = self.cache.null_block
 
     @torch.inference_mode()
@@ -1011,12 +1137,14 @@ class ModelRunner:
         for row, seq in enumerate(seqs):
             follows = chain[row] if chain is not None else -1
             if follows >= 0:
-                rows[:, row] = (0, 0, follows)
+                rows[:3, row] = (0, 0, follows)
             else:
                 start = seq.num_cached_tokens
                 if start != seq.num_tokens - 1:
                     raise ValueError("a speculative row needs all KV but its last token's")
-                rows[:, row] = (seq.token_ids[start], start, -1)
+                rows[:3, row] = (seq.token_ids[start], start, -1)
+            if self._state_slots:
+                rows[3, row] = seq.state_slot
             table = seq.block_table
             if len(table) > graphs.width:
                 raise ValueError("sequence is longer than max_model_len allows")
@@ -1132,7 +1260,8 @@ class ModelRunner:
         """Capture one decode graph per size in GRAPH_BATCH_SIZES up to max_batch.
 
         Every graph reads the same static buffers, so a step only refills them.
-        Padded rows decode token 0 into the null block with a context of 1.
+        Padded rows decode token 0 into the null block with a context of 1
+        (and for a hybrid model at position 0 into the null state slot).
 
         Every capture and replay in this class runs in inference mode.
         PyTorch keeps the default generator's graph state in tensors made
@@ -1151,12 +1280,14 @@ class ModelRunner:
         cuda = device.type == "cuda"
         sizes = [size for size in GRAPH_BATCH_SIZES if size < max_batch] + [max_batch]
         width = self._table_width(max_model_len)
+        self._bind_sampling()
+        long_rows = 6 if self._state_slots else 5
         graphs = _DecodeGraphs(
             max_batch=max_batch,
             width=width,
-            host_longs=torch.zeros(2, 5, max_batch, dtype=torch.long, pin_memory=cuda),
+            host_longs=torch.zeros(2, long_rows, max_batch, dtype=torch.long, pin_memory=cuda),
             host_ints=torch.zeros(2, max_batch * (1 + width), dtype=torch.int32, pin_memory=cuda),
-            longs=torch.zeros(5, max_batch, dtype=torch.long, device=device),
+            longs=torch.zeros(long_rows, max_batch, dtype=torch.long, device=device),
             ints=torch.zeros(max_batch * (1 + width), dtype=torch.int32, device=device),
             cu_seqlens=torch.arange(max_batch + 1, dtype=torch.int32, device=device),
             logits_indices=torch.arange(max_batch, dtype=torch.long, device=device),
@@ -1257,6 +1388,7 @@ class ModelRunner:
             context_lens_host=[1] * size,
             is_prefill=False,
             logits_indices=graphs.logits_indices[:size],
+            state_slots=graphs.longs[5, :size] if self._state_slots else None,
         )
         positions = graphs.longs[1, :size]
         pending = self._pending
@@ -1281,6 +1413,8 @@ class ModelRunner:
         longs[2, start:] = null * self.cache.block_size
         longs[3, start:] = -1
         longs[4, start:] = self._pending.capacity if self._pending is not None else 0
+        if self._state_slots:
+            longs[5, start:] = self.cache.null_state_slot
         max_batch = graphs.max_batch
         ints = graphs.host_ints[slot]
         ints[start:max_batch] = 1
@@ -1308,6 +1442,8 @@ class ModelRunner:
             longs[1, row] = position
             longs[2, row] = kv_slots[row]
             longs[3, row] = gather_rows[row] if gather_rows is not None else -1
+            if self._state_slots:
+                longs[5, row] = seq.state_slot
             ints[row] = position + 1
             table = seq.block_table
             if len(table) > graphs.width:

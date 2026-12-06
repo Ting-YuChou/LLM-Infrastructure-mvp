@@ -110,6 +110,15 @@ def _times(lens=(1, 2, 3, 4, 6, 10), sizes=(1, 2, 4, 8, 16, 32, 64)):
     }
 
 
+# Qwen3.5-9B with its DFlash drafter on the A100, the startup table of Q7c:
+# 8 and 16 sequences, verify lengths 1-16.
+Q7C_LENS = (1, 2, 3, 4, 6, 10, 16)
+Q7C_TIMES = {
+    **{(8, q): ms for q, ms in zip(Q7C_LENS, (5.78, 7.88, 9.39, 9.69, 11.23, 15.64, 19.27))},
+    **{(16, q): ms for q, ms in zip(Q7C_LENS, (6.29, 9.86, 11.33, 12.92, 16.14, 25.70, 32.42))},
+}
+
+
 # --- the policy --------------------------------------------------------------
 
 
@@ -223,6 +232,63 @@ def test_time_measured_while_serving_favors_longer_cycles():
     assert (3, False) not in policy.extra
 
 
+def test_with_cost_per_length_each_cycle_length_weighs_its_own_time():
+    """cost_per_length: after n steps of a cycle length at a size, its own
+    time over the table weighs n / (n + LENGTH_PRIOR_STEPS) against the time
+    of all the size's cycles, which every length feeds as before."""
+    policy = SpecPolicy(Q7C_LENS, Q7C_TIMES, probe_every=0, cost_per_length=True)
+    times, prior = policy.times, SpecPolicy.LENGTH_PRIOR_STEPS
+    assert policy.cost(16, 16) == times[(16, 16)]  # nothing timed: the table
+    policy.record(16, 6, times[(16, 6)] + 3.0)
+    policy.record(16, 6, times[(16, 6)] + 5.0)
+    shared = policy.extra[(16, True)]
+    assert shared == pytest.approx(3.2)  # 3, then 10% of the way to 5
+    assert policy.length_extra[(16, 6)] == pytest.approx(4.0)  # a length's first steps averaged evenly
+    assert policy.cost(16, 6) == pytest.approx(times[(16, 6)] + shared + 2 / (2 + prior) * (4.0 - shared))
+    # A length not timed yet: the shared time alone, as without cost_per_length.
+    assert policy.cost(16, 16) == pytest.approx(times[(16, 16)] + shared)
+    for _ in range(prior):
+        policy.record(16, 16, times[(16, 16)] + 13.0)
+    shared = policy.extra[(16, True)]
+    assert policy.length_extra[(16, 16)] == pytest.approx(13.0)
+    assert policy.cost(16, 16) == pytest.approx(times[(16, 16)] + shared + 0.5 * (13.0 - shared))
+    # Plain steps keep their kind's time; another size has its own.
+    assert policy.cost(16, 1) == pytest.approx(times[(16, 1)] + shared / SpecPolicy.CYCLE_EXTRA)
+    assert policy.cost(8, 16) == times[(8, 16)]
+    # Past its first steps a length moves at the usual rate, and a stalled step is capped.
+    policy.record(16, 16, times[(16, 16)] + 23.0)
+    assert policy.length_extra[(16, 16)] == pytest.approx(14.0)
+    policy.record(16, 16, 10_000.0)
+    assert policy.length_extra[(16, 16)] == pytest.approx(14.0 + 0.1 * (3 * (times[(16, 16)] + 14.0) - 14.0))
+    policy.set_times(times)
+    assert policy.extra == {} and policy.length_extra == {} and policy.cost(16, 16) == times[(16, 16)]
+    # Without cost_per_length nothing is kept per length.
+    shared_only = SpecPolicy(Q7C_LENS, Q7C_TIMES, probe_every=0)
+    shared_only.record(16, 6, times[(16, 6)] + 3.0)
+    assert shared_only.length_extra == {} and shared_only.cost(16, 16) == pytest.approx(times[(16, 16)] + 3.0)
+
+
+def test_cost_per_length_turns_many_long_sequences_toward_shorter_cycles():
+    """Q7c: 16 sequences of Qwen3.5's long reasoning, the drafter
+    accepting 92% of the drafts at each depth. Over the startup table a
+    cycle of 6 took 3.9 ms more and one of 16 took 12.9. With one time for
+    every cycle length (the two mixed, about 8.4 ms) 16 looks best; timed
+    apart, 6 is, and at the times measured it does yield more a millisecond."""
+    for per_length, expected in ((False, 16), (True, 6)):
+        policy = SpecPolicy(Q7C_LENS, Q7C_TIMES, probe_every=0, cost_per_length=per_length)
+        policy.rates = [0.92] * 15
+        for _ in range(100):
+            policy.record(16, 6, Q7C_TIMES[(16, 6)] + 3.9)
+            policy.record(16, 16, Q7C_TIMES[(16, 16)] + 12.9)
+        assert policy.choose(16) == expected
+    six = policy.expected_tokens(6) / (Q7C_TIMES[(16, 6)] + 3.9)
+    sixteen = policy.expected_tokens(16) / (Q7C_TIMES[(16, 16)] + 12.9)
+    assert six > 1.15 * sixteen
+    # Drafts accepted nearly always: 16 is still worth its time.
+    policy.rates = [0.98] * 15
+    assert policy.choose(16) == 16
+
+
 def test_a_cycle_must_beat_a_plain_step_by_a_margin():
     """5 ms for a plain step; a cycle of 2 yields 1.8 tokens: at 8.5 ms
     that is 6% more per millisecond (not enough), at 8 ms 12.5% more."""
@@ -298,6 +364,78 @@ def test_a_burst_of_prompts_does_not_make_its_kind_look_slow():
     # A later sample weighs more than an earlier one.
     even.record(4, 1, times[(4, 1)] + 60.0, mixed=True, prompt_tokens=700)
     assert 37.5 < even.mixed[(4, False)] < 45.0
+
+
+def test_waiting_prompts_charged_at_a_weight_shorten_steps_with_prompt_rows():
+    """prompt_weight 0 (the default) leaves the waiting prompts out: one or
+    sixty-four, the step is the same. With a weight each waiting prompt is
+    charged the step's time as that many decode rows: the more prompts wait,
+    the shorter the step, down to a plain one; steps without prompt rows do
+    not change."""
+    def policy(weight):
+        chosen = SpecPolicy((1, 2, 3, 4, 6, 10), _times(), probe_every=0, prompt_weight=weight)
+        chosen.rates = [0.8] * 9
+        return chosen
+
+    for batch in (4, 16, 64):
+        alone = policy(0.0).choose(batch, mixed=True)
+        assert [policy(0.0).choose(batch, mixed=waiting) for waiting in (True, 2, 8, 64)] == [alone] * 4
+        for weight in (1.0, 4.0):
+            chosen = [policy(weight).choose(batch, mixed=waiting) for waiting in (1, 2, 4, 8, 16, 64)]
+            assert chosen == sorted(chosen, reverse=True) and chosen[0] <= alone and chosen[-1] == 1
+            assert policy(weight).choose(batch) == policy(0.0).choose(batch)
+    # 4 sequences: one waiting prompt at weight 4 already shortens the step.
+    assert policy(4.0).choose(4, mixed=1) < policy(0.0).choose(4, mixed=1)
+    with pytest.raises(ValueError):
+        SpecPolicy((1, 2), prompt_weight=-1.0)
+
+
+def test_the_prompt_weight_setting(monkeypatch, tmp_path):
+    """None (the default) is the model's own weight; a number overrides it."""
+    assert NanoVLLMConfig(model_name="m").speculative_prompt_weight is None
+    assert NanoVLLMConfig(model_name="m", speculative_prompt_weight=0.0).speculative_prompt_weight == 0.0
+    with pytest.raises(ValueError):
+        NanoVLLMConfig(model_name="m", speculative_prompt_weight=-0.5)
+    assert NanoVLLMConfig.from_yaml(None).speculative_prompt_weight is None
+    monkeypatch.setenv("SPECULATIVE_PROMPT_WEIGHT", "2.5")
+    assert NanoVLLMConfig.from_yaml(None).speculative_prompt_weight == 2.5
+    monkeypatch.setenv("SPECULATIVE_PROMPT_WEIGHT", "none")
+    assert NanoVLLMConfig.from_yaml(None).speculative_prompt_weight is None
+    monkeypatch.delenv("SPECULATIVE_PROMPT_WEIGHT")
+    path = tmp_path / "config.yaml"
+    path.write_text("engine:\n  speculative_prompt_weight: 0\n", encoding="utf-8")
+    assert NanoVLLMConfig.from_yaml(str(path)).speculative_prompt_weight == 0.0
+
+
+def test_llamas_prompt_weight_stays_0_unless_set(tmp_path, target):
+    _, path = target
+    drafter = _drafter_path(tmp_path, 0)
+    assert _core(path, speculative_model=drafter).spec_policy.prompt_weight == 0.0
+    core = _core(path, speculative_model=drafter, speculative_prompt_weight=2.0)
+    assert core.spec_policy.prompt_weight == 2.0
+
+
+def test_config_cost_per_length(monkeypatch, tmp_path):
+    assert NanoVLLMConfig(model_name="m").speculative_cost_per_length is None
+    assert NanoVLLMConfig.from_yaml(None).speculative_cost_per_length is None
+    monkeypatch.setenv("SPECULATIVE_COST_PER_LENGTH", "true")
+    assert NanoVLLMConfig.from_yaml(None).speculative_cost_per_length is True
+    monkeypatch.setenv("SPECULATIVE_COST_PER_LENGTH", "false")
+    assert NanoVLLMConfig.from_yaml(None).speculative_cost_per_length is False
+    monkeypatch.delenv("SPECULATIVE_COST_PER_LENGTH")
+    path = tmp_path / "config.yaml"
+    path.write_text("engine:\n  speculative_cost_per_length: true\n", encoding="utf-8")
+    assert NanoVLLMConfig.from_yaml(str(path)).speculative_cost_per_length is True
+
+
+def test_the_policy_times_cycle_lengths_together_unless_set(tmp_path, target):
+    """speculative_cost_per_length: None is the model's own, which no model
+    sets yet (off, as before); True times each verify length apart."""
+    _, path = target
+    drafter = _drafter_path(tmp_path, 0)
+    assert _core(path, speculative_model=drafter).spec_policy.cost_per_length is False
+    core = _core(path, speculative_model=drafter, speculative_cost_per_length=True)
+    assert core.spec_policy.cost_per_length is True
 
 
 def test_one_mixed_step_in_sixteen_runs_the_other_kind():
@@ -742,7 +880,8 @@ def test_the_policys_choice_follows_the_number_of_running_sequences(tmp_path, ta
 
 def test_the_engine_times_steps_with_prompt_rows_apart(tmp_path, target):
     """Steps with prompt rows next to decode rows go to the policy as such,
-    chosen as such when prompts wait, and every step is counted by kind."""
+    chosen as such when prompts wait (the policy is told how many), and every
+    step is counted by kind."""
     _, path = target
     prompts = list(PROMPTS.values())
     expected, _ = _run(_core(path), prompts)
@@ -756,7 +895,7 @@ def test_the_engine_times_steps_with_prompt_rows_apart(tmp_path, target):
     choose, record = policy.choose, policy.record
 
     def spy_choose(batch, mixed=False):
-        asked.append((mixed, bool(core.scheduler.waiting)))
+        asked.append((mixed, len(core.scheduler.waiting)))
         return choose(batch, mixed)
 
     def spy_record(bucket, length, milliseconds, rate=0.1, mixed=False, prompt_tokens=0):
@@ -767,7 +906,7 @@ def test_the_engine_times_steps_with_prompt_rows_apart(tmp_path, target):
     policy.choose, policy.record = spy_choose, spy_record
     outputs, paths = _run(core, prompts, arrive_every=3)
     assert outputs == expected
-    assert all(mixed == waiting for mixed, waiting in asked) and {mixed for mixed, _ in asked} == {False, True}
+    assert all(mixed == waiting for mixed, waiting in asked) and {bool(mixed) for mixed, _ in asked} == {False, True}
     assert {mixed for _, _, mixed in recorded} == {False, True}
     assert policy.mixed and policy.extra
     stats = core.stats()

@@ -56,6 +56,11 @@ engine:
   num_speculative_tokens: 0
   # "w4a16": quantize the drafter's projections to 4 bits at load.
   speculative_weight_quant: "none"
+  # Above 0: keep the drafter's dense projections too and use the 4-bit ones
+  # (and the quantized draft head) only in calls of at most this many rows.
+  speculative_quant_max_rows: 0
+  # "w8a16" / "w4a16": draft small steps with a quantized copy of lm_head.
+  speculative_head_quant: "none"
   # A sampled request's drafts are drawn with the target's noise for the same
   # positions at this fraction of the request's temperature (1: coupled
   # sampling; 0: the drafter's argmax). The output is the same for any value.

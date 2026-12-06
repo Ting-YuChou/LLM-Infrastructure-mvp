@@ -40,6 +40,14 @@ class BatchMetadata:
     # prefill rows after them get the same fields of their own.
     num_block_rows: int = 0
     block_len: int = 0
+    # Hybrid models only (qwen35.py): [num_seqs] int64, the state slot of each
+    # sequence's Gated DeltaNet states. None for attention-only models.
+    state_slots: Optional[torch.Tensor] = None
+    # Hybrid models only, set by the model runner on a step that takes state
+    # checkpoints partway through a prompt (state_pool.py): (sequence of the
+    # batch, its tokens in this step before the copy, the state slot its
+    # states are copied to).
+    state_snapshots: Optional[list[tuple[int, int, int]]] = None
     # Every sequence has exactly one query token, so the batched decode
     # attention applies (also true for a prefill chunk of one token).
     decode_only: bool = field(init=False)
@@ -71,13 +79,15 @@ def build_batch(
     device: torch.device,
     all_logits: bool = False,
     block_rows: int = 0,
+    state_slots: Optional[list[int]] = None,
 ) -> tuple[torch.Tensor, torch.Tensor, BatchMetadata]:
     """Pack host-side batch lists into device tensors.
 
     Logits come out for the last token of each sequence, except that the
     first ``block_rows`` sequences (a speculative step's verify rows, all of
     one query length) get them for every token; ``all_logits`` asks for
-    every token of every sequence.
+    every token of every sequence. ``state_slots`` (one per sequence) is
+    passed for hybrid models only and travels with the int64 fields.
 
     All int64 fields go in one buffer and all int32 fields in another, staged
     in pinned memory on CUDA, so a batch costs two asynchronous H2D copies.
@@ -102,6 +112,8 @@ def build_batch(
         raise ValueError("slot_mapping references a slot outside the KV cache")
     if block_rows and len(set(query_lens[:block_rows])) != 1:
         raise ValueError("a step's verify rows must come first and have one query length")
+    if state_slots is not None and len(state_slots) != num_seqs:
+        raise ValueError("state_slots must name one slot per sequence")
 
     cu_seqlens = [0]
     for query_len in query_lens:
@@ -127,9 +139,10 @@ def build_batch(
     prefill_tables = flat_tables[lead * width :] if mixed else []
 
     pin = device.type == "cuda"
-    input_ids_t, positions_t, slots_t, logits_t = _pack(
-        [input_ids, positions, slots, logits_indices], torch.long, pin, device
-    )
+    long_parts = [input_ids, positions, slots, logits_indices]
+    if state_slots is not None:
+        long_parts.append(list(state_slots))
+    input_ids_t, positions_t, slots_t, logits_t, *state_slots_t = _pack(long_parts, torch.long, pin, device)
     cu_seqlens_t, context_lens_t, tables_t, prefill_cu_t, prefill_ctx_t, prefill_tables_t = _pack(
         [cu_seqlens, context_lens, flat_tables, prefill_cu, prefill_ctx, prefill_tables],
         torch.int32,
@@ -150,6 +163,7 @@ def build_batch(
         prefill_block_tables=prefill_tables_t.view(num_prefill_rows, width) if mixed else None,
         num_block_rows=block_rows,
         block_len=query_lens[0] if block_rows else 0,
+        state_slots=state_slots_t[0] if state_slots_t else None,
     )
     return input_ids_t, positions_t, metadata
 

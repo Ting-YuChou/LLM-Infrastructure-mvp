@@ -11,6 +11,11 @@ Shapes are static: every sequence owns ``q_max`` query rows (row
 prefill path the block's own K/V are already in the cache: ``context_lens``
 counts them, and query ``t`` sits at position ``context_len - q_len + t``.
 
+``window`` (0: none) is sliding-window attention as the DFlash reference
+(z-lab dflash/model.py, _attention_mask) defines it: a query at position p
+sees the keys at k with p - k < window, and when not causal also
+k - p < window. The keys before the first query's window are not read.
+
 The Triton kernel is the decode kernel (paged_attention.py) with more rows:
 a program owns one (sequence, kv head, split, row tile) and reads its slice
 of the context once for ``block_r`` of the ``q_max * group`` queries of that
@@ -51,6 +56,20 @@ BLOCK_CONFIGS = (  # (smallest batch, config)
     (4, {"block_n": 64, "num_warps": 4, "num_stages": 2, "block_r": 16, "splits_shift": 2}),
     (64, {"block_n": 64, "num_warps": 4, "num_stages": 2}),
 )
+# A config may also set "rows_first" (no tier does): the grid then puts the
+# row tiles and splits first, so the row tiles that read one (sequence, kv
+# head, split) slice of the context launch next to one another and run at
+# the same time, sharing its loads in the L2 cache. Without it they launch
+# batch * kv_heads programs apart, and at many sequences and long contexts a
+# later row tile may find the slice gone from the L2 and read it from memory
+# again. The programs compute the same values in either order.
+# A config may also set "skip_empty" (no tier does): a split that starts past
+# its sequence's context (short contexts leave most splits empty, a split
+# being at least two tiles long) then loads no query and stores no partial
+# result, only its lse of -inf, and the reduce kernel does not load the
+# partial results of a split whose lse is -inf. Without it every split
+# writes a whole partial result and the reduce reads them all. The output
+# bits are the same either way.
 # Tiers of another GPU's profile (device.py); without an entry, the A100's.
 BLOCK_CONFIGS_BY_PROFILE: dict[str, tuple] = {}
 # The most query rows per program for fp32 queries on a device with less
@@ -111,11 +130,21 @@ if TRITON_AVAILABLE:  # pragma: no cover - depends on CUDA/Triton
         VARLEN: tl.constexpr,
         INPUT_PRECISION: tl.constexpr,
         KV_FP8: tl.constexpr,
+        WINDOW: tl.constexpr = 0,
+        ROWS_FIRST: tl.constexpr = False,
+        SKIP_EMPTY: tl.constexpr = False,
     ):
-        seq = tl.program_id(0)
+        # The grid is (batch, kv_heads, splits * row tiles), or with
+        # ROWS_FIRST (splits * row tiles, kv_heads, batch).
+        if ROWS_FIRST:
+            seq = tl.program_id(2)
+            split = tl.program_id(0) // ROW_TILES
+            row_tile = tl.program_id(0) % ROW_TILES
+        else:
+            seq = tl.program_id(0)
+            split = tl.program_id(2) // ROW_TILES
+            row_tile = tl.program_id(2) % ROW_TILES
         kv_head = tl.program_id(1)
-        split = tl.program_id(2) // ROW_TILES
-        row_tile = tl.program_id(2) % ROW_TILES
 
         # This split's context range, as in the decode kernel: a multiple of
         # BLOCK_N and at least two tiles long; splits past the end do no work.
@@ -124,10 +153,19 @@ if TRITON_AVAILABLE:  # pragma: no cover - depends on CUDA/Triton
             q_len = tl.load(q_lens_ptr + seq)
         else:
             q_len = Q_MAX
-        split_len = (context_len + NUM_SPLITS - 1) // NUM_SPLITS
+        if WINDOW > 0:
+            # No row sees a key before the first query's window: the splits
+            # cover the rest, from a multiple of BLOCK_N.
+            lo = tl.maximum(context_len - q_len - WINDOW + 1, 0) // BLOCK_N * BLOCK_N
+            split_len = (context_len - lo + NUM_SPLITS - 1) // NUM_SPLITS
+        else:
+            split_len = (context_len + NUM_SPLITS - 1) // NUM_SPLITS
         split_len = tl.maximum(split_len, 2 * BLOCK_N)
         split_len = (split_len + BLOCK_N - 1) // BLOCK_N * BLOCK_N
-        start = split * split_len
+        if WINDOW > 0:
+            start = lo + split * split_len
+        else:
+            start = split * split_len
         end = tl.minimum(start + split_len, context_len)
 
         # Row r is block token r // GROUP under query head r % GROUP of this
@@ -140,9 +178,12 @@ if TRITON_AVAILABLE:  # pragma: no cover - depends on CUDA/Triton
         live = offs_t < q_len
         rows = (seq * Q_MAX + offs_t).to(tl.int64)
         offs_d = tl.arange(0, HEAD_DIM)
+        q_mask = (row_mask & live)[:, None]
+        if SKIP_EMPTY:  # a split past the context's end needs no query
+            q_mask = q_mask & (start < end)
         q = tl.load(
             q_ptr + rows[:, None] * stride_qb + heads[:, None] * stride_qh + offs_d[None, :],
-            mask=(row_mask & live)[:, None],
+            mask=q_mask,
             other=0.0,
         )
         if KV_FP8:  # decoded keys are their values times 2**-120
@@ -155,6 +196,10 @@ if TRITON_AVAILABLE:  # pragma: no cover - depends on CUDA/Triton
             limit = context_len - q_len + offs_t + 1
         else:
             limit = context_len + offs_t * 0
+        if WINDOW > 0:  # and from p - WINDOW + 1 on (before p + WINDOW when not causal)
+            first = context_len - q_len + offs_t - WINDOW + 1
+            if not CAUSAL:
+                limit = tl.minimum(limit, context_len - q_len + offs_t + WINDOW)
         limit = tl.where(live, limit, 0)
 
         m_i = tl.full([BLOCK_R], _NO_SCORE, dtype=tl.float32)
@@ -182,7 +227,11 @@ if TRITON_AVAILABLE:  # pragma: no cover - depends on CUDA/Triton
             else:
                 scores = tl.dot(q, tl.trans(k), input_precision=INPUT_PRECISION)
                 scores = scores * scale_log2e
-            scores = tl.where(offs_n[None, :] < limit[:, None], scores, float("-inf"))
+            if WINDOW > 0:
+                visible = (offs_n[None, :] < limit[:, None]) & (offs_n[None, :] >= first[:, None])
+                scores = tl.where(visible, scores, float("-inf"))
+            else:
+                scores = tl.where(offs_n[None, :] < limit[:, None], scores, float("-inf"))
             m_new = tl.maximum(m_i, tl.max(scores, axis=1))
             alpha = tl.exp2(m_i - m_new)
             p = tl.exp2(scores - m_new[:, None])
@@ -216,6 +265,9 @@ if TRITON_AVAILABLE:  # pragma: no cover - depends on CUDA/Triton
                 mask=row_mask[:, None],
             )
         else:
+            part_mask = row_mask[:, None]
+            if SKIP_EMPTY:  # nor stores a partial result: the reduce skips it by its lse
+                part_mask = part_mask & (start < end)
             tl.store(
                 part_out_ptr
                 + rows[:, None] * stride_pb
@@ -223,7 +275,7 @@ if TRITON_AVAILABLE:  # pragma: no cover - depends on CUDA/Triton
                 + split * stride_ps
                 + offs_d[None, :],
                 result,
-                mask=row_mask[:, None],
+                mask=part_mask,
             )
             # Base-2 log-sum-exp of the scores this row saw; -inf for none.
             tl.store(
@@ -249,11 +301,14 @@ if TRITON_AVAILABLE:  # pragma: no cover - depends on CUDA/Triton
         GROUP_P2: tl.constexpr,
         HEAD_DIM: tl.constexpr,
         NUM_SPLITS: tl.constexpr,
+        SKIP_EMPTY: tl.constexpr = False,
     ):
         """Merge the splits of one (row, kv head) for its GROUP query heads.
         All splits are loaded at once: a loop over them, with a program per
         (sequence, query head), waits on one load after another and is
-        slower from four splits on (LOG.md, M3)."""
+        slower from four splits on (LOG.md, M3). SKIP_EMPTY: a split whose
+        lse is -inf (no key, or a split the split kernel stored nothing for)
+        is not loaded; its weight is 0 either way."""
         row = tl.program_id(0).to(tl.int64)
         kv_head = tl.program_id(1)
         offs_g = tl.arange(0, GROUP_P2)
@@ -269,13 +324,16 @@ if TRITON_AVAILABLE:  # pragma: no cover - depends on CUDA/Triton
         lse_max = tl.max(lse, axis=1)
         lse_max = tl.where(lse_max == float("-inf"), 0.0, lse_max)
         weights = tl.exp2(lse - lse_max[:, None])
+        part_mask = g_mask[:, None, None]
+        if SKIP_EMPTY:
+            part_mask = part_mask & (lse > float("-inf"))[:, :, None]
         parts = tl.load(
             part_out_ptr
             + row * stride_pb
             + heads[:, None, None] * stride_ph
             + offs_s[None, :, None] * stride_ps
             + offs_d[None, None, :],
-            mask=g_mask[:, None, None],
+            mask=part_mask,
             other=0.0,
         )
         total = tl.sum(weights, axis=1)
@@ -309,12 +367,15 @@ def paged_block_attention_reference(
     causal: bool,
     key_scales: Optional[torch.Tensor] = None,
     value_scales: Optional[torch.Tensor] = None,
+    window: int = 0,
 ) -> torch.Tensor:
     """[batch * q_max, q_heads, head_dim] block queries -> same shape.
 
     ``causal=True`` lets query ``t`` see the keys up to its own position;
     ``causal=False`` lets every query of a sequence see all ``context_len``
-    keys. Rows with ``t >= q_lens[seq]`` return 0; ``q_lens=None`` means
+    keys; ``window`` above 0 keeps only the keys less than ``window``
+    positions away (before the query, and when not causal after it too).
+    Rows with ``t >= q_lens[seq]`` return 0; ``q_lens=None`` means
     every sequence has ``q_max`` queries. Like the decode reference this
     reads the full block-table width and masks, so no size depends on the
     lengths and nothing is read back to the host.
@@ -338,6 +399,11 @@ def paged_block_attention_reference(
     # causal (never past the context, as offsets < q_len), else the context.
     limit = context - q_len + offsets + 1 if causal else context
     valid = (key_pos < limit) & (offsets < q_len)  # [B, q_max, T]
+    if window > 0:
+        position = context - q_len + offsets
+        valid &= key_pos > position - window
+        if not causal:
+            valid &= key_pos < position + window
 
     q = query.float().view(batch, q_max, kv_heads, group, head_dim)
     scores = torch.einsum("bqhgd,bthd->bhgqt", q, keys) * scale
@@ -366,22 +432,25 @@ def paged_block_attention(
     out: Optional[torch.Tensor] = None,
     key_scales: Optional[torch.Tensor] = None,
     value_scales: Optional[torch.Tensor] = None,
+    window: int = 0,
 ) -> torch.Tensor:
     """Block attention (see the module docstring), into ``out`` when given.
 
     ``q_lens=None``: every sequence has ``q_max`` queries (what the engine
     runs). ``key_scales``/``value_scales``: the cache holds e4m3 codes
-    (kernels/fp8.py).
+    (kernels/fp8.py). ``window``: sliding-window attention (0: none).
     """
+    if window < 0:
+        raise ValueError("window must be 0 (none) or positive")
     if use_triton and TRITON_AVAILABLE and query.is_cuda:  # pragma: no cover
         return _paged_block_attention_triton(
             query, key_cache, value_cache, block_tables, context_lens, q_lens, q_max, scale,
             causal, num_splits, config or block_config(block_tables.shape[0], *launch_env(query)),
-            out, key_scales, value_scales,
+            out, key_scales, value_scales, window,
         )
     result = paged_block_attention_reference(
         query, key_cache, value_cache, block_tables, context_lens, q_lens, q_max, scale, causal,
-        key_scales, value_scales,
+        key_scales, value_scales, window,
     )
     return result if out is None else out.copy_(result)
 
@@ -401,6 +470,7 @@ def _paged_block_attention_triton(  # pragma: no cover - depends on CUDA/Triton
     out: Optional[torch.Tensor] = None,
     key_scales: Optional[torch.Tensor] = None,
     value_scales: Optional[torch.Tensor] = None,
+    window: int = 0,
 ) -> torch.Tensor:
     rows, q_heads, head_dim = query.shape
     batch = block_tables.shape[0]
@@ -444,7 +514,10 @@ def _paged_block_attention_triton(  # pragma: no cover - depends on CUDA/Triton
     block_r = max(16, triton.next_power_of_2(q_max * group))
     block_r = min(block_r, config.get("block_r", block_r))
     row_tiles = triton.cdiv(q_max * group, block_r)
-    _paged_block_split_kernel[(batch, kv_heads, num_splits * row_tiles)](
+    rows_first = bool(config.get("rows_first", False))
+    skip_empty = bool(config.get("skip_empty", False))
+    grid = (num_splits * row_tiles, kv_heads, batch) if rows_first else (batch, kv_heads, num_splits * row_tiles)
+    _paged_block_split_kernel[grid](
         query,
         key_cache,
         value_cache,
@@ -483,6 +556,9 @@ def _paged_block_attention_triton(  # pragma: no cover - depends on CUDA/Triton
         VARLEN=q_lens is not None,
         INPUT_PRECISION="ieee" if query.dtype == torch.float32 else "tf32",
         KV_FP8=key_scales is not None,
+        WINDOW=window,
+        ROWS_FIRST=rows_first,
+        SKIP_EMPTY=skip_empty,
         num_warps=config["num_warps"],
         num_stages=config["num_stages"],
     )
@@ -499,6 +575,7 @@ def _paged_block_attention_triton(  # pragma: no cover - depends on CUDA/Triton
             GROUP_P2=triton.next_power_of_2(group),
             HEAD_DIM=head_dim,
             NUM_SPLITS=num_splits,
+            SKIP_EMPTY=skip_empty,
             num_warps=4,
         )
     return out

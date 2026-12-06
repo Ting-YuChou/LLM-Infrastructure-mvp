@@ -11,8 +11,8 @@ import os
 import sys
 import time
 from contextlib import aclosing, asynccontextmanager
-from dataclasses import dataclass
-from typing import Any, AsyncIterator, Callable, List, Optional
+from dataclasses import dataclass, field
+from typing import Any, AsyncIterator, Callable, List, NoReturn, Optional
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse, StreamingResponse
@@ -50,6 +50,11 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+# The most max_tokens a request may ask for, read when this module is imported:
+# REQUEST_MAX_TOKENS raises it for long generations (the engine still checks
+# max_tokens against max_new_tokens and max_model_len).
+REQUEST_MAX_TOKENS = int(os.environ.get("REQUEST_MAX_TOKENS", "4096"))
+
 
 class StreamOptions(BaseModel):
     include_usage: bool = False
@@ -59,7 +64,7 @@ class CompletionRequest(BaseModel):
     model: Optional[str] = None
     prompt: str | List[str]
     # None -> engine default (max_new_tokens, capped to fit max_model_len).
-    max_tokens: Optional[int] = Field(default=None, ge=1, le=4096)
+    max_tokens: Optional[int] = Field(default=None, ge=1, le=REQUEST_MAX_TOKENS)
     temperature: float = Field(default=0.7, ge=0.0, le=2.0)
     top_p: float = Field(default=0.9, ge=0.0, le=1.0)
     top_k: int = Field(default=-1, ge=-1)
@@ -78,7 +83,7 @@ class ChatMessage(BaseModel):
 class ChatCompletionRequest(BaseModel):
     model: Optional[str] = None
     messages: List[ChatMessage]
-    max_tokens: Optional[int] = Field(default=None, ge=1, le=4096)
+    max_tokens: Optional[int] = Field(default=None, ge=1, le=REQUEST_MAX_TOKENS)
     temperature: float = Field(default=0.7, ge=0.0, le=2.0)
     top_p: float = Field(default=0.9, ge=0.0, le=1.0)
     top_k: int = Field(default=-1, ge=-1)
@@ -91,12 +96,25 @@ class ChatCompletionRequest(BaseModel):
 
 @dataclass
 class _StreamState:
-    """What a finished stream reports in its final chunk and metrics."""
+    """What a finished stream reports in its final chunk and metrics.
+
+    The text streamed so far is kept for the completion-token estimate of a
+    stream that ends without the engine's count: in ``text``, or with
+    fast_stream_output in ``pieces``, which appending a token does not copy.
+    """
 
     text: str = ""
     finish_reason: str = "stop"
     prompt_tokens: Optional[int] = None
     completion_tokens: Optional[int] = None
+    pieces: list[str] = field(default_factory=list)
+
+    def streamed_text(self) -> str:
+        return self.text + "".join(self.pieces) if self.pieces else self.text
+
+
+# fast_stream_output: the text slot of an SSE chunk's template (_sse_template).
+_SSE_TEXT_SLOT = "\x00nano-sse-text\x00"
 
 
 class NanoVLLMServer:
@@ -122,6 +140,10 @@ class NanoVLLMServer:
     @asynccontextmanager
     async def _lifespan(self, app: FastAPI):
         del app
+        # uvloop sends a loop turn's writes together, asyncio's own loop each
+        # write at once: a streamed step reaches clients differently.
+        loop = type(asyncio.get_running_loop())
+        logger.info("nano-vLLM event loop: %s.%s", loop.__module__, loop.__qualname__)
         if self.config.eager_load:
             await self._initialize_engine()
         try:
@@ -220,7 +242,7 @@ class NanoVLLMServer:
                         detail="Streaming completions support a single prompt per request.",
                     )
                 arrival = time.time()
-                open_stream = self._open_stream_or_400(
+                open_stream = await self._open_stream(
                     prompts[0], sampling, model_name, endpoint, arrival
                 )
                 return StreamingResponse(
@@ -295,7 +317,7 @@ class NanoVLLMServer:
 
             if request.stream:
                 arrival = time.time()
-                open_stream = self._open_stream_or_400(
+                open_stream = await self._open_stream(
                     prompt, sampling, model_name, endpoint, arrival
                 )
                 return StreamingResponse(
@@ -410,16 +432,39 @@ class NanoVLLMServer:
         try:
             seq = prepare(prompt, sampling)
         except InvalidRequestError as exc:
-            start_request_tracking(model_name)
-            finish_request_tracking(
-                model_name=model_name,
-                endpoint=endpoint,
-                start_time=arrival,
-                status="error",
-                error_type=type(exc).__name__,
-            )
-            raise HTTPException(status_code=400, detail=str(exc)) from exc
+            self._reject(exc, model_name, endpoint, arrival)
         return lambda: stream_request(seq)
+
+    async def _open_stream(
+        self,
+        prompt: str,
+        sampling: SamplingOptions,
+        model_name: str,
+        endpoint: str,
+        arrival: float,
+    ) -> Callable[[], AsyncIterator[str | StreamOutput]]:
+        """_open_stream_or_400, with the prompt tokenized on a worker thread
+        when config.tokenize_in_thread asks for it."""
+        prepare = getattr(self.engine, "prepare_request_async", None)
+        stream_request = getattr(self.engine, "stream_request", None)
+        if not self.config.tokenize_in_thread or prepare is None or stream_request is None:
+            return self._open_stream_or_400(prompt, sampling, model_name, endpoint, arrival)
+        try:
+            seq = await prepare(prompt, sampling)
+        except InvalidRequestError as exc:
+            self._reject(exc, model_name, endpoint, arrival)
+        return lambda: stream_request(seq)
+
+    def _reject(self, exc: InvalidRequestError, model_name: str, endpoint: str, arrival: float) -> NoReturn:
+        start_request_tracking(model_name)
+        finish_request_tracking(
+            model_name=model_name,
+            endpoint=endpoint,
+            start_time=arrival,
+            status="error",
+            error_type=type(exc).__name__,
+        )
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     async def _stream_text(
         self,
@@ -458,6 +503,7 @@ class NanoVLLMServer:
         """
         first_token_seen = False
         last_token_time: Optional[float] = None
+        keep_pieces = self._fast_stream_output()
         async with aclosing(open_stream()) as outputs:
             async for output in outputs:
                 if isinstance(output, str):
@@ -470,7 +516,10 @@ class NanoVLLMServer:
                         state.completion_tokens = output.completion_tokens
                 if not text and not new_tokens:
                     continue
-                state.text += text
+                if keep_pieces:
+                    state.pieces.append(text)
+                else:
+                    state.text += text
                 now = time.time()
                 if not first_token_seen:
                     record_time_to_first_token(model_name, now - arrival)
@@ -492,13 +541,16 @@ class NanoVLLMServer:
         format_chunk: Callable[[str], dict],
         format_final: Callable[[str], dict],
         format_usage: Optional[Callable[[dict], dict]] = None,
+        format_chunk_sse: Optional[Callable[[str], str]] = None,
     ) -> AsyncIterator[str]:
         """SSE body with request tracking that always balances.
 
         Tracking starts inside the generator and finishes in ``finally``: a
         client disconnect surfaces here as CancelledError or GeneratorExit
         (neither is an Exception), and closing the inner streams aborts the
-        engine sequence so its KV blocks are freed.
+        engine sequence so its KV blocks are freed. ``format_chunk_sse``, when
+        given, makes a text chunk's SSE line itself (the same bytes as
+        ``format_chunk`` through _format_sse_payload).
         """
         start_request_tracking(model_name)
         state = _StreamState()
@@ -508,8 +560,12 @@ class NanoVLLMServer:
                 async with aclosing(
                     self._stream_chunks(open_stream, model_name, arrival, state)
                 ) as chunks:
-                    async for text in chunks:
-                        yield self._format_sse_payload(format_chunk(text))
+                    if format_chunk_sse is not None:
+                        async for text in chunks:
+                            yield format_chunk_sse(text)
+                    else:
+                        async for text in chunks:
+                            yield self._format_sse_payload(format_chunk(text))
             yield self._format_sse_payload(format_final(state.finish_reason))
             if format_usage is not None:
                 yield self._format_sse_payload(
@@ -544,7 +600,7 @@ class NanoVLLMServer:
         completion_tokens = (
             state.completion_tokens
             if state.completion_tokens is not None
-            else self._estimate_completion_tokens(state.text)
+            else self._estimate_completion_tokens(state.streamed_text())
         )
         return {
             "prompt_tokens": prompt_tokens,
@@ -575,6 +631,17 @@ class NanoVLLMServer:
         )
 
     def _format_chat_prompt(self, messages: List[ChatMessage]) -> str:
+        tokenizer = getattr(self.engine, "tokenizer", None)
+        if self.config.chat_template == "auto" and getattr(tokenizer, "chat_template", None):
+            prompt = tokenizer.apply_chat_template(
+                [{"role": message.role, "content": message.content} for message in messages],
+                tokenize=False,
+                add_generation_prompt=True,
+                enable_thinking=self.config.chat_enable_thinking,
+            )
+            # The engine encodes with special tokens, which adds BOS again.
+            bos = getattr(tokenizer, "bos_token", None)
+            return prompt[len(bos) :] if bos and prompt.startswith(bos) else prompt
         return (
             "\n".join(f"{message.role}: {message.content}" for message in messages)
             + "\nassistant:"
@@ -582,6 +649,24 @@ class NanoVLLMServer:
 
     def _format_sse_payload(self, payload: dict) -> str:
         return f"data: {json.dumps(payload, ensure_ascii=False)}\n\n"
+
+    def _fast_stream_output(self) -> bool:
+        """The engine's config.fast_stream_output (resolved when it loaded)."""
+        return bool(getattr(self.engine, "fast_stream_output", False))
+
+    def _sse_template(self, payload: dict) -> Optional[Callable[[str], str]]:
+        """With fast_stream_output: an SSE line maker for ``payload`` with its
+        one text value at _SSE_TEXT_SLOT, which is _format_sse_payload's line
+        with the text's JSON in that place (json.dumps encodes a string the
+        same wherever it sits), so no dict is built and dumped a token. None
+        when the setting is off or the slot is not found exactly once."""
+        if not self._fast_stream_output():
+            return None
+        line = self._format_sse_payload(payload)
+        head, slot, tail = line.partition(json.dumps(_SSE_TEXT_SLOT, ensure_ascii=False))
+        if not slot or slot in tail:
+            return None
+        return lambda text: head + json.dumps(text, ensure_ascii=False) + tail
 
     def _stream_completion(
         self,
@@ -623,6 +708,7 @@ class NanoVLLMServer:
                 if include_usage
                 else None
             ),
+            format_chunk_sse=self._sse_template(chunk(_SSE_TEXT_SLOT)),
         )
 
     def _stream_chat_completion(
@@ -656,6 +742,14 @@ class NanoVLLMServer:
                 sent_role = True
             return chunk(delta)
 
+        # fast_stream_output: the chunks after the first (which names the role).
+        content_line = self._sse_template(chunk({"content": _SSE_TEXT_SLOT}))
+
+        def content_chunk_sse(text: str) -> str:
+            if sent_role:
+                return content_line(text)
+            return self._format_sse_payload(content_chunk(text))
+
         return self._tracked_stream(
             open_stream,
             model_name,
@@ -669,6 +763,7 @@ class NanoVLLMServer:
                 if include_usage
                 else None
             ),
+            format_chunk_sse=content_chunk_sse if content_line is not None else None,
         )
 
     def _chunk_text(self, text: str) -> List[str]:

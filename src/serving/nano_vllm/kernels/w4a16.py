@@ -380,7 +380,9 @@ def unpack_w4a16(qweight: torch.Tensor) -> torch.Tensor:
 def dequantize_w4a16(weight: W4A16Weight, dtype: Optional[torch.dtype] = None) -> torch.Tensor:
     """(q - z) * s in fp32, rounded once to ``dtype`` (default: the scales' dtype)."""
     dtype = dtype or weight.dtype
-    if weight.qweight.is_cuda and dtype == weight.dtype:
+    # The CUDA dequantizers take bf16 and fp16 scales; fp32 (a drafter next to
+    # an fp32 target in the tests) goes through the operations below.
+    if weight.qweight.is_cuda and dtype == weight.dtype and dtype in (torch.bfloat16, torch.float16):
         extension = load_cuda_extension("w4a16")
         if extension is not None:  # pragma: no cover - depends on CUDA
             if weight.layout == "tiled":

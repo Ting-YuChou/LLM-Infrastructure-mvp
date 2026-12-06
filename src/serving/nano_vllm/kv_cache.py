@@ -110,6 +110,11 @@ class PagedKVCache:
     ([num_blocks + 1, block_size, kv_heads] per layer; kernels/fp8.py);
     ``dtype`` stays the model's, what update() takes and read_sequence()
     returns. With "auto" the scale lists hold None.
+
+    ``single_tensor``: every layer's keys and values are views of one tensor
+    ``kv`` ([2, layers, num_blocks + 1, ...]; each view as contiguous as a
+    tensor of its own), so one operation reaches a block in every layer
+    (qwen35.py keeps state checkpoints in KV blocks). Default: a tensor each.
     """
 
     num_layers: int
@@ -120,6 +125,7 @@ class PagedKVCache:
     dtype: torch.dtype
     device: torch.device | str
     kv_cache_dtype: str = "auto"
+    single_tensor: bool = False
 
     def __post_init__(self) -> None:
         if self.kv_cache_dtype not in KV_CACHE_DTYPES:
@@ -134,14 +140,20 @@ class PagedKVCache:
         storage = torch.float8_e4m3fn if self.quantized else self.dtype
         # Zeroed, not empty: attention reads whole blocks and masks the slots
         # past a sequence's length, and those must not hold NaN bit patterns.
-        self.keys = [
-            torch.zeros(shape, dtype=storage, device=self.device)
-            for _ in range(self.num_layers)
-        ]
-        self.values = [
-            torch.zeros(shape, dtype=storage, device=self.device)
-            for _ in range(self.num_layers)
-        ]
+        self.kv: Optional[torch.Tensor] = None
+        if self.single_tensor:
+            self.kv = torch.zeros((2, self.num_layers, *shape), dtype=storage, device=self.device)
+            self.keys = list(self.kv[0].unbind(0))
+            self.values = list(self.kv[1].unbind(0))
+        else:
+            self.keys = [
+                torch.zeros(shape, dtype=storage, device=self.device)
+                for _ in range(self.num_layers)
+            ]
+            self.values = [
+                torch.zeros(shape, dtype=storage, device=self.device)
+                for _ in range(self.num_layers)
+            ]
         self.key_scales: list[Optional[torch.Tensor]] = [
             torch.zeros(shape[:-1], dtype=torch.float32, device=self.device) if self.quantized else None
             for _ in range(self.num_layers)
@@ -154,6 +166,13 @@ class PagedKVCache:
     @property
     def quantized(self) -> bool:
         return self.kv_cache_dtype == "fp8"
+
+    def _quantize(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        """[..., head_dim] -> a quantized cache's codes (one byte each) and the vectors' scales."""
+        return fp8_quantize_reference(x)
+
+    def _dequantize(self, codes: torch.Tensor, scale: torch.Tensor) -> torch.Tensor:
+        return fp8_dequantize_reference(codes, scale)
 
     @property
     def null_block(self) -> int:
@@ -219,8 +238,8 @@ class PagedKVCache:
         if self.quantized:
             # Indexing goes through uint8 views: not every device implements
             # index ops for float8.
-            key, key_scale = fp8_quantize_reference(key)
-            value, value_scale = fp8_quantize_reference(value)
+            key, key_scale = self._quantize(key)
+            value, value_scale = self._quantize(value)
             key, value = key.view(torch.uint8), value.view(torch.uint8)
             flat_keys, flat_values = flat_keys.view(torch.uint8), flat_values.view(torch.uint8)
             self.key_scales[layer_idx].view(self.total_slots, -1)[slot_mapping] = key_scale
@@ -273,8 +292,8 @@ class PagedKVCache:
             value = flat_values.view(torch.uint8).index_select(0, slot_tensor).view(fp8)
             key_scale = self.key_scales[layer_idx].view(self.total_slots, -1).index_select(0, slot_tensor)
             value_scale = self.value_scales[layer_idx].view(self.total_slots, -1).index_select(0, slot_tensor)
-            key = fp8_dequantize_reference(key, key_scale).to(self.dtype)
-            value = fp8_dequantize_reference(value, value_scale).to(self.dtype)
+            key = self._dequantize(key, key_scale).to(self.dtype)
+            value = self._dequantize(value, value_scale).to(self.dtype)
         else:
             key = flat_keys.index_select(0, slot_tensor)
             value = flat_values.index_select(0, slot_tensor)

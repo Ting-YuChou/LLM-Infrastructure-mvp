@@ -367,6 +367,35 @@ def test_eos_ids_from_generation_config_list_and_stop_token_ids(tmp_path):
     assert (length.token_ids, length.finish_reason) == ([96], "length")
 
 
+def test_the_step_trace_has_the_frontends_side(tmp_path, monkeypatch):
+    """NANO_STEP_TRACE: the core's events in the file, the frontend's (a
+    prompt tokenized, handed to the core, its first token back) in the file
+    + ".frontend"."""
+    path = tmp_path / "trace.jsonl"
+    monkeypatch.setenv("NANO_STEP_TRACE", str(path))
+    script = b"hello world"
+
+    async def scenario():
+        engine = _engine(ByteTokenizer(), script_model(script, 2))
+        try:
+            seq = engine.prepare_request("ab", SamplingOptions(max_tokens=4, **GREEDY))
+            await _collect(engine, seq)
+            await _wait_for(engine.scheduler.is_finished)
+        finally:
+            await engine.shutdown()
+        return seq
+
+    seq = asyncio.run(scenario())
+    frontend = [json.loads(line) for line in Path(str(path) + ".frontend").read_text().splitlines()]
+    assert [e["ev"] for e in frontend] == ["tokenized", "submitted", "first_token"]
+    assert all(e["req"] == seq.seq_id for e in frontend)
+    assert frontend[0]["received"] <= frontend[0]["t"] <= frontend[1]["t"] <= frontend[2]["t"]
+    assert frontend[0]["prompt"] == seq.num_prompt_tokens
+    core = [json.loads(line) for line in path.read_text().splitlines()]
+    assert core[0]["ev"] == "add" and core[0]["req"] == seq.seq_id
+    assert sum(e["ev"] == "launch" for e in core) == sum(e["ev"] == "collect" for e in core) >= 4
+
+
 @pytest.mark.parametrize("async_scheduling", [False, True])
 def test_stop_string_halts_streaming_generation(async_scheduling):
     prompt = "ab"
