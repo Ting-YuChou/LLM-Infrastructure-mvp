@@ -69,6 +69,7 @@ def test_rows_are_named_by_the_plan_and_rated_against_their_state_bytes(tmp_path
 def test_verify_cases_pick_the_models_kernels():
     """The kernels the model's CUDA-graph cycles take (qwen35.gdn_verify_splits,
     Q4t's table), or a table's given."""
+    pytest.importorskip("torch")  # kbench_qwen35 imports it
     kbench = _load("kbench_qwen35")
     cases = {f"{c['sequences']}:{c['block']}": c for c in kbench.verify_cases("1:16,1:2,2:16,4:6,16:6,64:10,64:2")}
     assert cases["1:16"]["chunk"] and cases["1:16"]["split"] == 32

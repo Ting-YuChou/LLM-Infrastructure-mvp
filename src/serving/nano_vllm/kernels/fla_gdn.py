@@ -692,4 +692,3 @@ def fla_warm_up(
         keys, gates, values, states, as_tensor([0, half]), as_tensor([half, tokens - half]), as_tensor([0, 1]),
         as_tensor([0, 0]), torch.empty_like(values), key_heads, as_tensor(pairs), as_tensor(offsets), chunks,
     )
-

@@ -9,6 +9,9 @@ from pathlib import Path
 
 import pytest
 
+# The nano_vllm package imports numpy and torch.
+pytest.importorskip("torch")
+
 sys.path.insert(0, str(Path(__file__).parent.parent.parent / "src"))
 
 from serving.nano_vllm import compile_log  # noqa: E402

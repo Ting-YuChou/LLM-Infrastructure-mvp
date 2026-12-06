@@ -511,4 +511,3 @@ def test_accepted_drafts_of_a_sampled_request_inside_the_cycle_graphs(checkpoint
     assert _generate(core, [prompt], options, arrivals=[0]) == [expected]
     stats = core.stats()
     assert stats["spec_num_accepted_tokens"] > stats["spec_num_drafts"]
-
