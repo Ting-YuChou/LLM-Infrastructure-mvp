@@ -7,10 +7,14 @@ and with 4-bit weights, greedy or sampled. With the public DFlash drafter it
 does lossless speculative decoding, and on the AWQ checkpoint it serves more
 tokens per second than vLLM 0.33.0 with the same drafter at every load measured.
 
-All numbers below come from a Google Colab A100-SXM4-40GB with Llama 3.1 8B
-Instruct. Each comparison was measured in a single run on a single VM, except
-the speculative decoding baselines, which come from an earlier VM of the same
-type. Nothing has been measured on other GPUs.
+It also serves Qwen3.5-9B, a hybrid of Gated DeltaNet and attention layers.
+With vLLM 0.34.0 and SGLang 0.5.23 loading the same 4-bit checkpoint on the
+same GPU, nano serves the most tokens per second in every cell of the final
+comparison, with or without speculative decoding ([below](#qwen35-9b)).
+
+All numbers below come from a Google Colab A100-SXM4-40GB. Each Llama 3.1 8B
+comparison was measured in a single run on a single VM, except the speculative
+decoding baselines, which come from an earlier VM of the same type.
 
 ## Results
 
@@ -159,6 +163,29 @@ measured in that same run, and SGLang was not part of it.
 - **Starting point**: the first version of nano took 44.1 ms per token at b=1
   and 619 ms per decode step at b=16. It now takes 12.05 and 14.13 ms.
 
+### Qwen3.5-9B
+
+Qwen3.5-9B has 24 Gated DeltaNet layers, which keep a fixed-size recurrent
+state per sequence, and 8 attention layers. nano, vLLM 0.34.0 and SGLang 0.5.23
+load the same 4-bit checkpoint, `cyankiwi/Qwen3.5-9B-AWQ-4bit`, and nano runs
+it losslessly by default (bf16 KV cache, fp32 recurrent states, an exact bf16
+`lm_head`):
+
+- **Speculative decoding** with the public DFlash drafter
+  (`z-lab/Qwen3.5-9B-DFlash`): the highest tok/s in all 24 cells of real text,
+  1.15× to 2.09× the best of eight vLLM and SGLang servers (geometric mean
+  1.42×).
+- **Without a drafter**: the highest tok/s in all 13 serving cells (geometric
+  mean 1.12×), and the lowest TTFT p50 and mean E2EL in every one.
+- **Offline decode**: 0.95× to 0.99× of vLLM's step time at batch 1 to 256.
+- **Long reasoning** (thinking on, up to 16k output tokens) with drafters:
+  1.86× the best vLLM server's tok/s at c=1 and 1.29× at c=16.
+- **int8 KV cache** (opt-in): +18% tok/s on long outputs at c=16 and c=64, with
+  GSM8K accuracy unchanged.
+
+The tables, where nano loses, and the runs:
+[benchmarks/qwen35/README.md](../../../benchmarks/qwen35/README.md).
+
 ## What's inside
 
 Engine:
@@ -199,6 +226,20 @@ Kernels (`kernels/`):
   residual add + RMSNorm, and SiLU-and-mul
 - `linear.py`, `csrc/gemv_bf16.cu`: the BF16 decode GEMV, in Triton and in CUDA
 
+Qwen3.5-9B (`qwen35.py`):
+
+- Recurrent-state slots, and checkpoints of those states kept in KV blocks,
+  which give the hybrid model a prefix cache (`state_pool.py`)
+- Gated DeltaNet kernels: a layer's decode step in one launch
+  (`kernels/gdn.py`); prefill with a CUDA delta rule, or FLA's chunked rule for
+  long prompts (`gdn_prefill.py`, `gdn_rule.py`, `fla_gdn.py`); a speculative
+  step's verify and commit, one launch each (`gdn_verify.py`)
+- W4A16 for the checkpoint's group-32 scales (`w4a16_g32.py`,
+  `csrc/w4a16_g32*.cu`), and the 248k-vocabulary `lm_head` in two stages: int8
+  logits pick the candidate rows, bf16 computes only those (`two_stage_head.py`)
+- Triton launches without Triton's per-launch host work (`fast_launch.py`), and
+  the 8-bit KV cache in int8 or e4m3 codes (`kv_pairs.py`)
+
 ## Run it
 
 ```bash
@@ -212,6 +253,11 @@ fp8` turns on the FP8 KV cache. `engine.speculative_model` (a DFlash drafter,
 for example `z-lab/LLaMA3.1-8B-Instruct-DFlash-UltraChat`) turns on speculative
 decoding; `engine.speculative_weight_quant: w4a16` quantizes the drafter to 4
 bits at load.
+
+For Qwen3.5-9B, point `model.name` at the BF16 checkpoint or at a
+compressed-tensors 4-bit one such as `cyankiwi/Qwen3.5-9B-AWQ-4bit` (quantizing
+at load is Llama only). The settings behind its results are in
+[benchmarks/qwen35/README.md](../../../benchmarks/qwen35/README.md#run-it).
 
 The benchmarks run on Colab through a single driver script, which starts a VM,
 runs the steps and downloads the results:
@@ -244,6 +290,7 @@ needs a GPU.
 | TTFT with piecewise CUDA graphs | [ttft summary](../../../benchmarks/phase2/results/ttft-20261023-041614-colab/summary.md) | [phase2 README](../../../benchmarks/phase2/README.md) |
 | Decode attention kernel | [run5 kbench](../../../benchmarks/phase1/results/20261022-p1-run5/kbench/kbench.md) | [phase1 README](../../../benchmarks/phase1/README.md) |
 | Baseline and roofline | [phase0 summary](../../../benchmarks/phase0/results/20261022-colab-a100-40gb/summary.md) | [phase0 README](../../../benchmarks/phase0/README.md) |
+| Qwen3.5-9B vs vLLM / SGLang | [q6 summary](../../../benchmarks/qwen35/results/q6-20261128-012931-colab/summary.md) | [qwen35 README](../../../benchmarks/qwen35/README.md) |
 
 Every run, including failures and fixes, is logged in `LOG.md` in each
 `benchmarks/phase*/` directory.
