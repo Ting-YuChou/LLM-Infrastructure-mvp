@@ -1,0 +1,136 @@
+{
+ "label": "vllm_q7t_math_think_c1",
+ "requests": 4,
+ "output_tokens": 58389,
+ "output_len_min": 9237,
+ "output_len_max": 16384,
+ "tokens_per_chunk": 1.0,
+ "positions": "exact",
+ "window": 1024,
+ "buckets": [
+  {
+   "from": 0,
+   "to": 2048,
+   "tokens": 8188,
+   "ms_per_token": 6.454,
+   "chunk_ms_p50": 6.451,
+   "chunk_ms_p90": 6.549,
+   "chunk_ms_p99": 6.744
+  },
+  {
+   "from": 2048,
+   "to": 4096,
+   "tokens": 8192,
+   "ms_per_token": 6.519,
+   "chunk_ms_p50": 6.513,
+   "chunk_ms_p90": 6.612,
+   "chunk_ms_p99": 6.751
+  },
+  {
+   "from": 4096,
+   "to": 8192,
+   "tokens": 16384,
+   "ms_per_token": 6.607,
+   "chunk_ms_p50": 6.609,
+   "chunk_ms_p90": 6.712,
+   "chunk_ms_p99": 6.847
+  },
+  {
+   "from": 8192,
+   "to": 16384,
+   "tokens": 25621,
+   "ms_per_token": 6.759,
+   "chunk_ms_p50": 6.756,
+   "chunk_ms_p90": 6.889,
+   "chunk_ms_p99": 7.035
+  }
+ ],
+ "per_request": [
+  {
+   "output_len": 9237,
+   "chunks": 9236,
+   "per_chunk": 1.0,
+   "ms_per_token_by_window": [
+    6.455,
+    6.468,
+    6.501,
+    6.538,
+    6.562,
+    6.595,
+    6.633,
+    6.639,
+    6.675,
+    6.706
+   ]
+  },
+  {
+   "output_len": 16384,
+   "chunks": 16383,
+   "per_chunk": 1.0,
+   "ms_per_token_by_window": [
+    6.437,
+    6.471,
+    6.501,
+    6.54,
+    6.563,
+    6.599,
+    6.634,
+    6.641,
+    6.678,
+    6.704,
+    6.709,
+    6.754,
+    6.776,
+    6.809,
+    6.834,
+    6.862
+   ]
+  },
+  {
+   "output_len": 16384,
+   "chunks": 16383,
+   "per_chunk": 1.0,
+   "ms_per_token_by_window": [
+    6.436,
+    6.466,
+    6.501,
+    6.534,
+    6.561,
+    6.591,
+    6.631,
+    6.639,
+    6.672,
+    6.702,
+    6.707,
+    6.749,
+    6.774,
+    6.802,
+    6.832,
+    6.855
+   ]
+  },
+  {
+   "output_len": 16384,
+   "chunks": 16383,
+   "per_chunk": 1.0,
+   "ms_per_token_by_window": [
+    6.436,
+    6.466,
+    6.5,
+    6.534,
+    6.561,
+    6.591,
+    6.63,
+    6.639,
+    6.673,
+    6.701,
+    6.707,
+    6.749,
+    6.773,
+    6.799,
+    6.831,
+    6.855
+   ]
+  }
+ ]
+}

@@ -1,0 +1,267 @@
+{
+  "label": "vllm_bf16_b64",
+  "window_ms": 1329.825849,
+  "gpu_busy_frac": 0.9859116695512511,
+  "per_step_source": "median of 64 NVTX step ranges",
+  "steps": 64,
+  "batch": 1,
+  "per_step": {
+    "wall_ms": 20.8186955,
+    "gpu_busy_ms": 20.7480295,
+    "gpu_idle_ms": 0.070666,
+    "kernels": 457.0,
+    "launch_calls": 23.0,
+    "launch_api_ms": 0.930387
+  },
+  "kernel_time_by_category": {
+    "gemm": {
+      "ms": 873.408015,
+      "frac": 0.6458151240132007
+    },
+    "attention": {
+      "ms": 426.887014,
+      "frac": 0.3156486832629249
+    },
+    "other": {
+      "ms": 16.669899,
+      "frac": 0.012326052320429565
+    },
+    "activation": {
+      "ms": 11.402914,
+      "frac": 0.008431539661359603
+    },
+    "elementwise/copy": {
+      "ms": 10.4292,
+      "frac": 0.007711556312382218
+    },
+    "norm": {
+      "ms": 8.986175,
+      "frac": 0.0066445551476068425
+    },
+    "sampling": {
+      "ms": 4.174495,
+      "frac": 0.0030867039915101835
+    },
+    "rope": {
+      "ms": 0.45412,
+      "frac": 0.00033578529058595223
+    }
+  },
+  "top_kernels": [
+    {
+      "name": "ampere_bf16_s16816gemm_bf16_256x64_ldg8_f2f_stages_64x3_tn",
+      "category": "gemm",
+      "count": 2082,
+      "total_ms": 413.197705,
+      "avg_us": 198.46191402497598,
+      "frac": 0.30552653801390284
+    },
+    {
+      "name": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "category": "attention",
+      "count": 1515,
+      "total_ms": 294.283645,
+      "avg_us": 194.2466303630363,
+      "frac": 0.21759913514273366
+    },
+    {
+      "name": "ampere_s16816gemm_bf16_128x64_ldg8_stages_64x4_tn",
+      "category": "gemm",
+      "count": 2018,
+      "total_ms": 167.092875,
+      "avg_us": 82.80122646184341,
+      "frac": 0.12355176954707388
+    },
+    {
+      "name": "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_64x4_tn",
+      "category": "gemm",
+      "count": 2019,
+      "total_ms": 163.414273,
+      "avg_us": 80.93822337790986,
+      "frac": 0.12083173862678835
+    },
+    {
+      "name": "flash_fwd_splitkv_kernel",
+      "category": "attention",
+      "count": 504,
+      "total_ms": 111.85745,
+      "avg_us": 221.93938492063492,
+      "frac": 0.08270960616677006
+    },
+    {
+      "name": "ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x6_tn",
+      "category": "gemm",
+      "count": 2019,
+      "total_ms": 80.447197,
+      "avg_us": 39.845070331847445,
+      "frac": 0.05948424518072391
+    },
+    {
+      "name": "splitKreduce_kernel",
+      "category": "gemm",
+      "count": 3533,
+      "total_ms": 28.598466,
+      "avg_us": 8.094669119728277,
+      "frac": 0.021146270184362007
+    },
+    {
+      "name": "Kernel2",
+      "category": "gemm",
+      "count": 1515,
+      "total_ms": 20.657499,
+      "avg_us": 13.635312871287129,
+      "frac": 0.015274562460349726
+    },
+    {
+      "name": "kernel_cutlass_kernel_flashinfernormkernelsfused_add_rmsnormFusedAddRMSNormKernel_object_at__tensorptrbf16gmemalign128oi",
+      "category": "attention",
+      "count": 4037,
+      "total_ms": 18.87363,
+      "avg_us": 4.675162249194947,
+      "frac": 0.0139555345150219
+    },
+    {
+      "name": "_causal_conv1d_update_kernel",
+      "category": "other",
+      "count": 1515,
+      "total_ms": 11.638675,
+      "avg_us": 7.682293729372938,
+      "frac": 0.008605865997776926
+    },
+    {
+      "name": "act_and_mul_kernel",
+      "category": "activation",
+      "count": 2018,
+      "total_ms": 11.402914,
+      "avg_us": 5.6506015857284435,
+      "frac": 0.008431539661359603
+    },
+    {
+      "name": "_fused_gdn_gated_rms_norm_kernel",
+      "category": "norm",
+      "count": 1515,
+      "total_ms": 6.57348,
+      "avg_us": 4.338930693069307,
+      "frac": 0.004860560847267122
+    },
+    {
+      "name": "elementwise_kernel",
+      "category": "elementwise/copy",
+      "count": 1512,
+      "total_ms": 5.667446,
+      "avg_us": 3.748310846560847,
+      "frac": 0.004190621426033191
+    },
+    {
+      "name": "_gumbel_sample_kernel",
+      "category": "sampling",
+      "count": 63,
+      "total_ms": 3.106966,
+      "avg_us": 49.316920634920635,
+      "frac": 0.002297351979984748
+    },
+    {
+      "name": "precopy_mamba_align_fused_kernel",
+      "category": "elementwise/copy",
+      "count": 64,
+      "total_ms": 2.464885,
+      "avg_us": 38.513828125,
+      "frac": 0.001822584616370023
+    },
+    {
+      "name": "postprocess_mamba_fused_kernel",
+      "category": "other",
+      "count": 63,
+      "total_ms": 2.428404,
+      "avg_us": 38.54609523809523,
+      "frac": 0.001795609844975092
+    },
+    {
+      "name": "_fused_qk_rmsnorm_rope_gate_kernel",
+      "category": "norm",
+      "count": 504,
+      "total_ms": 2.412695,
+      "avg_us": 4.787093253968253,
+      "frac": 0.0017839943003397209
+    },
+    {
+      "name": "reshape_and_cache_flash_kernel",
+      "category": "attention",
+      "count": 504,
+      "total_ms": 1.639691,
+      "avg_us": 3.2533551587301583,
+      "frac": 0.0012124198866074398
+    },
+    {
+      "name": "_fused_sigmoid_gate_mul_kernel",
+      "category": "other",
+      "count": 504,
+      "total_ms": 1.427612,
+      "avg_us": 2.832563492063492,
+      "frac": 0.0010556044883819088
+    },
+    {
+      "name": "index_elementwise_kernel",
+      "category": "elementwise/copy",
+      "count": 126,
+      "total_ms": 0.646115,
+      "avg_us": 5.127896825396825,
+      "frac": 0.0004777501828304028
+    }
+  ],
+  "cuda_api": {
+    "cudaEventSynchronize": {
+      "calls": 64,
+      "total_ms": 720.543277
+    },
+    "cudaGraphLaunch": {
+      "calls": 64,
+      "total_ms": 41.263699
+    },
+    "cuLaunchKernelEx": {
+      "calls": 896,
+      "total_ms": 12.118703
+    },
+    "cudaMemcpyAsync": {
+      "calls": 576,
+      "total_ms": 9.896351
+    },
+    "cudaLaunchKernel": {
+      "calls": 512,
+      "total_ms": 8.903608
+    },
+    "cudaEventQuery": {
+      "calls": 506,
+      "total_ms": 2.688568
+    },
+    "cudaEventRecordWithFlags": {
+      "calls": 384,
+      "total_ms": 1.491843
+    },
+    "cudaStreamIsCapturing": {
+      "calls": 704,
+      "total_ms": 0.64567
+    },
+    "cudaEventDestroy": {
+      "calls": 128,
+      "total_ms": 0.359945
+    },
+    "cudaEventCreateWithFlags": {
+      "calls": 128,
+      "total_ms": 0.329966
+    },
+    "cudaStreamWaitEvent": {
+      "calls": 64,
+      "total_ms": 0.225857
+    },
+    "cuKernelGetName": {
+      "calls": 512,
+      "total_ms": 0.172187
+    }
+  },
+  "timeline_slice_ns": [
+    685977537,
+    690977537
+  ],
+  "nvtx_phases": {}
+}

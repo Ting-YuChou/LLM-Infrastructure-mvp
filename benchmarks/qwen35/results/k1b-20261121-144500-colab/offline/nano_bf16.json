@@ -1,0 +1,11 @@
+[
+  {
+    "label": "nano_bf16_torch_torch",
+    "model": "Qwen3.5-9B",
+    "batch": 64,
+    "input_len": 1024,
+    "output_len": 32,
+    "method": "nano decode CUDA graphs, attention torch, linear torch",
+    "error": "StatisticsError: fmean requires at least one data point"
+  }
+]

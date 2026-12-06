@@ -1,0 +1,186 @@
+{
+  "vllm_bf16_b1": {
+    "total_ms": 13.418451234375,
+    "parts": {
+      "BF16 GEMM / GEMV": {
+        "ms": 10.969175234375001,
+        "launches": 176.0
+      },
+      "lm_head": {
+        "ms": 1.383117515625,
+        "launches": 1.0
+      },
+      "RMSNorm + residual": {
+        "ms": 0.24511901562500002,
+        "launches": 65.0
+      },
+      "GDN state update": {
+        "ms": 0.1762799375,
+        "launches": 24.0
+      },
+      "attention": {
+        "ms": 0.17352896875,
+        "launches": 16.0
+      },
+      "SiLU * up": {
+        "ms": 0.166695140625,
+        "launches": 32.0
+      },
+      "GDN conv, norm, gates": {
+        "ms": 0.15427721875,
+        "launches": 51.0
+      },
+      "attention QK norm, RoPE, cache write": {
+        "ms": 0.071672125,
+        "launches": 25.0
+      },
+      "other": {
+        "ms": 0.0532894375,
+        "launches": 15.0
+      },
+      "sampling": {
+        "ms": 0.025296640625,
+        "launches": 4.0
+      }
+    }
+  },
+  "vllm_bf16_b64": {
+    "total_ms": 21.438389296875002,
+    "parts": {
+      "BF16 GEMM / GEMV": {
+        "ms": 13.84577684375,
+        "launches": 209.0
+      },
+      "GDN state update": {
+        "ms": 4.66195946875,
+        "launches": 24.0
+      },
+      "attention": {
+        "ms": 1.776628375,
+        "launches": 8.0
+      },
+      "GDN conv, norm, gates": {
+        "ms": 0.36842509375,
+        "launches": 51.0
+      },
+      "RMSNorm + residual": {
+        "ms": 0.30284779687499996,
+        "launches": 65.0
+      },
+      "SiLU * up": {
+        "ms": 0.180818546875,
+        "launches": 32.0
+      },
+      "other": {
+        "ms": 0.14169956249999996,
+        "launches": 39.0
+      },
+      "attention QK norm, RoPE, cache write": {
+        "ms": 0.09408212499999999,
+        "launches": 25.0
+      },
+      "sampling": {
+        "ms": 0.066151484375,
+        "launches": 4.0
+      }
+    }
+  },
+  "vllm_w4a_b1": {
+    "total_ms": 6.624012453125,
+    "parts": {
+      "W4A16 GEMM (Marlin)": {
+        "ms": 3.933102796875,
+        "launches": 128.0
+      },
+      "lm_head": {
+        "ms": 1.383805921875,
+        "launches": 1.0
+      },
+      "BF16 GEMM / GEMV": {
+        "ms": 0.27163609375,
+        "launches": 48.0
+      },
+      "RMSNorm + residual": {
+        "ms": 0.23951451562499998,
+        "launches": 65.0
+      },
+      "attention": {
+        "ms": 0.17734625,
+        "launches": 16.0
+      },
+      "GDN state update": {
+        "ms": 0.17713525,
+        "launches": 24.0
+      },
+      "SiLU * up": {
+        "ms": 0.167628234375,
+        "launches": 32.0
+      },
+      "GDN conv, norm, gates": {
+        "ms": 0.132813875,
+        "launches": 51.0
+      },
+      "attention QK norm, RoPE, cache write": {
+        "ms": 0.06924456250000001,
+        "launches": 25.0
+      },
+      "other": {
+        "ms": 0.048098296874999995,
+        "launches": 15.0
+      },
+      "sampling": {
+        "ms": 0.02368665625,
+        "launches": 4.0
+      }
+    }
+  },
+  "vllm_w4a_b64": {
+    "total_ms": 16.607759265625,
+    "parts": {
+      "W4A16 GEMM (Marlin)": {
+        "ms": 7.187663375,
+        "launches": 128.0
+      },
+      "GDN state update": {
+        "ms": 4.6435678125,
+        "launches": 24.0
+      },
+      "attention": {
+        "ms": 1.8003605625,
+        "launches": 8.0
+      },
+      "lm_head": {
+        "ms": 1.5012858125,
+        "launches": 1.0
+      },
+      "GDN conv, norm, gates": {
+        "ms": 0.37768484375000005,
+        "launches": 51.0
+      },
+      "BF16 GEMM / GEMV": {
+        "ms": 0.31062975000000004,
+        "launches": 48.0
+      },
+      "RMSNorm + residual": {
+        "ms": 0.306761484375,
+        "launches": 65.0
+      },
+      "SiLU * up": {
+        "ms": 0.179509453125,
+        "launches": 32.0
+      },
+      "other": {
+        "ms": 0.139585296875,
+        "launches": 39.0
+      },
+      "attention QK norm, RoPE, cache write": {
+        "ms": 0.094193671875,
+        "launches": 25.0
+      },
+      "sampling": {
+        "ms": 0.06651720312500001,
+        "launches": 4.0
+      }
+    }
+  }
+}

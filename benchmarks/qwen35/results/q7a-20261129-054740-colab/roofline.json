@@ -1,0 +1,234 @@
+{
+  "shapes": {
+    "gdn_layers": 24,
+    "attn_layers": 8,
+    "gdn_proj": 1610612736,
+    "gdn_gates": 6291456,
+    "attn_proj": 469762048,
+    "mlp": 4831838208,
+    "mlp_first_layer": 150994944,
+    "lm_head": 1017118720,
+    "embed": 1017118720,
+    "state_bytes": 50331648,
+    "conv_bytes": 1179648,
+    "kv_bytes_per_token": 32768,
+    "attn_flops_per_query_key": 131072
+  },
+  "gbps": 1555.0,
+  "tflops": 312.0,
+  "variants": {
+    "bf16": {
+      "weight_bytes": {
+        "gdn_proj": 3221225472,
+        "gdn_gates": 12582912,
+        "attn_proj": 939524096,
+        "mlp": 9663676416,
+        "lm_head": 2034237440
+      },
+      "steps": [
+        {
+          "batch": 1,
+          "ctx": 1024,
+          "weights_GB": 15.871246336,
+          "state_GB": 0.100663296,
+          "kv_GB": 0.033554432,
+          "ms_memory": 10.29290293504823,
+          "ms_compute": 0.05129956430769231,
+          "ms_per_step": 10.29290293504823,
+          "tok_per_s": 97.154321410621,
+          "bound": "memory"
+        },
+        {
+          "batch": 16,
+          "ctx": 1024,
+          "weights_GB": 15.871246336,
+          "state_GB": 1.610612736,
+          "kv_GB": 0.536870912,
+          "ms_memory": 11.587607706752411,
+          "ms_compute": 0.8207930289230769,
+          "ms_per_step": 11.587607706752411,
+          "tok_per_s": 1380.785439489496,
+          "bound": "memory"
+        },
+        {
+          "batch": 64,
+          "ctx": 1024,
+          "weights_GB": 15.871246336,
+          "state_GB": 6.442450944,
+          "kv_GB": 2.147483648,
+          "ms_memory": 15.730662976205789,
+          "ms_compute": 3.2831721156923077,
+          "ms_per_step": 15.730662976205789,
+          "tok_per_s": 4068.487138578103,
+          "bound": "memory"
+        },
+        {
+          "batch": 128,
+          "ctx": 1024,
+          "weights_GB": 15.871246336,
+          "state_GB": 12.884901888,
+          "kv_GB": 4.294967296,
+          "ms_memory": 21.25473666881029,
+          "ms_compute": 6.566344231384615,
+          "ms_per_step": 21.25473666881029,
+          "tok_per_s": 6022.1870538546955,
+          "bound": "memory"
+        },
+        {
+          "batch": 256,
+          "ctx": 1024,
+          "weights_GB": 15.871246336,
+          "state_GB": 25.769803776,
+          "kv_GB": 8.589934592,
+          "ms_memory": 32.302884054019295,
+          "ms_compute": 13.13268846276923,
+          "ms_per_step": 32.302884054019295,
+          "tok_per_s": 7924.988975346526,
+          "bound": "memory"
+        }
+      ]
+    },
+    "w4_all_g32": {
+      "weight_bytes": {
+        "gdn_proj": 905969664.0,
+        "gdn_gates": 12582912,
+        "attn_proj": 264241152.0,
+        "mlp": 2717908992.0,
+        "lm_head": 2034237440
+      },
+      "steps": [
+        {
+          "batch": 1,
+          "ctx": 1024,
+          "weights_GB": 5.93494016,
+          "state_GB": 0.100663296,
+          "kv_GB": 0.033554432,
+          "ms_memory": 3.9029954263665596,
+          "ms_compute": 0.05129956430769231,
+          "ms_per_step": 3.9029954263665596,
+          "tok_per_s": 256.2134695942845,
+          "bound": "memory"
+        },
+        {
+          "batch": 16,
+          "ctx": 1024,
+          "weights_GB": 5.93494016,
+          "state_GB": 1.610612736,
+          "kv_GB": 0.536870912,
+          "ms_memory": 5.19770019807074,
+          "ms_compute": 0.8207930289230769,
+          "ms_per_step": 5.19770019807074,
+          "tok_per_s": 3078.2845085868576,
+          "bound": "memory"
+        },
+        {
+          "batch": 64,
+          "ctx": 1024,
+          "weights_GB": 5.93494016,
+          "state_GB": 6.442450944,
+          "kv_GB": 2.147483648,
+          "ms_memory": 9.340755467524115,
+          "ms_compute": 3.2831721156923077,
+          "ms_per_step": 9.340755467524115,
+          "tok_per_s": 6851.69419352801,
+          "bound": "memory"
+        },
+        {
+          "batch": 128,
+          "ctx": 1024,
+          "weights_GB": 5.93494016,
+          "state_GB": 12.884901888,
+          "kv_GB": 4.294967296,
+          "ms_memory": 14.864829160128616,
+          "ms_compute": 6.566344231384615,
+          "ms_per_step": 14.864829160128616,
+          "tok_per_s": 8610.929773974778,
+          "bound": "memory"
+        },
+        {
+          "batch": 256,
+          "ctx": 1024,
+          "weights_GB": 5.93494016,
+          "state_GB": 25.769803776,
+          "kv_GB": 8.589934592,
+          "ms_memory": 25.91297654533762,
+          "ms_compute": 13.13268846276923,
+          "ms_per_step": 25.91297654533762,
+          "tok_per_s": 9879.220148719683,
+          "bound": "memory"
+        }
+      ]
+    },
+    "w4_mlp_g128": {
+      "weight_bytes": {
+        "gdn_proj": 3221225472,
+        "gdn_gates": 12582912,
+        "attn_proj": 939524096,
+        "mlp": 2733834240.0,
+        "lm_head": 2034237440
+      },
+      "steps": [
+        {
+          "batch": 1,
+          "ctx": 1024,
+          "weights_GB": 8.94140416,
+          "state_GB": 0.100663296,
+          "kv_GB": 0.033554432,
+          "ms_memory": 5.836412789710611,
+          "ms_compute": 0.05129956430769231,
+          "ms_per_step": 5.836412789710611,
+          "tok_per_s": 171.33812086817514,
+          "bound": "memory"
+        },
+        {
+          "batch": 16,
+          "ctx": 1024,
+          "weights_GB": 8.94140416,
+          "state_GB": 1.610612736,
+          "kv_GB": 0.536870912,
+          "ms_memory": 7.131117561414791,
+          "ms_compute": 0.8207930289230769,
+          "ms_per_step": 7.131117561414791,
+          "tok_per_s": 2243.687593452835,
+          "bound": "memory"
+        },
+        {
+          "batch": 64,
+          "ctx": 1024,
+          "weights_GB": 8.94140416,
+          "state_GB": 6.442450944,
+          "kv_GB": 2.147483648,
+          "ms_memory": 11.274172830868167,
+          "ms_compute": 3.2831721156923077,
+          "ms_per_step": 11.274172830868167,
+          "tok_per_s": 5676.691404337083,
+          "bound": "memory"
+        },
+        {
+          "batch": 128,
+          "ctx": 1024,
+          "weights_GB": 8.94140416,
+          "state_GB": 12.884901888,
+          "kv_GB": 4.294967296,
+          "ms_memory": 16.798246523472667,
+          "ms_compute": 6.566344231384615,
+          "ms_per_step": 16.798246523472667,
+          "tok_per_s": 7619.842929507075,
+          "bound": "memory"
+        },
+        {
+          "batch": 256,
+          "ctx": 1024,
+          "weights_GB": 8.94140416,
+          "state_GB": 25.769803776,
+          "kv_GB": 8.589934592,
+          "ms_memory": 27.846393908681673,
+          "ms_compute": 13.13268846276923,
+          "ms_per_step": 27.846393908681673,
+          "tok_per_s": 9193.290910109077,
+          "bound": "memory"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,120 @@
+[
+  {
+    "label": "nano_w4a_triton_cuda",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "batch": 1,
+    "input_len": 128,
+    "output_len": 256,
+    "method": "nano decode CUDA graphs, async scheduling, attention triton, linear cuda, GDN decode kernel, norms kernels, small steps kernels",
+    "async_scheduling": true,
+    "fused": [
+      "attention",
+      "dense"
+    ],
+    "decode_ms_per_step": 6.15389373332993,
+    "decode_ms_p50": 6.092362999879697,
+    "decode_ms_p90": 6.574412000190932,
+    "decode_ms_max": 6.653906999872561,
+    "decode_tok_per_s": 162.49874361397048,
+    "decode_steps_measured": 255,
+    "host_ms_per_step": 0.4106478901656588,
+    "prefill_s": 0.004406973000186554,
+    "warm_up_s": 2.1,
+    "kv_blocks": 53587,
+    "gpu_gib": 33.72,
+    "graph_replay_ms": 6.065912233346656,
+    "graph_replay_inputs": "a full step's"
+  },
+  {
+    "label": "nano_w4a_triton_cuda",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "batch": 16,
+    "input_len": 1024,
+    "output_len": 256,
+    "method": "nano decode CUDA graphs, async scheduling, attention triton, linear cuda, GDN decode kernel, norms kernels, small steps kernels",
+    "async_scheduling": true,
+    "fused": [
+      "attention",
+      "dense"
+    ],
+    "decode_ms_per_step": 8.040311263167949,
+    "decode_ms_p50": 8.035685999857378,
+    "decode_ms_p90": 8.077465000042139,
+    "decode_ms_max": 8.691857000030723,
+    "decode_tok_per_s": 1989.9727107947645,
+    "decode_steps_measured": 247,
+    "host_ms_per_step": 0.6639830688216438,
+    "prefill_s": 1.1749092989998644,
+    "warm_up_s": 2.3,
+    "kv_blocks": 51992,
+    "gpu_gib": 33.68,
+    "graph_replay_ms": 8.047802133341975,
+    "graph_replay_inputs": "a full step's"
+  },
+  {
+    "label": "nano_w4a_triton_cuda",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "batch": 64,
+    "input_len": 1024,
+    "output_len": 256,
+    "method": "nano decode CUDA graphs, async scheduling, attention triton, linear cuda, GDN decode kernel, norms kernels, small steps kernels",
+    "async_scheduling": true,
+    "fused": [
+      "attention",
+      "dense"
+    ],
+    "decode_ms_per_step": 15.426425372194569,
+    "decode_ms_p50": 15.41698799974256,
+    "decode_ms_p90": 15.548051999758172,
+    "decode_ms_max": 16.421844999968016,
+    "decode_tok_per_s": 4148.725220254661,
+    "decode_steps_measured": 223,
+    "host_ms_per_step": 1.462637237651229,
+    "prefill_s": 4.942433616000017,
+    "warm_up_s": 3.5,
+    "kv_blocks": 47199,
+    "gpu_gib": 33.75,
+    "graph_replay_ms": 15.487174199991689,
+    "graph_replay_inputs": "a full step's"
+  },
+  {
+    "label": "nano_w4a_triton_cuda",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "batch": 128,
+    "input_len": 1024,
+    "output_len": 256,
+    "method": "nano decode CUDA graphs, async scheduling, attention triton, linear cuda, GDN decode kernel, norms kernels, small steps kernels",
+    "async_scheduling": true,
+    "fused": [
+      "attention",
+      "dense"
+    ],
+    "decode_ms_per_step": 26.090708920633993,
+    "decode_ms_p50": 26.086799000040628,
+    "decode_ms_p90": 26.296509000076185,
+    "decode_ms_max": 26.897840999936307,
+    "decode_tok_per_s": 4905.960983634693,
+    "decode_steps_measured": 189,
+    "host_ms_per_step": 2.5039387513292213,
+    "prefill_s": 10.276150351001434,
+    "warm_up_s": 3.6,
+    "kv_blocks": 40774,
+    "gpu_gib": 33.83,
+    "graph_replay_ms": 26.197978333326926,
+    "graph_replay_inputs": "a full step's"
+  },
+  {
+    "label": "nano_w4a_triton_cuda",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "batch": 256,
+    "input_len": 512,
+    "output_len": 256,
+    "method": "nano decode CUDA graphs, async scheduling, attention triton, linear cuda, GDN decode kernel, norms kernels, small steps kernels",
+    "async_scheduling": true,
+    "fused": [
+      "attention",
+      "dense"
+    ],
+    "error": "RuntimeError: Only 0 KV blocks fit in gpu_memory_utilization=0.9 but one max_model_len sequence needs 256; raise gpu_memory_utilization or lower max_model_len"
+  }
+]

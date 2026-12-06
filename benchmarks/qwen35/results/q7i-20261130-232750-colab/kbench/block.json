@@ -1,0 +1,3995 @@
+[
+  {
+    "part": "target",
+    "sequences": 1,
+    "block": 16,
+    "context": 256,
+    "spread": false,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 0.1817,
+      "model/rows": 0.212,
+      "model+e/batch": 0.1792,
+      "model+e/rows": 0.1752,
+      "tuned-e/batch": 0.2142,
+      "tuned-e/rows": 0.212,
+      "tuned/batch": 0.179,
+      "tuned/rows": 0.1751
+    },
+    "ms_passes": {
+      "model/batch": [
+        0.1817,
+        0.2132
+      ],
+      "model/rows": [
+        0.2128,
+        0.212
+      ],
+      "model+e/batch": [
+        0.1795,
+        0.1792
+      ],
+      "model+e/rows": [
+        0.1752,
+        0.1752
+      ],
+      "tuned-e/batch": [
+        0.2142,
+        0.2142
+      ],
+      "tuned-e/rows": [
+        0.2127,
+        0.212
+      ],
+      "tuned/batch": [
+        0.1797,
+        0.179
+      ],
+      "tuned/rows": [
+        0.1752,
+        0.1751
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 256
+      },
+      "model/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 256
+      },
+      "model+e/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 256
+      },
+      "model+e/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 256
+      },
+      "tuned-e/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 256
+      },
+      "tuned-e/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 256
+      },
+      "tuned/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 256
+      },
+      "tuned/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 256
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.0,
+      "tuned-e/rows": 0.0,
+      "tuned/batch": 0.0,
+      "tuned/rows": 0.0
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/batch": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 8.4,
+    "ref_err": 0.001953125,
+    "best": "tuned/rows",
+    "gbps": {
+      "model/batch": 46.2,
+      "model/rows": 39.6,
+      "model+e/batch": 46.9,
+      "model+e/rows": 47.9,
+      "tuned-e/batch": 39.2,
+      "tuned-e/rows": 39.6,
+      "tuned/batch": 46.9,
+      "tuned/rows": 48.0
+    }
+  },
+  {
+    "part": "target",
+    "sequences": 1,
+    "block": 6,
+    "context": 512,
+    "spread": false,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 0.165,
+      "model/rows": 0.1823,
+      "model+e/batch": 0.147,
+      "model+e/rows": 0.1475,
+      "tuned-e/batch": 0.1816,
+      "tuned-e/rows": 0.1816,
+      "tuned/batch": 0.147,
+      "tuned/rows": 0.1471
+    },
+    "ms_passes": {
+      "model/batch": [
+        0.165,
+        0.1813
+      ],
+      "model/rows": [
+        0.1836,
+        0.1823
+      ],
+      "model+e/batch": [
+        0.1474,
+        0.147
+      ],
+      "model+e/rows": [
+        0.1475,
+        0.1478
+      ],
+      "tuned-e/batch": [
+        0.1827,
+        0.1816
+      ],
+      "tuned-e/rows": [
+        0.1816,
+        0.1824
+      ],
+      "tuned/batch": [
+        0.1475,
+        0.147
+      ],
+      "tuned/rows": [
+        0.1471,
+        0.1477
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 128
+      },
+      "model/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 128
+      },
+      "model+e/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 128
+      },
+      "model+e/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 128
+      },
+      "tuned-e/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 128
+      },
+      "tuned-e/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 128
+      },
+      "tuned/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 128
+      },
+      "tuned/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.0,
+      "tuned-e/rows": 0.0,
+      "tuned/batch": 0.0,
+      "tuned/rows": 0.0
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/batch": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 16.8,
+    "ref_err": 0.001953125,
+    "best": "model+e/batch",
+    "gbps": {
+      "model/batch": 101.8,
+      "model/rows": 92.2,
+      "model+e/batch": 114.3,
+      "model+e/rows": 113.9,
+      "tuned-e/batch": 92.5,
+      "tuned-e/rows": 92.5,
+      "tuned/batch": 114.3,
+      "tuned/rows": 114.2
+    }
+  },
+  {
+    "part": "target",
+    "sequences": 1,
+    "block": 16,
+    "context": 14136,
+    "spread": false,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 1.0631,
+      "model/rows": 1.0732,
+      "model+e/batch": 1.0575,
+      "model+e/rows": 1.0328,
+      "tuned-e/batch": 1.2183,
+      "tuned-e/rows": 1.2495,
+      "tuned/batch": 1.2282,
+      "tuned/rows": 1.2036
+    },
+    "ms_passes": {
+      "model/batch": [
+        1.362,
+        1.0631
+      ],
+      "model/rows": [
+        1.3662,
+        1.0732
+      ],
+      "model+e/batch": [
+        1.3485,
+        1.0575
+      ],
+      "model+e/rows": [
+        1.3165,
+        1.0328
+      ],
+      "tuned-e/batch": [
+        1.3583,
+        1.2183
+      ],
+      "tuned-e/rows": [
+        1.2521,
+        1.2495
+      ],
+      "tuned/batch": [
+        1.2282,
+        1.2288
+      ],
+      "tuned/rows": [
+        1.2036,
+        1.204
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 256
+      },
+      "model/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 256
+      },
+      "model+e/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 256
+      },
+      "model+e/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 256
+      },
+      "tuned-e/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 256
+      },
+      "tuned-e/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 256
+      },
+      "tuned/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 256
+      },
+      "tuned/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 256
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.0,
+      "tuned-e/rows": 0.0,
+      "tuned/batch": 0.0,
+      "tuned/rows": 0.0
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/batch": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 463.2,
+    "ref_err": 0.000244140625,
+    "best": "model+e/rows",
+    "gbps": {
+      "model/batch": 435.7,
+      "model/rows": 431.6,
+      "model+e/batch": 438.0,
+      "model+e/rows": 448.5,
+      "tuned-e/batch": 380.2,
+      "tuned-e/rows": 370.7,
+      "tuned/batch": 377.1,
+      "tuned/rows": 384.8
+    }
+  },
+  {
+    "part": "target",
+    "sequences": 4,
+    "block": 16,
+    "context": 256,
+    "spread": false,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 0.1925,
+      "model/rows": 0.2211,
+      "model+e/batch": 0.1607,
+      "model+e/rows": 0.2544,
+      "tuned-e/batch": 0.3499,
+      "tuned-e/rows": 0.4034,
+      "tuned/batch": 0.3043,
+      "tuned/rows": 0.3528
+    },
+    "ms_passes": {
+      "model/batch": [
+        0.1925,
+        0.2463
+      ],
+      "model/rows": [
+        0.2211,
+        0.2838
+      ],
+      "model+e/batch": [
+        0.1607,
+        0.2032
+      ],
+      "model+e/rows": [
+        0.2547,
+        0.2544
+      ],
+      "tuned-e/batch": [
+        0.3499,
+        0.3506
+      ],
+      "tuned-e/rows": [
+        0.4041,
+        0.4034
+      ],
+      "tuned/batch": [
+        0.305,
+        0.3043
+      ],
+      "tuned/rows": [
+        0.3536,
+        0.3528
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/batch": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/rows": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "tuned-e/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned-e/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.0,
+      "tuned-e/rows": 0.0,
+      "tuned/batch": 0.0,
+      "tuned/rows": 0.0
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 33.6,
+    "ref_err": 0.001953125,
+    "best": "model+e/batch",
+    "gbps": {
+      "model/batch": 174.5,
+      "model/rows": 152.0,
+      "model+e/batch": 209.1,
+      "model+e/rows": 132.1,
+      "tuned-e/batch": 96.0,
+      "tuned-e/rows": 83.3,
+      "tuned/batch": 110.4,
+      "tuned/rows": 95.2
+    }
+  },
+  {
+    "part": "target",
+    "sequences": 4,
+    "block": 16,
+    "context": 1024,
+    "spread": true,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 0.394,
+      "model/rows": 0.3709,
+      "model+e/batch": 0.3813,
+      "model+e/rows": 0.3505,
+      "tuned-e/batch": 0.4664,
+      "tuned-e/rows": 0.485,
+      "tuned/batch": 0.4253,
+      "tuned/rows": 0.4215
+    },
+    "ms_passes": {
+      "model/batch": [
+        0.3941,
+        0.394
+      ],
+      "model/rows": [
+        0.3709,
+        0.3713
+      ],
+      "model+e/batch": [
+        0.3813,
+        0.3814
+      ],
+      "model+e/rows": [
+        0.3505,
+        0.3505
+      ],
+      "tuned-e/batch": [
+        0.4664,
+        0.4666
+      ],
+      "tuned-e/rows": [
+        0.485,
+        0.4867
+      ],
+      "tuned/batch": [
+        0.4253,
+        0.4266
+      ],
+      "tuned/rows": [
+        0.4227,
+        0.4215
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/batch": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/rows": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "tuned-e/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned-e/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.0009765625,
+      "tuned-e/rows": 0.0009765625,
+      "tuned/batch": 0.0009765625,
+      "tuned/rows": 0.0009765625
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 134.2,
+    "ref_err": 0.001953125,
+    "best": "model+e/rows",
+    "gbps": {
+      "model/batch": 340.6,
+      "model/rows": 361.8,
+      "model+e/batch": 352.0,
+      "model+e/rows": 382.9,
+      "tuned-e/batch": 287.7,
+      "tuned-e/rows": 276.7,
+      "tuned/batch": 315.5,
+      "tuned/rows": 318.4
+    }
+  },
+  {
+    "part": "target",
+    "sequences": 4,
+    "block": 6,
+    "context": 512,
+    "spread": false,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 0.1825,
+      "model/rows": 0.2351,
+      "model+e/batch": 0.2064,
+      "model+e/rows": 0.2118,
+      "tuned-e/batch": 0.2514,
+      "tuned-e/rows": 0.2893,
+      "tuned/batch": 0.2071,
+      "tuned/rows": 0.2469
+    },
+    "ms_passes": {
+      "model/batch": [
+        0.1825,
+        0.2202
+      ],
+      "model/rows": [
+        0.2353,
+        0.2351
+      ],
+      "model+e/batch": [
+        0.2064,
+        0.2065
+      ],
+      "model+e/rows": [
+        0.2135,
+        0.2118
+      ],
+      "tuned-e/batch": [
+        0.2516,
+        0.2514
+      ],
+      "tuned-e/rows": [
+        0.2894,
+        0.2893
+      ],
+      "tuned/batch": [
+        0.2077,
+        0.2071
+      ],
+      "tuned/rows": [
+        0.2469,
+        0.2473
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "model/rows": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "model+e/batch": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "model+e/rows": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "tuned-e/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 512
+      },
+      "tuned-e/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 512
+      },
+      "tuned/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 512
+      },
+      "tuned/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 512
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.0,
+      "tuned-e/rows": 0.0,
+      "tuned/batch": 0.0,
+      "tuned/rows": 0.0
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 67.1,
+    "ref_err": 0.001953125,
+    "best": "model/batch",
+    "gbps": {
+      "model/batch": 367.7,
+      "model/rows": 285.4,
+      "model+e/batch": 325.1,
+      "model+e/rows": 316.8,
+      "tuned-e/batch": 266.9,
+      "tuned-e/rows": 231.9,
+      "tuned/batch": 324.0,
+      "tuned/rows": 271.8
+    }
+  },
+  {
+    "part": "target",
+    "sequences": 4,
+    "block": 16,
+    "context": 12864,
+    "spread": true,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 2.9072,
+      "model/rows": 3.0483,
+      "model+e/batch": 2.8878,
+      "model+e/rows": 3.0768,
+      "tuned-e/batch": 2.7097,
+      "tuned-e/rows": 2.8096,
+      "tuned/batch": 2.6811,
+      "tuned/rows": 2.8132
+    },
+    "ms_passes": {
+      "model/batch": [
+        3.5712,
+        2.9072
+      ],
+      "model/rows": [
+        3.0483,
+        3.0574
+      ],
+      "model+e/batch": [
+        3.523,
+        2.8878
+      ],
+      "model+e/rows": [
+        3.3175,
+        3.0768
+      ],
+      "tuned-e/batch": [
+        2.711,
+        2.7097
+      ],
+      "tuned-e/rows": [
+        2.8096,
+        2.8136
+      ],
+      "tuned/batch": [
+        2.6811,
+        2.6812
+      ],
+      "tuned/rows": [
+        2.8136,
+        2.8132
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/batch": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/rows": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "tuned-e/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned-e/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.00048828125,
+      "tuned-e/rows": 0.00048828125,
+      "tuned/batch": 0.00048828125,
+      "tuned/rows": 0.00048828125
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 1686.1,
+    "ref_err": 0.00048828125,
+    "best": "tuned/batch",
+    "gbps": {
+      "model/batch": 580.0,
+      "model/rows": 553.1,
+      "model+e/batch": 583.9,
+      "model+e/rows": 548.0,
+      "tuned-e/batch": 622.2,
+      "tuned-e/rows": 600.1,
+      "tuned/batch": 628.9,
+      "tuned/rows": 599.4
+    }
+  },
+  {
+    "part": "target",
+    "sequences": 8,
+    "block": 16,
+    "context": 512,
+    "spread": true,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 0.4027,
+      "model/rows": 0.3777,
+      "model+e/batch": 0.3985,
+      "model+e/rows": 0.3808,
+      "tuned-e/batch": 0.4554,
+      "tuned-e/rows": 0.4769,
+      "tuned/batch": 0.4178,
+      "tuned/rows": 0.4179
+    },
+    "ms_passes": {
+      "model/batch": [
+        0.4067,
+        0.4027
+      ],
+      "model/rows": [
+        0.3805,
+        0.3777
+      ],
+      "model+e/batch": [
+        0.3985,
+        0.3999
+      ],
+      "model+e/rows": [
+        0.3808,
+        0.3822
+      ],
+      "tuned-e/batch": [
+        0.4554,
+        0.4564
+      ],
+      "tuned-e/rows": [
+        0.4769,
+        0.4772
+      ],
+      "tuned/batch": [
+        0.4178,
+        0.4181
+      ],
+      "tuned/rows": [
+        0.4179,
+        0.4204
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "tuned-e/batch": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned-e/rows": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned/batch": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned/rows": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.001953125,
+      "tuned-e/rows": 0.001953125,
+      "tuned/batch": 0.001953125,
+      "tuned/rows": 0.001953125
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 134.2,
+    "ref_err": 0.001953125,
+    "best": "model/rows",
+    "gbps": {
+      "model/batch": 333.3,
+      "model/rows": 355.3,
+      "model+e/batch": 336.8,
+      "model+e/rows": 352.4,
+      "tuned-e/batch": 294.7,
+      "tuned-e/rows": 281.4,
+      "tuned/batch": 321.2,
+      "tuned/rows": 321.1
+    }
+  },
+  {
+    "part": "target",
+    "sequences": 8,
+    "block": 16,
+    "context": 2048,
+    "spread": true,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 1.0973,
+      "model/rows": 1.0925,
+      "model+e/batch": 1.1007,
+      "model+e/rows": 1.108,
+      "tuned-e/batch": 1.0929,
+      "tuned-e/rows": 1.1155,
+      "tuned/batch": 1.086,
+      "tuned/rows": 1.1147
+    },
+    "ms_passes": {
+      "model/batch": [
+        1.0973,
+        1.0998
+      ],
+      "model/rows": [
+        1.0927,
+        1.0925
+      ],
+      "model+e/batch": [
+        1.1007,
+        1.1016
+      ],
+      "model+e/rows": [
+        1.108,
+        1.1093
+      ],
+      "tuned-e/batch": [
+        1.0929,
+        1.0947
+      ],
+      "tuned-e/rows": [
+        1.116,
+        1.1155
+      ],
+      "tuned/batch": [
+        1.0876,
+        1.086
+      ],
+      "tuned/rows": [
+        1.1147,
+        1.1159
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "tuned-e/batch": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned-e/rows": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned/batch": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned/rows": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.0009765625,
+      "tuned-e/rows": 0.0009765625,
+      "tuned/batch": 0.0009765625,
+      "tuned/rows": 0.0009765625
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 536.9,
+    "ref_err": 0.0009765625,
+    "best": "tuned/batch",
+    "gbps": {
+      "model/batch": 489.3,
+      "model/rows": 491.4,
+      "model+e/batch": 487.8,
+      "model+e/rows": 484.6,
+      "tuned-e/batch": 491.3,
+      "tuned-e/rows": 481.3,
+      "tuned/batch": 494.4,
+      "tuned/rows": 481.7
+    }
+  },
+  {
+    "part": "target",
+    "sequences": 16,
+    "block": 16,
+    "context": 64,
+    "spread": false,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 0.2236,
+      "model/rows": 0.2856,
+      "model+e/batch": 0.2721,
+      "model+e/rows": 0.2749,
+      "tuned-e/batch": 0.3687,
+      "tuned-e/rows": 0.3871,
+      "tuned/batch": 0.3365,
+      "tuned/rows": 0.3486
+    },
+    "ms_passes": {
+      "model/batch": [
+        0.2236,
+        0.2741
+      ],
+      "model/rows": [
+        0.2856,
+        0.286
+      ],
+      "model+e/batch": [
+        0.2736,
+        0.2721
+      ],
+      "model+e/rows": [
+        0.2751,
+        0.2749
+      ],
+      "tuned-e/batch": [
+        0.371,
+        0.3687
+      ],
+      "tuned-e/rows": [
+        0.3878,
+        0.3871
+      ],
+      "tuned/batch": [
+        0.3366,
+        0.3365
+      ],
+      "tuned/rows": [
+        0.3488,
+        0.3486
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "tuned-e/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned-e/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.0,
+      "tuned-e/rows": 0.0,
+      "tuned/batch": 0.0,
+      "tuned/rows": 0.0
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 33.6,
+    "ref_err": 0.0078125,
+    "best": "model/batch",
+    "gbps": {
+      "model/batch": 150.3,
+      "model/rows": 117.6,
+      "model+e/batch": 123.5,
+      "model+e/rows": 122.2,
+      "tuned-e/batch": 91.1,
+      "tuned-e/rows": 86.8,
+      "tuned/batch": 99.9,
+      "tuned/rows": 96.4
+    }
+  },
+  {
+    "part": "target",
+    "sequences": 16,
+    "block": 16,
+    "context": 256,
+    "spread": false,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 0.4049,
+      "model/rows": 0.4055,
+      "model+e/batch": 0.4186,
+      "model+e/rows": 0.4107,
+      "tuned-e/batch": 0.4676,
+      "tuned-e/rows": 0.4884,
+      "tuned/batch": 0.4378,
+      "tuned/rows": 0.4419
+    },
+    "ms_passes": {
+      "model/batch": [
+        0.5008,
+        0.4049
+      ],
+      "model/rows": [
+        0.509,
+        0.4055
+      ],
+      "model+e/batch": [
+        0.4301,
+        0.4186
+      ],
+      "model+e/rows": [
+        0.4212,
+        0.4107
+      ],
+      "tuned-e/batch": [
+        0.4689,
+        0.4676
+      ],
+      "tuned-e/rows": [
+        0.4884,
+        0.4885
+      ],
+      "tuned/batch": [
+        0.4378,
+        0.4378
+      ],
+      "tuned/rows": [
+        0.442,
+        0.4419
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "tuned-e/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned-e/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.0,
+      "tuned-e/rows": 0.0,
+      "tuned/batch": 0.0,
+      "tuned/rows": 0.0
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 134.2,
+    "ref_err": 0.00390625,
+    "best": "model/batch",
+    "gbps": {
+      "model/batch": 331.4,
+      "model/rows": 330.9,
+      "model+e/batch": 320.6,
+      "model+e/rows": 326.8,
+      "tuned-e/batch": 287.0,
+      "tuned-e/rows": 274.8,
+      "tuned/batch": 306.5,
+      "tuned/rows": 303.7
+    }
+  },
+  {
+    "part": "target",
+    "sequences": 16,
+    "block": 6,
+    "context": 512,
+    "spread": true,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 0.461,
+      "model/rows": 0.4676,
+      "model+e/batch": 0.4604,
+      "model+e/rows": 0.4701,
+      "tuned-e/batch": 0.5311,
+      "tuned-e/rows": 0.5373,
+      "tuned/batch": 0.5306,
+      "tuned/rows": 0.5446
+    },
+    "ms_passes": {
+      "model/batch": [
+        0.461,
+        0.4787
+      ],
+      "model/rows": [
+        0.4676,
+        0.5579
+      ],
+      "model+e/batch": [
+        0.4604,
+        0.5499
+      ],
+      "model+e/rows": [
+        0.4701,
+        0.5702
+      ],
+      "tuned-e/batch": [
+        0.5311,
+        0.5318
+      ],
+      "tuned-e/rows": [
+        0.5373,
+        0.5379
+      ],
+      "tuned/batch": [
+        0.5315,
+        0.5306
+      ],
+      "tuned/rows": [
+        0.5446,
+        0.5454
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "model/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "model+e/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "model+e/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "tuned-e/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 512
+      },
+      "tuned-e/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 512
+      },
+      "tuned/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 512
+      },
+      "tuned/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 512
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.001953125,
+      "tuned-e/rows": 0.001953125,
+      "tuned/batch": 0.001953125,
+      "tuned/rows": 0.001953125
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 268.4,
+    "ref_err": 0.001953125,
+    "best": "model+e/batch",
+    "gbps": {
+      "model/batch": 582.2,
+      "model/rows": 574.0,
+      "model+e/batch": 583.0,
+      "model+e/rows": 570.9,
+      "tuned-e/batch": 505.4,
+      "tuned-e/rows": 499.5,
+      "tuned/batch": 505.8,
+      "tuned/rows": 492.8
+    }
+  },
+  {
+    "part": "target",
+    "sequences": 16,
+    "block": 16,
+    "context": 7168,
+    "spread": true,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 8.9874,
+      "model/rows": 6.7016,
+      "model+e/batch": 8.9935,
+      "model+e/rows": 6.7425,
+      "tuned-e/batch": 10.0315,
+      "tuned-e/rows": 5.6525,
+      "tuned/batch": 10.0158,
+      "tuned/rows": 5.6888
+    },
+    "ms_passes": {
+      "model/batch": [
+        9.1233,
+        8.9874
+      ],
+      "model/rows": [
+        6.7036,
+        6.7016
+      ],
+      "model+e/batch": [
+        8.9935,
+        8.9944
+      ],
+      "model+e/rows": [
+        6.7425,
+        6.744
+      ],
+      "tuned-e/batch": [
+        10.0315,
+        10.0402
+      ],
+      "tuned-e/rows": [
+        5.6525,
+        5.6574
+      ],
+      "tuned/batch": [
+        10.0291,
+        10.0158
+      ],
+      "tuned/rows": [
+        5.6888,
+        5.691
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "tuned-e/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned-e/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.00048828125,
+      "tuned-e/rows": 0.00048828125,
+      "tuned/batch": 0.00048828125,
+      "tuned/rows": 0.00048828125
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 3758.1,
+    "ref_err": 0.0009765625,
+    "best": "tuned-e/rows",
+    "gbps": {
+      "model/batch": 418.2,
+      "model/rows": 560.8,
+      "model+e/batch": 417.9,
+      "model+e/rows": 557.4,
+      "tuned-e/batch": 374.6,
+      "tuned-e/rows": 664.9,
+      "tuned/batch": 375.2,
+      "tuned/rows": 660.6
+    }
+  },
+  {
+    "part": "target",
+    "sequences": 32,
+    "block": 16,
+    "context": 512,
+    "spread": true,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 1.5085,
+      "model/rows": 1.0504,
+      "model+e/batch": 1.5209,
+      "model+e/rows": 1.0952,
+      "tuned-e/batch": 1.6049,
+      "tuned-e/rows": 1.1354,
+      "tuned/batch": 1.6874,
+      "tuned/rows": 1.4136
+    },
+    "ms_passes": {
+      "model/batch": [
+        1.5798,
+        1.5085
+      ],
+      "model/rows": [
+        1.052,
+        1.0504
+      ],
+      "model+e/batch": [
+        1.5229,
+        1.5209
+      ],
+      "model+e/rows": [
+        1.3759,
+        1.0952
+      ],
+      "tuned-e/batch": [
+        1.7244,
+        1.6049
+      ],
+      "tuned-e/rows": [
+        1.4086,
+        1.1354
+      ],
+      "tuned/batch": [
+        1.7318,
+        1.6874
+      ],
+      "tuned/rows": [
+        1.4136,
+        1.4165
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/batch": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/rows": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "tuned-e/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned-e/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.001953125,
+      "tuned-e/rows": 0.001953125,
+      "tuned/batch": 0.001953125,
+      "tuned/rows": 0.001953125
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 536.9,
+    "ref_err": 0.001953125,
+    "best": "model/rows",
+    "gbps": {
+      "model/batch": 355.9,
+      "model/rows": 511.1,
+      "model+e/batch": 353.0,
+      "model+e/rows": 490.2,
+      "tuned-e/batch": 334.5,
+      "tuned-e/rows": 472.9,
+      "tuned/batch": 318.2,
+      "tuned/rows": 379.8
+    }
+  },
+  {
+    "part": "target",
+    "sequences": 64,
+    "block": 6,
+    "context": 512,
+    "spread": true,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 1.9613,
+      "model/rows": 1.2834,
+      "model+e/batch": 1.9603,
+      "model+e/rows": 1.284,
+      "tuned-e/batch": 1.9604,
+      "tuned-e/rows": 1.2805,
+      "tuned/batch": 1.961,
+      "tuned/rows": 1.2833
+    },
+    "ms_passes": {
+      "model/batch": [
+        1.9838,
+        1.9613
+      ],
+      "model/rows": [
+        1.2851,
+        1.2834
+      ],
+      "model+e/batch": [
+        1.9603,
+        1.9603
+      ],
+      "model+e/rows": [
+        1.284,
+        1.2841
+      ],
+      "tuned-e/batch": [
+        1.9605,
+        1.9604
+      ],
+      "tuned-e/rows": [
+        1.2805,
+        1.2826
+      ],
+      "tuned/batch": [
+        1.961,
+        1.9622
+      ],
+      "tuned/rows": [
+        1.2836,
+        1.2833
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 1024
+      },
+      "model/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 1024
+      },
+      "model+e/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 1024
+      },
+      "model+e/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 1024
+      },
+      "tuned-e/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 1024
+      },
+      "tuned-e/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 1024
+      },
+      "tuned/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 1024
+      },
+      "tuned/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 1024
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.0,
+      "tuned-e/rows": 0.0,
+      "tuned/batch": 0.0,
+      "tuned/rows": 0.0
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 1073.7,
+    "ref_err": 0.001953125,
+    "best": "tuned-e/rows",
+    "gbps": {
+      "model/batch": 547.4,
+      "model/rows": 836.6,
+      "model+e/batch": 547.7,
+      "model+e/rows": 836.2,
+      "tuned-e/batch": 547.7,
+      "tuned-e/rows": 838.5,
+      "tuned/batch": 547.5,
+      "tuned/rows": 836.7
+    }
+  },
+  {
+    "part": "drafter",
+    "sequences": 1,
+    "block": 16,
+    "context": 256,
+    "spread": false,
+    "layers": 6,
+    "ms_step": {
+      "model/batch": 0.0892,
+      "model/rows": 0.1322,
+      "model+e/batch": 0.0989,
+      "model+e/rows": 0.1199,
+      "tuned-e/batch": 0.136,
+      "tuned-e/rows": 0.1367,
+      "tuned/batch": 0.116,
+      "tuned/rows": 0.1156
+    },
+    "ms_passes": {
+      "model/batch": [
+        0.0892,
+        0.1151
+      ],
+      "model/rows": [
+        0.1329,
+        0.1322
+      ],
+      "model+e/batch": [
+        0.0993,
+        0.0989
+      ],
+      "model+e/rows": [
+        0.1203,
+        0.1199
+      ],
+      "tuned-e/batch": [
+        0.136,
+        0.1366
+      ],
+      "tuned-e/rows": [
+        0.1377,
+        0.1367
+      ],
+      "tuned/batch": [
+        0.1162,
+        0.116
+      ],
+      "tuned/rows": [
+        0.1156,
+        0.1157
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "tuned-e/batch": {
+        "splits": 16,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned-e/rows": {
+        "splits": 16,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/batch": {
+        "splits": 16,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/rows": {
+        "splits": 16,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.0,
+      "tuned-e/rows": 0.0,
+      "tuned/batch": 0.0,
+      "tuned/rows": 0.0
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 6.3,
+    "ref_err": 0.001953125,
+    "best": "model/batch",
+    "gbps": {
+      "model/batch": 70.6,
+      "model/rows": 47.7,
+      "model+e/batch": 63.7,
+      "model+e/rows": 52.5,
+      "tuned-e/batch": 46.3,
+      "tuned-e/rows": 46.1,
+      "tuned/batch": 54.3,
+      "tuned/rows": 54.5
+    }
+  },
+  {
+    "part": "drafter",
+    "sequences": 1,
+    "block": 6,
+    "context": 512,
+    "spread": false,
+    "layers": 6,
+    "ms_step": {
+      "model/batch": 0.104,
+      "model/rows": 0.1046,
+      "model+e/batch": 0.0909,
+      "model+e/rows": 0.0909,
+      "tuned-e/batch": 0.1026,
+      "tuned-e/rows": 0.1033,
+      "tuned/batch": 0.0899,
+      "tuned/rows": 0.0914
+    },
+    "ms_passes": {
+      "model/batch": [
+        0.1043,
+        0.104
+      ],
+      "model/rows": [
+        0.1048,
+        0.1046
+      ],
+      "model+e/batch": [
+        0.0921,
+        0.0909
+      ],
+      "model+e/rows": [
+        0.0909,
+        0.0911
+      ],
+      "tuned-e/batch": [
+        0.1026,
+        0.1026
+      ],
+      "tuned-e/rows": [
+        0.1036,
+        0.1033
+      ],
+      "tuned/batch": [
+        0.0899,
+        0.0899
+      ],
+      "tuned/rows": [
+        0.0915,
+        0.0914
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "model/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "model+e/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "model+e/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "tuned-e/batch": {
+        "splits": 16,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned-e/rows": {
+        "splits": 16,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/batch": {
+        "splits": 16,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/rows": {
+        "splits": 16,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.0,
+      "tuned-e/rows": 0.0,
+      "tuned/batch": 0.0,
+      "tuned/rows": 0.0
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 12.6,
+    "ref_err": 0.001953125,
+    "best": "tuned/batch",
+    "gbps": {
+      "model/batch": 121.2,
+      "model/rows": 120.5,
+      "model+e/batch": 138.6,
+      "model+e/rows": 138.6,
+      "tuned-e/batch": 122.8,
+      "tuned-e/rows": 122.0,
+      "tuned/batch": 140.2,
+      "tuned/rows": 137.9
+    }
+  },
+  {
+    "part": "drafter",
+    "sequences": 1,
+    "block": 16,
+    "context": 14136,
+    "spread": false,
+    "layers": 6,
+    "ms_step": {
+      "model/batch": 0.3265,
+      "model/rows": 0.349,
+      "model+e/batch": 0.316,
+      "model+e/rows": 0.3288,
+      "tuned-e/batch": 0.2955,
+      "tuned-e/rows": 0.3278,
+      "tuned/batch": 0.291,
+      "tuned/rows": 0.3162
+    },
+    "ms_passes": {
+      "model/batch": [
+        0.3268,
+        0.3265
+      ],
+      "model/rows": [
+        0.3514,
+        0.349
+      ],
+      "model+e/batch": [
+        0.317,
+        0.316
+      ],
+      "model+e/rows": [
+        0.3288,
+        0.3297
+      ],
+      "tuned-e/batch": [
+        0.2955,
+        0.2968
+      ],
+      "tuned-e/rows": [
+        0.3278,
+        0.3279
+      ],
+      "tuned/batch": [
+        0.2912,
+        0.291
+      ],
+      "tuned/rows": [
+        0.3162,
+        0.3162
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "tuned-e/batch": {
+        "splits": 16,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned-e/rows": {
+        "splits": 16,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/batch": {
+        "splits": 16,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/rows": {
+        "splits": 16,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.0,
+      "tuned-e/rows": 0.0,
+      "tuned/batch": 0.0,
+      "tuned/rows": 0.0
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 142.1,
+    "ref_err": 0.00048828125,
+    "best": "tuned/batch",
+    "gbps": {
+      "model/batch": 435.2,
+      "model/rows": 407.2,
+      "model+e/batch": 449.7,
+      "model+e/rows": 432.2,
+      "tuned-e/batch": 480.9,
+      "tuned-e/rows": 433.5,
+      "tuned/batch": 488.3,
+      "tuned/rows": 449.4
+    }
+  },
+  {
+    "part": "drafter",
+    "sequences": 4,
+    "block": 16,
+    "context": 256,
+    "spread": false,
+    "layers": 6,
+    "ms_step": {
+      "model/batch": 0.1445,
+      "model/rows": 0.1272,
+      "model+e/batch": 0.139,
+      "model+e/rows": 0.139,
+      "tuned-e/batch": 0.1449,
+      "tuned-e/rows": 0.1673,
+      "tuned/batch": 0.1332,
+      "tuned/rows": 0.156
+    },
+    "ms_passes": {
+      "model/batch": [
+        0.1445,
+        0.1452
+      ],
+      "model/rows": [
+        0.1272,
+        0.1538
+      ],
+      "model+e/batch": [
+        0.139,
+        0.1391
+      ],
+      "model+e/rows": [
+        0.1396,
+        0.139
+      ],
+      "tuned-e/batch": [
+        0.1449,
+        0.1457
+      ],
+      "tuned-e/rows": [
+        0.1679,
+        0.1673
+      ],
+      "tuned/batch": [
+        0.1332,
+        0.1339
+      ],
+      "tuned/rows": [
+        0.1564,
+        0.156
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "tuned-e/batch": {
+        "splits": 4,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned-e/rows": {
+        "splits": 4,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/batch": {
+        "splits": 4,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/rows": {
+        "splits": 4,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.0,
+      "tuned-e/rows": 0.0,
+      "tuned/batch": 0.0,
+      "tuned/rows": 0.0
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 25.2,
+    "ref_err": 0.001953125,
+    "best": "model/rows",
+    "gbps": {
+      "model/batch": 174.4,
+      "model/rows": 198.1,
+      "model+e/batch": 181.3,
+      "model+e/rows": 181.3,
+      "tuned-e/batch": 173.9,
+      "tuned-e/rows": 150.6,
+      "tuned/batch": 189.2,
+      "tuned/rows": 161.5
+    }
+  },
+  {
+    "part": "drafter",
+    "sequences": 4,
+    "block": 16,
+    "context": 1024,
+    "spread": true,
+    "layers": 6,
+    "ms_step": {
+      "model/batch": 0.2819,
+      "model/rows": 0.2876,
+      "model+e/batch": 0.2837,
+      "model+e/rows": 0.287,
+      "tuned-e/batch": 0.3074,
+      "tuned-e/rows": 0.2744,
+      "tuned/batch": 0.303,
+      "tuned/rows": 0.2675
+    },
+    "ms_passes": {
+      "model/batch": [
+        0.2837,
+        0.2819
+      ],
+      "model/rows": [
+        0.2876,
+        0.2896
+      ],
+      "model+e/batch": [
+        0.2843,
+        0.2837
+      ],
+      "model+e/rows": [
+        0.287,
+        0.2879
+      ],
+      "tuned-e/batch": [
+        0.3079,
+        0.3074
+      ],
+      "tuned-e/rows": [
+        0.2744,
+        0.2751
+      ],
+      "tuned/batch": [
+        0.3045,
+        0.303
+      ],
+      "tuned/rows": [
+        0.2675,
+        0.2684
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "tuned-e/batch": {
+        "splits": 4,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned-e/rows": {
+        "splits": 4,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/batch": {
+        "splits": 4,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/rows": {
+        "splits": 4,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.0,
+      "tuned-e/rows": 0.0,
+      "tuned/batch": 0.0,
+      "tuned/rows": 0.0
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 100.7,
+    "ref_err": 0.001953125,
+    "best": "tuned/rows",
+    "gbps": {
+      "model/batch": 357.2,
+      "model/rows": 350.1,
+      "model+e/batch": 355.0,
+      "model+e/rows": 350.9,
+      "tuned-e/batch": 327.6,
+      "tuned-e/rows": 367.0,
+      "tuned/batch": 332.3,
+      "tuned/rows": 376.4
+    }
+  },
+  {
+    "part": "drafter",
+    "sequences": 4,
+    "block": 6,
+    "context": 512,
+    "spread": false,
+    "layers": 6,
+    "ms_step": {
+      "model/batch": 0.1136,
+      "model/rows": 0.1264,
+      "model+e/batch": 0.1295,
+      "model+e/rows": 0.1267,
+      "tuned-e/batch": 0.1322,
+      "tuned-e/rows": 0.1315,
+      "tuned/batch": 0.1332,
+      "tuned/rows": 0.1327
+    },
+    "ms_passes": {
+      "model/batch": [
+        0.1136,
+        0.1295
+      ],
+      "model/rows": [
+        0.1268,
+        0.1264
+      ],
+      "model+e/batch": [
+        0.13,
+        0.1295
+      ],
+      "model+e/rows": [
+        0.1269,
+        0.1267
+      ],
+      "tuned-e/batch": [
+        0.1325,
+        0.1322
+      ],
+      "tuned-e/rows": [
+        0.1315,
+        0.1316
+      ],
+      "tuned/batch": [
+        0.1334,
+        0.1332
+      ],
+      "tuned/rows": [
+        0.1327,
+        0.1327
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "model/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "model+e/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "model+e/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "tuned-e/batch": {
+        "splits": 4,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned-e/rows": {
+        "splits": 4,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/batch": {
+        "splits": 4,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/rows": {
+        "splits": 4,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.0,
+      "tuned-e/rows": 0.0,
+      "tuned/batch": 0.0,
+      "tuned/rows": 0.0
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 50.3,
+    "ref_err": 0.001953125,
+    "best": "model/batch",
+    "gbps": {
+      "model/batch": 442.8,
+      "model/rows": 397.9,
+      "model+e/batch": 388.4,
+      "model+e/rows": 397.0,
+      "tuned-e/batch": 380.5,
+      "tuned-e/rows": 382.5,
+      "tuned/batch": 377.6,
+      "tuned/rows": 379.1
+    }
+  },
+  {
+    "part": "drafter",
+    "sequences": 4,
+    "block": 16,
+    "context": 12864,
+    "spread": true,
+    "layers": 6,
+    "ms_step": {
+      "model/batch": 0.8761,
+      "model/rows": 0.929,
+      "model+e/batch": 1.0569,
+      "model+e/rows": 1.1562,
+      "tuned-e/batch": 0.9634,
+      "tuned-e/rows": 0.9545,
+      "tuned/batch": 0.9611,
+      "tuned/rows": 0.948
+    },
+    "ms_passes": {
+      "model/batch": [
+        1.0658,
+        0.8761
+      ],
+      "model/rows": [
+        1.1553,
+        0.929
+      ],
+      "model+e/batch": [
+        1.0715,
+        1.0569
+      ],
+      "model+e/rows": [
+        1.1616,
+        1.1562
+      ],
+      "tuned-e/batch": [
+        0.9648,
+        0.9634
+      ],
+      "tuned-e/rows": [
+        0.9545,
+        0.9551
+      ],
+      "tuned/batch": [
+        0.9621,
+        0.9611
+      ],
+      "tuned/rows": [
+        0.9487,
+        0.948
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "tuned-e/batch": {
+        "splits": 4,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned-e/rows": {
+        "splits": 4,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/batch": {
+        "splits": 4,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/rows": {
+        "splits": 4,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.0,
+      "tuned-e/rows": 0.0,
+      "tuned/batch": 0.0,
+      "tuned/rows": 0.0
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 547.5,
+    "ref_err": 0.00048828125,
+    "best": "model/batch",
+    "gbps": {
+      "model/batch": 624.9,
+      "model/rows": 589.3,
+      "model+e/batch": 518.0,
+      "model+e/rows": 473.5,
+      "tuned-e/batch": 568.3,
+      "tuned-e/rows": 573.6,
+      "tuned/batch": 569.7,
+      "tuned/rows": 577.5
+    }
+  },
+  {
+    "part": "drafter",
+    "sequences": 8,
+    "block": 16,
+    "context": 512,
+    "spread": true,
+    "layers": 6,
+    "ms_step": {
+      "model/batch": 0.2451,
+      "model/rows": 0.2961,
+      "model+e/batch": 0.2993,
+      "model+e/rows": 0.2979,
+      "tuned-e/batch": 0.2879,
+      "tuned-e/rows": 0.283,
+      "tuned/batch": 0.2846,
+      "tuned/rows": 0.2768
+    },
+    "ms_passes": {
+      "model/batch": [
+        0.2451,
+        0.3007
+      ],
+      "model/rows": [
+        0.2965,
+        0.2961
+      ],
+      "model+e/batch": [
+        0.2993,
+        0.3011
+      ],
+      "model+e/rows": [
+        0.2988,
+        0.2979
+      ],
+      "tuned-e/batch": [
+        0.2879,
+        0.2886
+      ],
+      "tuned-e/rows": [
+        0.2832,
+        0.283
+      ],
+      "tuned/batch": [
+        0.2846,
+        0.2848
+      ],
+      "tuned/rows": [
+        0.2777,
+        0.2768
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "tuned-e/batch": {
+        "splits": 2,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned-e/rows": {
+        "splits": 2,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/batch": {
+        "splits": 2,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/rows": {
+        "splits": 2,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.0,
+      "tuned-e/rows": 0.0,
+      "tuned/batch": 0.0,
+      "tuned/rows": 0.0
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 100.7,
+    "ref_err": 0.001953125,
+    "best": "model/batch",
+    "gbps": {
+      "model/batch": 410.9,
+      "model/rows": 340.1,
+      "model+e/batch": 336.5,
+      "model+e/rows": 338.0,
+      "tuned-e/batch": 349.8,
+      "tuned-e/rows": 355.8,
+      "tuned/batch": 353.8,
+      "tuned/rows": 363.8
+    }
+  },
+  {
+    "part": "drafter",
+    "sequences": 8,
+    "block": 16,
+    "context": 2048,
+    "spread": true,
+    "layers": 6,
+    "ms_step": {
+      "model/batch": 0.771,
+      "model/rows": 0.71,
+      "model+e/batch": 0.7711,
+      "model+e/rows": 0.7078,
+      "tuned-e/batch": 0.6645,
+      "tuned-e/rows": 0.6489,
+      "tuned/batch": 0.6751,
+      "tuned/rows": 0.7821
+    },
+    "ms_passes": {
+      "model/batch": [
+        0.9213,
+        0.771
+      ],
+      "model/rows": [
+        0.8783,
+        0.71
+      ],
+      "model+e/batch": [
+        0.9169,
+        0.7711
+      ],
+      "model+e/rows": [
+        0.8793,
+        0.7078
+      ],
+      "tuned-e/batch": [
+        0.813,
+        0.6645
+      ],
+      "tuned-e/rows": [
+        0.7855,
+        0.6489
+      ],
+      "tuned/batch": [
+        0.8125,
+        0.6751
+      ],
+      "tuned/rows": [
+        0.7821,
+        0.7825
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "tuned-e/batch": {
+        "splits": 2,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned-e/rows": {
+        "splits": 2,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/batch": {
+        "splits": 2,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/rows": {
+        "splits": 2,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.0,
+      "tuned-e/rows": 0.0,
+      "tuned/batch": 0.0,
+      "tuned/rows": 0.0
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 402.7,
+    "ref_err": 0.0009765625,
+    "best": "tuned-e/rows",
+    "gbps": {
+      "model/batch": 522.3,
+      "model/rows": 567.2,
+      "model+e/batch": 522.2,
+      "model+e/rows": 568.9,
+      "tuned-e/batch": 606.0,
+      "tuned-e/rows": 620.6,
+      "tuned/batch": 596.5,
+      "tuned/rows": 514.9
+    }
+  },
+  {
+    "part": "drafter",
+    "sequences": 16,
+    "block": 16,
+    "context": 64,
+    "spread": false,
+    "layers": 6,
+    "ms_step": {
+      "model/batch": 0.0982,
+      "model/rows": 0.1093,
+      "model+e/batch": 0.116,
+      "model+e/rows": 0.1085,
+      "tuned-e/batch": 0.0991,
+      "tuned-e/rows": 0.0982,
+      "tuned/batch": 0.0984,
+      "tuned/rows": 0.0983
+    },
+    "ms_passes": {
+      "model/batch": [
+        0.0982,
+        0.1157
+      ],
+      "model/rows": [
+        0.1095,
+        0.1093
+      ],
+      "model+e/batch": [
+        0.116,
+        0.116
+      ],
+      "model+e/rows": [
+        0.1085,
+        0.1087
+      ],
+      "tuned-e/batch": [
+        0.0993,
+        0.0991
+      ],
+      "tuned-e/rows": [
+        0.0983,
+        0.0982
+      ],
+      "tuned/batch": [
+        0.0984,
+        0.0985
+      ],
+      "tuned/rows": [
+        0.0983,
+        0.0984
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/batch": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/rows": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "tuned-e/batch": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned-e/rows": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/batch": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/rows": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.0,
+      "tuned-e/rows": 0.0,
+      "tuned/batch": 0.0,
+      "tuned/rows": 0.0
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 25.2,
+    "ref_err": 0.0078125,
+    "best": "model/batch",
+    "gbps": {
+      "model/batch": 256.6,
+      "model/rows": 230.6,
+      "model+e/batch": 217.2,
+      "model+e/rows": 232.3,
+      "tuned-e/batch": 254.3,
+      "tuned-e/rows": 256.6,
+      "tuned/batch": 256.1,
+      "tuned/rows": 256.4
+    }
+  },
+  {
+    "part": "drafter",
+    "sequences": 16,
+    "block": 16,
+    "context": 256,
+    "spread": false,
+    "layers": 6,
+    "ms_step": {
+      "model/batch": 0.2544,
+      "model/rows": 0.2437,
+      "model+e/batch": 0.253,
+      "model+e/rows": 0.2431,
+      "tuned-e/batch": 0.2008,
+      "tuned-e/rows": 0.2025,
+      "tuned/batch": 0.1999,
+      "tuned/rows": 0.2018
+    },
+    "ms_passes": {
+      "model/batch": [
+        0.2544,
+        0.2551
+      ],
+      "model/rows": [
+        0.2437,
+        0.2438
+      ],
+      "model+e/batch": [
+        0.253,
+        0.2535
+      ],
+      "model+e/rows": [
+        0.2435,
+        0.2431
+      ],
+      "tuned-e/batch": [
+        0.2008,
+        0.2009
+      ],
+      "tuned-e/rows": [
+        0.2027,
+        0.2025
+      ],
+      "tuned/batch": [
+        0.1999,
+        0.2002
+      ],
+      "tuned/rows": [
+        0.2021,
+        0.2018
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/batch": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/rows": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "tuned-e/batch": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned-e/rows": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/batch": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/rows": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.0,
+      "tuned-e/rows": 0.0,
+      "tuned/batch": 0.0,
+      "tuned/rows": 0.0
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 100.7,
+    "ref_err": 0.00390625,
+    "best": "tuned/batch",
+    "gbps": {
+      "model/batch": 395.8,
+      "model/rows": 413.2,
+      "model+e/batch": 398.0,
+      "model+e/rows": 414.2,
+      "tuned-e/batch": 501.5,
+      "tuned-e/rows": 497.3,
+      "tuned/batch": 503.8,
+      "tuned/rows": 499.0
+    }
+  },
+  {
+    "part": "drafter",
+    "sequences": 16,
+    "block": 6,
+    "context": 512,
+    "spread": true,
+    "layers": 6,
+    "ms_step": {
+      "model/batch": 0.3378,
+      "model/rows": 0.3133,
+      "model+e/batch": 0.3395,
+      "model+e/rows": 0.3143,
+      "tuned-e/batch": 0.3452,
+      "tuned-e/rows": 0.3331,
+      "tuned/batch": 0.345,
+      "tuned/rows": 0.3315
+    },
+    "ms_passes": {
+      "model/batch": [
+        0.3394,
+        0.3378
+      ],
+      "model/rows": [
+        0.3133,
+        0.3133
+      ],
+      "model+e/batch": [
+        0.3397,
+        0.3395
+      ],
+      "model+e/rows": [
+        0.3146,
+        0.3143
+      ],
+      "tuned-e/batch": [
+        0.3455,
+        0.3452
+      ],
+      "tuned-e/rows": [
+        0.3332,
+        0.3331
+      ],
+      "tuned/batch": [
+        0.345,
+        0.3452
+      ],
+      "tuned/rows": [
+        0.3321,
+        0.3315
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "model/rows": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "model+e/batch": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "model+e/rows": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "tuned-e/batch": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned-e/rows": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/batch": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/rows": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.0,
+      "tuned-e/rows": 0.0,
+      "tuned/batch": 0.0,
+      "tuned/rows": 0.0
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 201.3,
+    "ref_err": 0.00390625,
+    "best": "model/rows",
+    "gbps": {
+      "model/batch": 595.9,
+      "model/rows": 642.5,
+      "model+e/batch": 592.9,
+      "model+e/rows": 640.5,
+      "tuned-e/batch": 583.1,
+      "tuned-e/rows": 604.3,
+      "tuned/batch": 583.5,
+      "tuned/rows": 607.2
+    }
+  },
+  {
+    "part": "drafter",
+    "sequences": 16,
+    "block": 16,
+    "context": 7168,
+    "spread": true,
+    "layers": 6,
+    "ms_step": {
+      "model/batch": 3.0731,
+      "model/rows": 2.7373,
+      "model+e/batch": 3.0702,
+      "model+e/rows": 2.7379,
+      "tuned-e/batch": 2.1875,
+      "tuned-e/rows": 2.1975,
+      "tuned/batch": 2.1881,
+      "tuned/rows": 2.1971
+    },
+    "ms_passes": {
+      "model/batch": [
+        3.6773,
+        3.0731
+      ],
+      "model/rows": [
+        2.9429,
+        2.7373
+      ],
+      "model+e/batch": [
+        3.0702,
+        3.0778
+      ],
+      "model+e/rows": [
+        2.7379,
+        2.7416
+      ],
+      "tuned-e/batch": [
+        2.1875,
+        2.1879
+      ],
+      "tuned-e/rows": [
+        2.1992,
+        2.1975
+      ],
+      "tuned/batch": [
+        2.1899,
+        2.1881
+      ],
+      "tuned/rows": [
+        2.1991,
+        2.1971
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/batch": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model+e/rows": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "tuned-e/batch": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned-e/rows": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/batch": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "tuned/rows": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.0,
+      "tuned-e/rows": 0.0,
+      "tuned/batch": 0.0,
+      "tuned/rows": 0.0
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 1805.1,
+    "ref_err": 0.00048828125,
+    "best": "tuned-e/batch",
+    "gbps": {
+      "model/batch": 587.4,
+      "model/rows": 659.4,
+      "model+e/batch": 587.9,
+      "model+e/rows": 659.3,
+      "tuned-e/batch": 825.2,
+      "tuned-e/rows": 821.4,
+      "tuned/batch": 825.0,
+      "tuned/rows": 821.6
+    }
+  },
+  {
+    "part": "drafter",
+    "sequences": 32,
+    "block": 16,
+    "context": 512,
+    "spread": true,
+    "layers": 6,
+    "ms_step": {
+      "model/batch": 1.0867,
+      "model/rows": 0.5876,
+      "model+e/batch": 1.0847,
+      "model+e/rows": 0.588,
+      "tuned-e/batch": 0.5639,
+      "tuned-e/rows": 0.5796,
+      "tuned/batch": 0.5658,
+      "tuned/rows": 0.5898
+    },
+    "ms_passes": {
+      "model/batch": [
+        1.1393,
+        1.0867
+      ],
+      "model/rows": [
+        0.5971,
+        0.5876
+      ],
+      "model+e/batch": [
+        1.139,
+        1.0847
+      ],
+      "model+e/rows": [
+        0.5988,
+        0.588
+      ],
+      "tuned-e/batch": [
+        0.5795,
+        0.5639
+      ],
+      "tuned-e/rows": [
+        0.5949,
+        0.5796
+      ],
+      "tuned/batch": [
+        0.581,
+        0.5658
+      ],
+      "tuned/rows": [
+        0.5934,
+        0.5898
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "model/rows": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "model+e/batch": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "model+e/rows": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "tuned-e/batch": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 256
+      },
+      "tuned-e/rows": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 256
+      },
+      "tuned/batch": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 256
+      },
+      "tuned/rows": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 256
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.0,
+      "tuned-e/rows": 0.0,
+      "tuned/batch": 0.0,
+      "tuned/rows": 0.0
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 402.7,
+    "ref_err": 0.00390625,
+    "best": "tuned-e/batch",
+    "gbps": {
+      "model/batch": 370.6,
+      "model/rows": 685.3,
+      "model+e/batch": 371.3,
+      "model+e/rows": 684.9,
+      "tuned-e/batch": 714.1,
+      "tuned-e/rows": 694.8,
+      "tuned/batch": 711.7,
+      "tuned/rows": 682.8
+    }
+  },
+  {
+    "part": "drafter",
+    "sequences": 64,
+    "block": 6,
+    "context": 512,
+    "spread": true,
+    "layers": 6,
+    "ms_step": {
+      "model/batch": 0.7504,
+      "model/rows": 0.7152,
+      "model+e/batch": 0.7482,
+      "model+e/rows": 0.7141,
+      "tuned-e/batch": 0.7506,
+      "tuned-e/rows": 0.7153,
+      "tuned/batch": 0.7504,
+      "tuned/rows": 0.7149
+    },
+    "ms_passes": {
+      "model/batch": [
+        0.7839,
+        0.7504
+      ],
+      "model/rows": [
+        0.7153,
+        0.7152
+      ],
+      "model+e/batch": [
+        0.7489,
+        0.7482
+      ],
+      "model+e/rows": [
+        0.7147,
+        0.7141
+      ],
+      "tuned-e/batch": [
+        0.7506,
+        0.7518
+      ],
+      "tuned-e/rows": [
+        0.7153,
+        0.7159
+      ],
+      "tuned/batch": [
+        0.7516,
+        0.7504
+      ],
+      "tuned/rows": [
+        0.7149,
+        0.7149
+      ]
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 512
+      },
+      "model+e/batch": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 512
+      },
+      "model+e/rows": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 512
+      },
+      "tuned-e/batch": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 512
+      },
+      "tuned-e/rows": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 512
+      },
+      "tuned/batch": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 512
+      },
+      "tuned/rows": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 512
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "model+e/batch": 0.0,
+      "model+e/rows": 0.0,
+      "tuned-e/batch": 0.0,
+      "tuned-e/rows": 0.0,
+      "tuned/batch": 0.0,
+      "tuned/rows": 0.0
+    },
+    "same_bits": {
+      "model/rows": true,
+      "model+e/batch": true,
+      "model+e/rows": true,
+      "tuned-e/rows": true,
+      "tuned/batch": true,
+      "tuned/rows": true
+    },
+    "kv_mb": 805.3,
+    "ref_err": 0.001953125,
+    "best": "model+e/rows",
+    "gbps": {
+      "model/batch": 1073.2,
+      "model/rows": 1126.0,
+      "model+e/batch": 1076.3,
+      "model+e/rows": 1127.7,
+      "tuned-e/batch": 1072.9,
+      "tuned-e/rows": 1125.8,
+      "tuned/batch": 1073.2,
+      "tuned/rows": 1126.5
+    }
+  }
+]

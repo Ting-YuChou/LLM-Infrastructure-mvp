@@ -1,0 +1,49 @@
+(APIServer pid=4364) INFO 11-21 10:28:52 [startup.py:38]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.34.0
+(APIServer pid=4364) INFO 11-21 10:28:55 [model.py:1041] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(APIServer pid=4364) INFO 11-21 10:28:55 [config.py:1097] Mamba cache mode is set to 'align' for Qwen3_5ForConditionalGeneration by default when prefix caching is enabled
+(APIServer pid=4364) INFO 11-21 10:28:55 [vllm.py:815] Auto-enabling VLLM_USE_BREAKABLE_CUDAGRAPH=1. Set VLLM_USE_BREAKABLE_CUDAGRAPH=0 to opt out.
+(EngineCore pid=4512) INFO 11-21 10:29:10 [core.py:153] Initializing a V1 LLM engine (v0.34.0) with config: model='/content/p0/q35/models/Qwen3.5-9B', speculative_config=None, tokenizer='/content/p0/q35/models/Qwen3.5-9B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revi
+(EngineCore pid=4512) INFO 11-21 10:29:15 [qwen_gdn_linear_attn.py:379] Using Triton/FLA GDN prefill kernel (requested=auto, head_k_dim=128).
+(EngineCore pid=4512) INFO 11-21 10:29:16 [cuda.py:549] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=4512) INFO 11-21 10:29:16 [flash_attn.py:1131] Using FlashAttention version 2
+(EngineCore pid=4512) WARNING 11-21 10:29:29 [utils.py:345] Attempted to load weight layers.0.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=4512) WARNING 11-21 10:29:29 [utils.py:345] Attempted to load weight layers.1.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=4512) WARNING 11-21 10:29:29 [utils.py:345] Attempted to load weight layers.10.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=4512) WARNING 11-21 10:29:29 [utils.py:345] Attempted to load weight layers.12.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=4512) WARNING 11-21 10:29:29 [utils.py:345] Attempted to load weight layers.13.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=4512) WARNING 11-21 10:29:29 [utils.py:345] Attempted to load weight layers.14.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=4512) WARNING 11-21 10:29:29 [utils.py:345] Attempted to load weight layers.16.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=4512) WARNING 11-21 10:29:29 [utils.py:345] Attempted to load weight layers.17.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=4512) WARNING 11-21 10:29:29 [utils.py:345] Attempted to load weight layers.18.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=4512) WARNING 11-21 10:29:29 [utils.py:345] Attempted to load weight layers.2.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=4512) WARNING 11-21 10:29:29 [utils.py:345] Attempted to load weight layers.20.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=4512) WARNING 11-21 10:29:29 [utils.py:345] Attempted to load weight layers.21.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=4512) WARNING 11-21 10:29:29 [utils.py:345] Attempted to load weight layers.22.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=4512) WARNING 11-21 10:29:30 [utils.py:345] Attempted to load weight layers.24.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=4512) WARNING 11-21 10:29:30 [utils.py:345] Attempted to load weight layers.25.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=4512) WARNING 11-21 10:29:30 [utils.py:345] Attempted to load weight layers.26.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=4512) WARNING 11-21 10:29:30 [utils.py:345] Attempted to load weight layers.28.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=4512) WARNING 11-21 10:29:30 [utils.py:345] Attempted to load weight layers.29.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=4512) WARNING 11-21 10:29:31 [utils.py:345] Attempted to load weight layers.30.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=4512) WARNING 11-21 10:29:31 [utils.py:345] Attempted to load weight layers.4.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=4512) WARNING 11-21 10:29:31 [utils.py:345] Attempted to load weight layers.5.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=4512) WARNING 11-21 10:29:31 [utils.py:345] Attempted to load weight layers.6.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=4512) WARNING 11-21 10:29:32 [utils.py:345] Attempted to load weight layers.8.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=4512) WARNING 11-21 10:29:32 [utils.py:345] Attempted to load weight layers.9.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=4512) INFO 11-21 10:29:34 [interface.py:1120] Setting attention block size to 576 tokens to ensure that attention page size is >= mamba page size.
+(EngineCore pid=4512) INFO 11-21 10:29:34 [interface.py:1144] Padding mamba page size by 9.92% to ensure that mamba page size and attention page size are exactly equal.
+(EngineCore pid=4512) INFO 11-21 10:29:34 [utils.py:419] Using LBNHC KV cache layout.
+(EngineCore pid=4512) INFO 11-21 10:29:38 [gpu_worker.py:795] Available KV cache memory: 22.02 GiB
+(EngineCore pid=4512) INFO 11-21 10:29:38 [kv_cache_utils.py:861] kv cache group sizes (576, 576, 576, 576)
+(EngineCore pid=4512) INFO 11-21 10:29:38 [qwen_triton_warmup.py:405] Warming up Qwen GDN Triton kernels for model_type=qwen3_5_text.
+(EngineCore pid=4512) INFO 11-21 10:29:39 [breakable_cudagraph.py:302] Breakable CUDA graph enabled
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:00<00:06,  7.34it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:09,  5.25it/s]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/5
+Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   6%|▌         | 2/35 [00:00<00:02, 12.24it/s]Capturing CUDA graphs (FULL):  11%|█▏        | 4/35 [00:00<00:02, 12.64it/s]Capturing CUDA graphs (FULL):  17%|█▋        | 6/35 [00:00<00:02, 
+(EngineCore pid=4512) INFO 11-21 10:29:48 [gpu_worker.py:1175] Free memory on device (38.97/39.49 GiB) on startup. Desired GPU memory utilization is (1.0, 39.49 GiB). Actual usage is 17.1 GiB for consumed memory (weights + non-torch), 0.38 GiB for peak activation, and 0.71 GiB for CUDAGraph memory. 
+(EngineCore pid=4512) INFO 11-21 10:29:49 [extensible_kv_cache.py:693] Memory after warmup: 21.13 GiB free, 0.03 GiB committed to the KV cache, 1.31 GiB kept for transient activations (1.31 GiB allocated at peak, 0.82 GiB of torch reservation growth); 1072 KV cache blocks (18.84 GiB) fit within the 
+(EngineCore pid=4512) INFO 11-21 10:29:49 [kv_cache_utils.py:1168] GPU KV cache size: 418,182 tokens, Maximum concurrency for 8,192 tokens per request: 51.05x
+(EngineCore pid=4512) INFO 11-21 10:29:49 [extensible_kv_cache.py:536] Extended KV cache to 1072 blocks (18.84 GiB).
+(EngineCore pid=4512) INFO 11-21 10:29:49 [core.py:458] init engine (profile, create kv cache, warmup model) took 15.32 s
+(EngineCore pid=4512) INFO 11-21 10:29:49 [vllm.py:815] Auto-enabling VLLM_USE_BREAKABLE_CUDAGRAPH=1. Set VLLM_USE_BREAKABLE_CUDAGRAPH=0 to opt out.
+(APIServer pid=4364) WARNING 11-21 10:29:51 [serving.py:320] The chat template requires system-first ordering, so inline system messages in /v1/messages requests (e.g. Claude Code's per-turn reminders) are merged into the leading system prompt. Each new one changes the prompt prefix, so the rest of 
+(APIServer pid=4364) INFO 11-21 10:29:51 [launcher.py:197] Route: /version, Methods: GET

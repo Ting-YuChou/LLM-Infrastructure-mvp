@@ -1,0 +1,108 @@
+[
+  {
+    "label": "nano_w4a",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "ppl": 8.267281469354389,
+    "tokens": 65532,
+    "load_s": 0.0,
+    "eval_s": 47.7,
+    "ppl_by_position": [
+      {
+        "from": 0,
+        "to": 2048,
+        "positions": 2048,
+        "ppl": 9.445850370367461
+      },
+      {
+        "from": 2048,
+        "to": 4096,
+        "positions": 2048,
+        "ppl": 9.254996013722513
+      },
+      {
+        "from": 4096,
+        "to": 8192,
+        "positions": 4096,
+        "ppl": 9.807070121799876
+      },
+      {
+        "from": 8192,
+        "to": 16384,
+        "positions": 8191,
+        "ppl": 7.137460088530645
+      }
+    ]
+  },
+  {
+    "label": "nano_w4a_kvfp8",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "ppl": 8.271585553293464,
+    "tokens": 65532,
+    "load_s": 0.0,
+    "eval_s": 45.9,
+    "ppl_by_position": [
+      {
+        "from": 0,
+        "to": 2048,
+        "positions": 2048,
+        "ppl": 9.432206508567901
+      },
+      {
+        "from": 2048,
+        "to": 4096,
+        "positions": 2048,
+        "ppl": 9.240841418491032
+      },
+      {
+        "from": 4096,
+        "to": 8192,
+        "positions": 4096,
+        "ppl": 9.812688258615491
+      },
+      {
+        "from": 8192,
+        "to": 16384,
+        "positions": 8191,
+        "ppl": 7.148165318668829
+      }
+    ],
+    "top1_agreement_vs": "nano_w4a",
+    "top1_agreement": 0.9830617308616638
+  },
+  {
+    "label": "nano_w4a_kvint8",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "ppl": 8.272563758108278,
+    "tokens": 65532,
+    "load_s": 0.0,
+    "eval_s": 45.9,
+    "ppl_by_position": [
+      {
+        "from": 0,
+        "to": 2048,
+        "positions": 2048,
+        "ppl": 9.441908265426898
+      },
+      {
+        "from": 2048,
+        "to": 4096,
+        "positions": 2048,
+        "ppl": 9.252947888671583
+      },
+      {
+        "from": 4096,
+        "to": 8192,
+        "positions": 4096,
+        "ppl": 9.809489991337774
+      },
+      {
+        "from": 8192,
+        "to": 16384,
+        "positions": 8191,
+        "ppl": 7.146844024658653
+      }
+    ],
+    "top1_agreement_vs": "nano_w4a",
+    "top1_agreement": 0.9876701235771179
+  }
+]

@@ -1,0 +1,21 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+31.7,312651941,1536,203549.4,203457.0,200161,209184,1152.7,_gdn_decode_kernel
+25.8,253703438,6144,41292.9,46528.0,26784,52224,8979.6,"void <unnamed>::gemm_w4g32_kernel<(int)4, (int)128, (int)128>(const __nv_bfloat16 *, const uint4 *, const uint4 *, __nv_bfloat16 *, float *, int *, int, int, int, int, int, int)"
+16.5,162943156,2048,79562.1,80288.0,75488,83040,1839.5,"void <unnamed>::gemm_w4g32_kernel<(int)4, (int)64, (int)256>(const __nv_bfloat16 *, const uint4 *, const uint4 *, __nv_bfloat16 *, float *, int *, int, int, int, int, int, int)"
+11.1,109163988,512,213210.9,213105.0,207040,220609,2872.9,_paged_decode_split_kernel
+9.8,96436010,64,1506812.7,1505011.5,1495075,1521731,5659.8,ampere_bf16_s16816gemm_bf16_256x64_ldg8_f2f_stages_64x3_tn
+1.5,14614141,4096,3567.9,3584.0,3200,4128,120.7,_add_scaled_rms_norm_kernel
+1.0,9892264,1536,6440.3,6432.0,6080,6816,98.1,void cutlass::Kernel2<cutlass_80_wmma_tensorop_s161616gemm_bf16_32x32_128x1_tn_align8>(T1::Params)
+0.7,7147339,2048,3489.9,3488.0,3360,3808,47.4,_silu_and_mul_kernel
+0.5,4653852,1536,3029.9,3040.0,2944,3104,29.1,"void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 12)]::operator ()() const::[lambda(c10::BFloat16) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)"
+0.4,4117033,1536,2680.4,2688.0,2624,2752,23.8,"void cublasLt::splitKreduce_kernel<(int)32, (int)16, int, float, __nv_bfloat16, float, __nv_bfloat16, (bool)0, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, (bool)1, (bool)0, (bool)0, (bool)0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T10 *, T9 *, T5 *, const T6 *, const T6 *, const T11 *, const T4 *, T11 *, void *, long, T6 *, int *, T6 *, T6 *, const T6 *, const T6 *, const T6 *, const T6 *, const T6 *)"
+0.2,2460708,64,38448.6,38448.0,37760,39104,295.3,"void <unnamed>::sample_stats_kernel<__nv_bfloat16, (int)4>(<unnamed>::Args)"
+0.2,2356930,512,4603.4,4608.0,4256,5024,127.3,_qk_norm_rope_kernel
+0.2,2214563,512,4325.3,4320.0,4096,4608,95.4,_paged_decode_reduce_kernel
+0.2,1492928,512,2915.9,2912.0,2848,3008,24.2,_sigmoid_gate_kernel
+0.0,206177,64,3221.5,3232.0,3008,3392,109.8,_scaled_rms_norm_kernel
+0.0,203167,64,3174.5,3168.0,2688,3584,163.8,"void at::native::vectorized_gather_kernel<(int)16, long>(char *, char *, T2 *, int, long, long, long, long, bool)"
+0.0,182072,64,2844.9,2799.5,2592,3903,197.3,"void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)8>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &, bool)::[lambda(int) (instance 1)]>(long, T3)"
+0.0,140576,64,2196.5,2224.0,2016,2272,56.8,"void at::native::vectorized_elementwise_kernel<(int)4, void at::native::compare_scalar_kernel<long>(at::TensorIteratorBase &, at::native::<unnamed>::OpType, T1)::[lambda(long) (instance 1)], std::array<char *, (unsigned long)2>, (bool)0>(int, T2, T3)"
+0.0,127488,64,1992.0,2016.0,1632,2176,76.9,"void at::native::vectorized_elementwise_kernel<(int)2, at::native::<unnamed>::where_kernel_impl(at::TensorIterator &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(bool, unsigned long, unsigned long) (instance 1)], std::array<char *, (unsigned long)4>, (bool)0>(int, T2, T3)"
+0.0,115743,64,1808.5,1792.0,1728,1952,42.3,"void at::native::vectorized_elementwise_kernel<(int)2, at::native::<unnamed>::launch_clamp_scalar(at::TensorIteratorBase &, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(long) (instance 1)], std::array<char *, (unsigned long)2>, (bool)0>(int, T2, T3)"

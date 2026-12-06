@@ -1,0 +1,269 @@
+[
+  {
+    "kernel": "gdn_prefill",
+    "columns": 8,
+    "num_warps": 1,
+    "matches_fp32": true,
+    "matches_bf16": true
+  },
+  {
+    "kernel": "gdn_rule",
+    "rows": 16,
+    "num_warps": 2,
+    "movers": 1,
+    "slot_tokens": 16,
+    "matches_fp32": true,
+    "matches_bf16": true
+  },
+  {
+    "kernel": "gdn_rule",
+    "rows": 32,
+    "num_warps": 4,
+    "movers": 1,
+    "slot_tokens": 16,
+    "matches_fp32": true,
+    "matches_bf16": true
+  },
+  {
+    "kernel": "gdn_chunk",
+    "columns": 32,
+    "prep_warps": 4,
+    "scan_warps": 4,
+    "precision": "tf32",
+    "scan_stages": 1,
+    "matches_fp32": false,
+    "matches_bf16": true
+  },
+  {
+    "kernel": "gdn_prefill",
+    "sequences": 1,
+    "tokens": 1024,
+    "inputs_ms": 0.121,
+    "rule_ms": {
+      "8:1": 1.35,
+      "cuda 16:2:1:16": 0.909,
+      "cuda 32:4:1:16": 1.037,
+      "chunk 32:4:4:tf32:1": 1.377,
+      "fla (vLLM)": 0.749
+    },
+    "chunk_vs_rule": {
+      "chunk 32:4:4:tf32:1": {
+        "out_mean": 0.002157,
+        "out_max": 0.5388,
+        "state_mean": 0.001026,
+        "state_max": 0.08441
+      }
+    },
+    "fla_module": "vllm.third_party.flash_linear_attention.ops",
+    "fla_heads": "grouped",
+    "fla_vs_rule": {
+      "state_mean": 0.002641,
+      "state_max": 0.41625
+    },
+    "norm_ms": 0.038,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_prefill",
+    "sequences": 1,
+    "tokens": 2048,
+    "inputs_ms": 0.163,
+    "rule_ms": {
+      "8:1": 2.16,
+      "cuda 16:2:1:16": 1.401,
+      "cuda 32:4:1:16": 1.594,
+      "chunk 32:4:4:tf32:1": 2.223,
+      "fla (vLLM)": 0.74
+    },
+    "chunk_vs_rule": {
+      "chunk 32:4:4:tf32:1": {
+        "out_mean": 0.002161,
+        "out_max": 1.07672,
+        "state_mean": 0.001019,
+        "state_max": 0.09291
+      }
+    },
+    "fla_module": "vllm.third_party.flash_linear_attention.ops",
+    "fla_heads": "grouped",
+    "fla_vs_rule": {
+      "state_mean": 0.002649,
+      "state_max": 0.26784
+    },
+    "norm_ms": 0.055,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_prefill",
+    "sequences": 1,
+    "tokens": 4352,
+    "inputs_ms": 0.323,
+    "rule_ms": {
+      "8:1": 4.563,
+      "cuda 16:2:1:16": 2.962,
+      "cuda 32:4:1:16": 3.372,
+      "chunk 32:4:4:tf32:1": 4.751,
+      "fla (vLLM)": 0.789
+    },
+    "chunk_vs_rule": {
+      "chunk 32:4:4:tf32:1": {
+        "out_mean": 0.002158,
+        "out_max": 1.0779,
+        "state_mean": 0.001019,
+        "state_max": 0.11435
+      }
+    },
+    "fla_module": "vllm.third_party.flash_linear_attention.ops",
+    "fla_heads": "grouped",
+    "fla_vs_rule": {
+      "state_mean": 0.002656,
+      "state_max": 0.53231
+    },
+    "norm_ms": 0.104,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_prefill",
+    "sequences": 2,
+    "tokens": 2048,
+    "inputs_ms": 0.305,
+    "rule_ms": {
+      "8:1": 2.844,
+      "cuda 16:2:1:16": 2.984,
+      "cuda 32:4:1:16": 2.236,
+      "chunk 32:4:4:tf32:1": 4.322,
+      "fla (vLLM)": 0.754
+    },
+    "chunk_vs_rule": {
+      "chunk 32:4:4:tf32:1": {
+        "out_mean": 0.002159,
+        "out_max": 1.07835,
+        "state_mean": 0.001013,
+        "state_max": 0.11034
+      }
+    },
+    "fla_module": "vllm.third_party.flash_linear_attention.ops",
+    "fla_heads": "grouped",
+    "fla_vs_rule": {
+      "state_mean": 0.002692,
+      "state_max": 0.66535
+    },
+    "norm_ms": 0.094,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_prefill",
+    "sequences": 2,
+    "tokens": 4352,
+    "inputs_ms": 0.626,
+    "rule_ms": {
+      "8:1": 6.066,
+      "cuda 16:2:1:16": 6.314,
+      "cuda 32:4:1:16": 4.734,
+      "chunk 32:4:4:tf32:1": 9.284,
+      "fla (vLLM)": 1.301
+    },
+    "chunk_vs_rule": {
+      "chunk 32:4:4:tf32:1": {
+        "out_mean": 0.002157,
+        "out_max": 1.07892,
+        "state_mean": 0.001022,
+        "state_max": 0.16625
+      }
+    },
+    "fla_module": "vllm.third_party.flash_linear_attention.ops",
+    "fla_heads": "grouped",
+    "fla_vs_rule": {
+      "state_mean": 0.002675,
+      "state_max": 0.67965
+    },
+    "norm_ms": 0.203,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_prefill",
+    "sequences": 4,
+    "tokens": 2048,
+    "inputs_ms": 0.592,
+    "rule_ms": {
+      "8:1": 4.267,
+      "cuda 16:2:1:16": 7.815,
+      "cuda 32:4:1:16": 3.69,
+      "chunk 32:4:4:tf32:1": 8.672,
+      "fla (vLLM)": 1.288
+    },
+    "chunk_vs_rule": {
+      "chunk 32:4:4:tf32:1": {
+        "out_mean": 0.002159,
+        "out_max": 1.07738,
+        "state_mean": 0.00103,
+        "state_max": 0.2014
+      }
+    },
+    "fla_module": "vllm.third_party.flash_linear_attention.ops",
+    "fla_heads": "grouped",
+    "fla_vs_rule": {
+      "state_mean": 0.002646,
+      "state_max": 0.64333
+    },
+    "norm_ms": 0.191,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_prefill",
+    "sequences": 8,
+    "tokens": 1024,
+    "inputs_ms": 0.593,
+    "rule_ms": {
+      "8:1": 4.013,
+      "cuda 16:2:1:16": 5.125,
+      "cuda 32:4:1:16": 3.723,
+      "chunk 32:4:4:tf32:1": 8.859,
+      "fla (vLLM)": 1.221
+    },
+    "chunk_vs_rule": {
+      "chunk 32:4:4:tf32:1": {
+        "out_mean": 0.002156,
+        "out_max": 1.07777,
+        "state_mean": 0.001021,
+        "state_max": 0.17211
+      }
+    },
+    "fla_module": "vllm.third_party.flash_linear_attention.ops",
+    "fla_heads": "grouped",
+    "fla_vs_rule": {
+      "state_mean": 0.002648,
+      "state_max": 0.59722
+    },
+    "norm_ms": 0.19,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_prefill",
+    "sequences": 16,
+    "tokens": 272,
+    "inputs_ms": 0.326,
+    "rule_ms": {
+      "8:1": 2.031,
+      "cuda 16:2:1:16": 2.776,
+      "cuda 32:4:1:16": 1.773,
+      "chunk 32:4:4:tf32:1": 5.407,
+      "fla (vLLM)": 0.775
+    },
+    "chunk_vs_rule": {
+      "chunk 32:4:4:tf32:1": {
+        "out_mean": 0.002155,
+        "out_max": 1.07784,
+        "state_mean": 0.001023,
+        "state_max": 0.19153
+      }
+    },
+    "fla_module": "vllm.third_party.flash_linear_attention.ops",
+    "fla_heads": "grouped",
+    "fla_vs_rule": {
+      "state_mean": 0.002676,
+      "state_max": 0.57181
+    },
+    "norm_ms": 0.1,
+    "finite": true
+  }
+]

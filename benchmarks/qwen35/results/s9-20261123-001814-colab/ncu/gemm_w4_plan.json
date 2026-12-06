@@ -1,0 +1,90 @@
+[
+  {
+    "shape": "gate_up",
+    "n": 24576,
+    "k": 4096,
+    "rows": 2048,
+    "impl": "gemm_w4g32",
+    "launches": 4
+  },
+  {
+    "shape": "gate_up",
+    "n": 24576,
+    "k": 4096,
+    "rows": 2048,
+    "impl": "large, 2 ahead",
+    "launches": 1
+  },
+  {
+    "shape": "gate_up",
+    "n": 24576,
+    "k": 4096,
+    "rows": 2048,
+    "impl": "large, 1 ahead",
+    "launches": 1
+  },
+  {
+    "shape": "gate_up",
+    "n": 24576,
+    "k": 4096,
+    "rows": 2048,
+    "impl": "dequantize",
+    "launches": 1
+  },
+  {
+    "shape": "gate_up",
+    "n": 24576,
+    "k": 4096,
+    "rows": 2048,
+    "impl": "cublas",
+    "launches": null
+  },
+  {
+    "shape": "down",
+    "n": 4096,
+    "k": 12288,
+    "rows": 2048,
+    "impl": "gemm_w4g32",
+    "launches": 4
+  },
+  {
+    "shape": "down",
+    "n": 4096,
+    "k": 12288,
+    "rows": 2048,
+    "impl": "large, 2 ahead",
+    "launches": 4
+  },
+  {
+    "shape": "down",
+    "n": 4096,
+    "k": 12288,
+    "rows": 2048,
+    "impl": "large, 1 ahead",
+    "launches": 4
+  },
+  {
+    "shape": "down",
+    "n": 4096,
+    "k": 12288,
+    "rows": 2048,
+    "impl": "large, x unlimited",
+    "launches": 1
+  },
+  {
+    "shape": "down",
+    "n": 4096,
+    "k": 12288,
+    "rows": 2048,
+    "impl": "dequantize",
+    "launches": 1
+  },
+  {
+    "shape": "down",
+    "n": 4096,
+    "k": 12288,
+    "rows": 2048,
+    "impl": "cublas",
+    "launches": null
+  }
+]

@@ -1,0 +1,25 @@
+[
+  {
+    "engine": "vllm",
+    "vllm": "0.34.0",
+    "label": "nsys_vllm_bf16_b1",
+    "model": "Qwen3.5-9B",
+    "quantization": null,
+    "cuda_graphs": true,
+    "text_only": {
+      "language_model_only": true
+    },
+    "load_s": 38.7,
+    "batch": 1,
+    "input_len": 128,
+    "output_len": 256,
+    "method": "engine_step",
+    "prefill_steps": 2,
+    "prefill_s": 0.04320791200007079,
+    "decode_steps": 254,
+    "decode_ms_per_step": 13.707754909431983,
+    "decode_ms_p50": 13.711876000115808,
+    "profiled_decode_ms_per_step": 13.7346148078441,
+    "decode_tok_per_s": 72.95140645620411
+  }
+]

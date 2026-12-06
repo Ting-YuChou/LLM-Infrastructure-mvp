@@ -1,0 +1,156 @@
+[
+  {
+    "engine": "vllm",
+    "vllm": "0.34.0",
+    "label": "vllm_w4a",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "quantization": "compressed-tensors",
+    "cuda_graphs": true,
+    "text_only": {
+      "language_model_only": true
+    },
+    "load_s": 188.4,
+    "batch": 1,
+    "input_len": 4096,
+    "output_len": 256,
+    "method": "engine_step",
+    "prefill_steps": 2,
+    "prefill_s": 0.04633682000007866,
+    "decode_steps": 254,
+    "decode_ms_per_step": 6.529684629914464,
+    "decode_ms_p50": 6.547075499952371,
+    "decode_tok_per_s": 153.14675312475228
+  },
+  {
+    "engine": "vllm",
+    "vllm": "0.34.0",
+    "label": "vllm_w4a",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "quantization": "compressed-tensors",
+    "cuda_graphs": true,
+    "text_only": {
+      "language_model_only": true
+    },
+    "load_s": 188.4,
+    "batch": 1,
+    "input_len": 16384,
+    "output_len": 256,
+    "method": "engine_step",
+    "prefill_steps": 2,
+    "prefill_s": 0.05722478500001671,
+    "decode_steps": 254,
+    "decode_ms_per_step": 6.86439402362271,
+    "decode_ms_p50": 6.884833000071922,
+    "decode_tok_per_s": 145.67928305960592
+  },
+  {
+    "engine": "vllm",
+    "vllm": "0.34.0",
+    "label": "vllm_w4a",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "quantization": "compressed-tensors",
+    "cuda_graphs": true,
+    "text_only": {
+      "language_model_only": true
+    },
+    "load_s": 188.4,
+    "batch": 1,
+    "input_len": 32768,
+    "output_len": 256,
+    "method": "engine_step",
+    "prefill_steps": 2,
+    "prefill_s": 0.10298246100001052,
+    "decode_steps": 254,
+    "decode_ms_per_step": 7.293160389765472,
+    "decode_ms_p50": 7.2863215000325,
+    "decode_tok_per_s": 137.11476870895436
+  },
+  {
+    "engine": "vllm",
+    "vllm": "0.34.0",
+    "label": "vllm_w4a",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "quantization": "compressed-tensors",
+    "cuda_graphs": true,
+    "text_only": {
+      "language_model_only": true
+    },
+    "load_s": 188.4,
+    "batch": 16,
+    "input_len": 8192,
+    "output_len": 256,
+    "method": "engine_step",
+    "prefill_steps": 2,
+    "prefill_s": 0.3020962190000773,
+    "decode_steps": 254,
+    "decode_ms_per_step": 11.04925268898175,
+    "decode_ms_p50": 11.034119999862924,
+    "decode_tok_per_s": 1448.0617332568659
+  },
+  {
+    "engine": "vllm",
+    "vllm": "0.34.0",
+    "label": "vllm_w4a",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "quantization": "compressed-tensors",
+    "cuda_graphs": true,
+    "text_only": {
+      "language_model_only": true
+    },
+    "load_s": 188.4,
+    "batch": 16,
+    "input_len": 16384,
+    "output_len": 256,
+    "method": "engine_step",
+    "prefill_steps": 2,
+    "prefill_s": 0.6023299789999328,
+    "decode_steps": 254,
+    "decode_ms_per_step": 14.043291566928579,
+    "decode_ms_p50": 14.020681499914645,
+    "decode_tok_per_s": 1139.3340317507468
+  },
+  {
+    "engine": "vllm",
+    "vllm": "0.34.0",
+    "label": "vllm_w4a",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "quantization": "compressed-tensors",
+    "cuda_graphs": true,
+    "text_only": {
+      "language_model_only": true
+    },
+    "load_s": 188.4,
+    "batch": 32,
+    "input_len": 8192,
+    "output_len": 256,
+    "method": "engine_step",
+    "prefill_steps": 2,
+    "prefill_s": 0.5816728560002957,
+    "decode_steps": 254,
+    "decode_ms_per_step": 15.910723677156215,
+    "decode_ms_p50": 15.875572000027205,
+    "decode_tok_per_s": 2011.2221574147459
+  },
+  {
+    "engine": "vllm",
+    "vllm": "0.34.0",
+    "label": "vllm_w4a",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "quantization": "compressed-tensors",
+    "cuda_graphs": true,
+    "text_only": {
+      "language_model_only": true
+    },
+    "load_s": 188.4,
+    "batch": 64,
+    "input_len": 4096,
+    "output_len": 256,
+    "method": "engine_step",
+    "prefill_steps": 2,
+    "prefill_s": 0.5948438179998448,
+    "decode_steps": 254,
+    "decode_ms_per_step": 21.136503665362813,
+    "decode_ms_p50": 21.134477500140747,
+    "decode_tok_per_s": 3027.9369290806226
+  }
+]

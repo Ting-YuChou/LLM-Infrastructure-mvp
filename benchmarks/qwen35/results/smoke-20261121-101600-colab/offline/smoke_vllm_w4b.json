@@ -1,0 +1,24 @@
+[
+  {
+    "engine": "vllm",
+    "vllm": "0.34.0",
+    "label": "smoke_vllm_w4b",
+    "model": "Qwen3.5-9B-AWQ",
+    "quantization": "auto_awq",
+    "cuda_graphs": true,
+    "text_only": {
+      "language_model_only": true
+    },
+    "load_s": 161.2,
+    "batch": 1,
+    "input_len": 64,
+    "output_len": 32,
+    "method": "engine_step",
+    "prefill_steps": 2,
+    "prefill_s": 0.042626069999982974,
+    "decode_steps": 30,
+    "decode_ms_per_step": 8.673959266661768,
+    "decode_ms_p50": 8.71915350001018,
+    "decode_tok_per_s": 115.28760618504228
+  }
+]

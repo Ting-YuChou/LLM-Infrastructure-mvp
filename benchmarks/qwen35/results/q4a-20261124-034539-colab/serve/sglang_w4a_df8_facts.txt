@@ -1,0 +1,26 @@
+[2026-11-24 13:21:16] Attention backend not specified. Use flashinfer backend by default.
+[2026-11-24 13:21:16] Max running requests is reset to 48 for speculative decoding. You can override this by explicitly setting --max-running-requests.
+[2026-11-24 13:21:19] server_args={'model_path': '/content/p0/q35/models/Qwen3.5-9B-AWQ-4bit', 'tokenizer_path': '/content/p0/q35/models/Qwen3.5-9B-AWQ-4bit', 'tokenizer_mode': 'auto', 'tokenizer_backend': 'huggingface', 'tokenizer_worker_num': 1, 'detokenizer_worker_num': 1, 'skip_tokenizer_init': False, 'load_format': 'auto', 'model_loader_extra_config': '{}', 'trust_remote_code': False, 'contex
+[2026-11-24 13:21:37] Multimodal attention backend not set. Use triton_attn.
+[2026-11-24 13:21:37] Using triton_attn as multimodal attention backend.
+[2026-11-24 13:21:37] Acceleration for non-quantized schemes is not supported by Compressed Tensors. Falling back to UnquantizedLinearMethod
+[2026-11-24 13:21:42] DFLASH block size mismatch: using speculative_num_draft_tokens=8 but draft config block_size=16.
+[2026-11-24 13:21:42] max_running_requests is capped to 13 by the mamba state cache (max_mamba_cache_size=66, 5 state slots per request). To raise it: increase --mamba-full-memory-ratio or --max-mamba-cache-size, or halve the state size with --mamba-ssm-dtype bfloat16.
+[2026-11-24 13:21:42] Mamba Cache is allocated. max_mamba_cache_size: 66, conv_state size: 0.07GB, ssm_state size: 3.14GB intermediate_ssm_state_cache size: 5.25GB intermediate_conv_window_cache size: 0.05GB 
+[2026-11-24 13:21:44] Warmed fused Mamba slot copy kernel in 1475.521 ms
+[2026-11-24 13:21:44] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 185147, K size: 2.83 GB, V size: 2.83 GB
+[2026-11-24 13:21:44] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 185147, K size: 2.12 GB, V size: 2.12 GB
+[2026-11-24 13:21:44] Using hybrid linear attention backend for hybrid GDN models.
+[2026-11-24 13:21:44] GDN kernel dispatcher: decode=TritonGDNKernel, extend=TritonGDNKernel, verify=TritonGDNKernel packed_decode=True
+[2026-11-24 13:21:44] Overriding draft attention backend to flashinfer.
+[2026-11-24 13:21:44] Capture target prefill CUDA graph begin. backend=breakable, num_tokens=[4, 8, 12, 16, 20, 24, 28, 32, 48, 64, 80, 96, 112, 128, 144, 160, 176, 192, 208, 224, 240, 256, 288, 320, 352, 384, 416, 448, 480, 512, 576, 640, 704, 768, 832, 896, 960, 1024, 1280, 1536, 1792, 2048, 2304, 2560, 2816, 3072, 3328, 3584, 3840, 4096], avail mem=9.02 GB
+[2026-11-24 13:22:02] Capture target prefill CUDA graph end. elapsed=18.28 s, mem usage=1.64 GB, avail mem=7.38 GB.
+[2026-11-24 13:22:02] Capture target verify CUDA graph begin. backend=full, num_tokens_per_req=8, avail mem=7.38 GB
+[2026-11-24 13:22:07] Capture target verify CUDA graph end. bs=[1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 13], elapsed=4.48 s, mem usage=0.15 GB, avail mem=7.23 GB.
+[2026-11-24 13:22:07] DFLASH draft greedy head folded into the draft cuda graph (tp=1).
+[2026-11-24 13:22:07] Capture draft verify CUDA graph begin. backend=full, num_tokens_per_req=8, avail mem=7.23 GB
+[2026-11-24 13:22:07] Draft metadata glue graph off: the attention backend declares no host-free draft prep.
+[2026-11-24 13:22:59] Capture draft verify CUDA graph end. bs=[1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 13], elapsed=52.36 s, mem usage=0.23 GB, avail mem=7.01 GB.
+[2026-11-24 13:25:09] DFLASH sampling pre-warm: borrowing=False bs=13 peak=318252032 B headroom=421553152 B
+[2026-11-24 13:25:09] Init Unified Radix Cache. Components: (<ComponentType.FULL: 0>, <ComponentType.MAMBA: 2>). Tree Core: RustUnifiedTreeCore
+[2026-11-24 13:25:09] Tree cache initialized: source=default impl=UnifiedRadixCache hybrid_swa=False hybrid_ssm=True hicache_attached=False

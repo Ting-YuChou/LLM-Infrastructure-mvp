@@ -1,0 +1,125 @@
+{
+ "label": "nano_q7h_blk_math_think_c1",
+ "requests": 4,
+ "output_tokens": 47851,
+ "output_len_min": 6047,
+ "output_len_max": 16384,
+ "tokens_per_chunk": 1.0,
+ "positions": "exact",
+ "window": 1024,
+ "buckets": [
+  {
+   "from": 0,
+   "to": 2048,
+   "tokens": 8191,
+   "ms_per_token": 1.055,
+   "chunk_ms_p50": 0.065,
+   "chunk_ms_p90": 7.213,
+   "chunk_ms_p99": 8.18
+  },
+  {
+   "from": 2048,
+   "to": 4096,
+   "tokens": 8191,
+   "ms_per_token": 0.969,
+   "chunk_ms_p50": 0.066,
+   "chunk_ms_p90": 7.129,
+   "chunk_ms_p99": 8.54
+  },
+  {
+   "from": 4096,
+   "to": 8192,
+   "tokens": 14238,
+   "ms_per_token": 0.988,
+   "chunk_ms_p50": 0.065,
+   "chunk_ms_p90": 7.047,
+   "chunk_ms_p99": 9.157
+  },
+  {
+   "from": 8192,
+   "to": 16384,
+   "tokens": 17227,
+   "ms_per_token": 1.033,
+   "chunk_ms_p50": 0.061,
+   "chunk_ms_p90": 7.025,
+   "chunk_ms_p99": 10.421
+  }
+ ],
+ "per_request": [
+  {
+   "output_len": 9036,
+   "chunks": 9036,
+   "per_chunk": 1.0,
+   "ms_per_token_by_window": [
+    0.871,
+    0.89,
+    0.994,
+    1.047,
+    0.888,
+    0.862,
+    1.113,
+    1.146,
+    0.931
+   ]
+  },
+  {
+   "output_len": 16384,
+   "chunks": 16384,
+   "per_chunk": 1.0,
+   "ms_per_token_by_window": [
+    1.58,
+    1.378,
+    1.186,
+    0.967,
+    1.043,
+    1.045,
+    0.589,
+    0.938,
+    0.971,
+    0.605,
+    1.237,
+    0.848,
+    1.288,
+    1.235,
+    0.74,
+    1.733
+   ]
+  },
+  {
+   "output_len": 16384,
+   "chunks": 16384,
+   "per_chunk": 1.0,
+   "ms_per_token_by_window": [
+    1.018,
+    1.015,
+    0.876,
+    0.83,
+    1.262,
+    1.111,
+    0.968,
+    1.006,
+    1.341,
+    1.335,
+    1.126,
+    0.927,
+    0.875,
+    0.881,
+    0.681,
+    0.79
+   ]
+  },
+  {
+   "output_len": 6047,
+   "chunks": 6047,
+   "per_chunk": 1.0,
+   "ms_per_token_by_window": [
+    0.995,
+    0.693,
+    0.877,
+    0.976,
+    1.017,
+    0.835
+   ]
+  }
+ ]
+}

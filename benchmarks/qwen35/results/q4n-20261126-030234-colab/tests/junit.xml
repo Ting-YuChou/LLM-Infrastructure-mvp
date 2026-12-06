@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="68" time="57.180" timestamp="2026-11-26T11:07:39.095804+00:00" hostname="34bd310e9cf0"><testcase classname="tests.unit.test_nano_vllm_core_latency" name="test_first_tokens_come_first_and_the_tokens_stay[False]" time="3.055" /><testcase classname="tests.unit.test_nano_vllm_core_latency" name="test_first_tokens_come_first_and_the_tokens_stay[True]" time="3.736" /><testcase classname="tests.unit.test_nano_vllm_core_latency" name="test_tokens_collected_before_a_launch_go_out_before_it" time="0.843" /><testcase classname="tests.unit.test_nano_vllm_core_latency" name="test_requests_that_came_during_the_wait_join_the_step[False]" time="0.802" /><testcase classname="tests.unit.test_nano_vllm_core_latency" name="test_requests_that_came_during_the_wait_join_the_step[True]" time="0.799" /><testcase classname="tests.unit.test_nano_vllm_core_latency" name="test_the_settings" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_core_reader" name="test_requests_go_in_while_a_step_runs_and_utilities_run_between_steps" time="0.013" /><testcase classname="tests.unit.test_nano_vllm_core_reader" name="test_tokens_a_step_hands_over_early_go_out_before_its_own" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_core_reader" name="test_the_loop_ends_when_the_frontend_goes_away" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_multiprocess" name="test_core_process_matches_the_in_process_engine[False]" time="2.742" /><testcase classname="tests.unit.test_nano_vllm_multiprocess" name="test_core_process_matches_the_in_process_engine[True]" time="2.547" /><testcase classname="tests.unit.test_nano_vllm_multiprocess" name="test_core_process_serves_the_hybrid_model_as_the_in_process_engine[False]" time="0.086"><failure message="serving.nano_vllm.engine.InvalidRequestError: Prompt produced no tokens">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_core_process_serves_the_h0')
+prefix_cache = False
+
+    @pytest.mark.parametrize("prefix_cache", [False, True])
+    def test_core_process_serves_the_hybrid_model_as_the_in_process_engine(tmp_path, prefix_cache):
+        """Qwen3.5's hybrid model (state slots, state checkpoints with the prefix
+        cache) behind the core process: the same tokens and text as in process."""
+        from tiny_qwen35 import write_toy_checkpoint
+    
+        write_toy_checkpoint(tmp_path)
+        build_tiny_tokenizer().save_pretrained(tmp_path)
+        prompts = PROMPTS + [PROMPTS[0] + " write good code"]  # shares a prefix with the first
+        results = []
+        for multiprocess in (False, True):
+            config = _config(tmp_path, multiprocess, async_scheduling=True, enable_prefix_cache=prefix_cache,
+                             num_state_checkpoints=4 if prefix_cache else 0)
+            engine = NanoLlamaEngine(config)
+            engine.initialize()
+    
+            async def run():
+                try:
+                    first = await engine.generate_async(prompts[0], GREEDY)  # cached before the rest arrive
+                    rest = await asyncio.gather(*(engine.generate_async(p, GREEDY) for p in prompts[1:]))
+                    return [first, *rest]
+                finally:
+                    await engine.shutdown()
+    
+&gt;           results.append([(r.token_ids, r.text, r.finish_reason) for r in asyncio.run(run())])
+                                                                            ^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_nano_vllm_multiprocess.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/unit/test_nano_vllm_multiprocess.py:111: in run
+    rest = await asyncio.gather(*(engine.generate_async(p, GREEDY) for p in prompts[1:]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/serving/nano_vllm/engine.py:496: in generate_async
+    seq = self.prepare_request(prompt, sampling)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/serving/nano_vllm/engine.py:399: in prepare_request
+    return self._prepared(self._encode(prompt), sampling, received)
+                          ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;serving.nano_vllm.engine.NanoLlamaEngine object at 0x7f0ef8eb23f0&gt;
+prompt = 'write good code'
+
+    def _encode(self, prompt: str) -&gt; list[int]:
+        encoded = self.tokenizer(prompt, return_tensors="pt", add_special_tokens=True)
+        prompt_ids = [int(token_id) for token_id in encoded["input_ids"][0].tolist()]
+        if not prompt_ids:
+&gt;           raise InvalidRequestError("Prompt produced no tokens")
+E           serving.nano_vllm.engine.InvalidRequestError: Prompt produced no tokens
+
+src/serving/nano_vllm/engine.py:561: InvalidRequestError</failure></testcase><testcase classname="tests.unit.test_nano_vllm_multiprocess" name="test_core_process_serves_the_hybrid_model_as_the_in_process_engine[True]" time="0.052"><failure message="serving.nano_vllm.engine.InvalidRequestError: Prompt produced no tokens">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_core_process_serves_the_h1')
+prefix_cache = True
+
+    @pytest.mark.parametrize("prefix_cache", [False, True])
+    def test_core_process_serves_the_hybrid_model_as_the_in_process_engine(tmp_path, prefix_cache):
+        """Qwen3.5's hybrid model (state slots, state checkpoints with the prefix
+        cache) behind the core process: the same tokens and text as in process."""
+        from tiny_qwen35 import write_toy_checkpoint
+    
+        write_toy_checkpoint(tmp_path)
+        build_tiny_tokenizer().save_pretrained(tmp_path)
+        prompts = PROMPTS + [PROMPTS[0] + " write good code"]  # shares a prefix with the first
+        results = []
+        for multiprocess in (False, True):
+            config = _config(tmp_path, multiprocess, async_scheduling=True, enable_prefix_cache=prefix_cache,
+                             num_state_checkpoints=4 if prefix_cache else 0)
+            engine = NanoLlamaEngine(config)
+            engine.initialize()
+    
+            async def run():
+                try:
+                    first = await engine.generate_async(prompts[0], GREEDY)  # cached before the rest arrive
+                    rest = await asyncio.gather(*(engine.generate_async(p, GREEDY) for p in prompts[1:]))
+                    return [first, *rest]
+                finally:
+                    await engine.shutdown()
+    
+&gt;           results.append([(r.token_ids, r.text, r.finish_reason) for r in asyncio.run(run())])
+                                                                            ^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_nano_vllm_multiprocess.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/unit/test_nano_vllm_multiprocess.py:111: in run
+    rest = await asyncio.gather(*(engine.generate_async(p, GREEDY) for p in prompts[1:]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/serving/nano_vllm/engine.py:496: in generate_async
+    seq = self.prepare_request(prompt, sampling)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/serving/nano_vllm/engine.py:399: in prepare_request
+    return self._prepared(self._encode(prompt), sampling, received)
+                          ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;serving.nano_vllm.engine.NanoLlamaEngine object at 0x7f0ef0398ad0&gt;
+prompt = 'write good code'
+
+    def _encode(self, prompt: str) -&gt; list[int]:
+        encoded = self.tokenizer(prompt, return_tensors="pt", add_special_tokens=True)
+        prompt_ids = [int(token_id) for token_id in encoded["input_ids"][0].tolist()]
+        if not prompt_ids:
+&gt;           raise InvalidRequestError("Prompt produced no tokens")
+E           serving.nano_vllm.engine.InvalidRequestError: Prompt produced no tokens
+
+src/serving/nano_vllm/engine.py:561: InvalidRequestError</failure></testcase><testcase classname="tests.unit.test_nano_vllm_multiprocess" name="test_core_process_with_a_pipe_reader_matches_the_in_process_engine[False]" time="2.493" /><testcase classname="tests.unit.test_nano_vllm_multiprocess" name="test_core_process_with_a_pipe_reader_matches_the_in_process_engine[True]" time="2.548" /><testcase classname="tests.unit.test_nano_vllm_multiprocess" name="test_core_process_with_the_latency_settings_matches_and_traces[False]" time="2.527" /><testcase classname="tests.unit.test_nano_vllm_multiprocess" name="test_core_process_with_the_latency_settings_matches_and_traces[True]" time="2.544" /><testcase classname="tests.unit.test_nano_vllm_multiprocess" name="test_core_process_aborts_closed_streams_and_reports_stats[False]" time="2.544" /><testcase classname="tests.unit.test_nano_vllm_multiprocess" name="test_core_process_aborts_closed_streams_and_reports_stats[True]" time="2.534" /><testcase classname="tests.unit.test_nano_vllm_multiprocess" name="test_server_streams_through_the_core_process[False]" time="3.198" /><testcase classname="tests.unit.test_nano_vllm_multiprocess" name="test_server_streams_through_the_core_process[True]" time="3.025" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_expected_tokens_are_the_bonus_token_and_the_drafts_that_survive" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_without_step_times_every_cycle_is_the_longest" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_few_sequences_run_long_cycles_and_many_run_plain_steps" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_acceptance_moves_the_choice" time="0.010" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_a_drafts_rate_counts_the_cycles_that_reached_it" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_one_step_in_probe_every_runs_the_next_longer_length" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_plain_steps_are_tried_when_they_look_close_to_the_best_length" time="0.004" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_time_measured_while_serving_favors_longer_cycles" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_a_cycle_must_beat_a_plain_step_by_a_margin" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_steps_with_prompt_rows_are_timed_and_chosen_apart" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_a_burst_of_prompts_does_not_make_its_kind_look_slow" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_waiting_prompts_charged_at_a_weight_shorten_steps_with_prompt_rows" time="0.005" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_the_prompt_weight_setting" time="0.003" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_llamas_prompt_weight_stays_0_unless_set" time="0.026" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_one_mixed_step_in_sixteen_runs_the_other_kind" time="0.004" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_config_verify_lens" time="0.003" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_the_engines_verify_lens_are_the_configured_ones_within_the_block" time="0.036" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_tokens_do_not_depend_on_the_verify_lengths[greedy-eager-sync]" time="0.602" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_tokens_do_not_depend_on_the_verify_lengths[greedy-eager-async]" time="0.603" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_tokens_do_not_depend_on_the_verify_lengths[greedy-graphs-sync]" time="1.125" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_tokens_do_not_depend_on_the_verify_lengths[greedy-graphs-async]" time="1.128" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_tokens_do_not_depend_on_the_verify_lengths[sampled-eager-sync]" time="0.370" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_tokens_do_not_depend_on_the_verify_lengths[sampled-eager-async]" time="0.372" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_tokens_do_not_depend_on_the_verify_lengths[sampled-graphs-sync]" time="0.865" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_tokens_do_not_depend_on_the_verify_lengths[sampled-graphs-async]" time="0.871" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_steps_outside_the_graphs_leave_their_context_pending[cycle graphs only]" time="0.499" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_steps_outside_the_graphs_leave_their_context_pending[decode graphs too]" time="0.692" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_steps_outside_the_graphs_leave_their_context_pending[5 pending rows]" time="0.705" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_plain_steps_write_the_drafter_context_too[eager-every length]" time="0.211" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_plain_steps_write_the_drafter_context_too[eager-plain steps only]" time="0.171" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_plain_steps_write_the_drafter_context_too[graphs-every length]" time="0.750" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_plain_steps_write_the_drafter_context_too[graphs-plain steps only]" time="0.653" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_a_pending_slot_is_written_before_it_is_computed_again" time="0.545" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_a_flush_leaves_no_row_to_be_written_again" time="0.538" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_an_eager_steps_context_is_written_after_the_pending_rows[a row that waits]" time="0.547" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_an_eager_steps_context_is_written_after_the_pending_rows[a chunk written at once]" time="0.538" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_a_right_drafter_is_accepted_at_every_length" time="0.409" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_drafts_of_any_length_are_drawn_with_the_noise_of_their_positions[eager]" time="0.227" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_drafts_of_any_length_are_drawn_with_the_noise_of_their_positions[graphs]" time="0.492" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_the_policys_choice_follows_the_number_of_running_sequences" time="0.429" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_the_engine_times_steps_with_prompt_rows_apart" time="1.970" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_scripted_target_and_proposer_under_changing_lengths[none-mixed]" time="0.042" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_scripted_target_and_proposer_under_changing_lengths[none-prefill_first]" time="0.036" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_scripted_target_and_proposer_under_changing_lengths[all-mixed]" time="0.027" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_scripted_target_and_proposer_under_changing_lengths[all-prefill_first]" time="0.026" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_scripted_target_and_proposer_under_changing_lengths[mixed-mixed]" time="0.030" /><testcase classname="tests.unit.test_nano_vllm_spec_policy" name="test_scripted_target_and_proposer_under_changing_lengths[mixed-prefill_first]" time="0.030" /></testsuite></testsuites>

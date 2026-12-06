@@ -1,0 +1,294 @@
+[
+  {
+    "part": "target",
+    "layer": "verify",
+    "shape": "16x16@7168s",
+    "config": "model/batch",
+    "splits": 2,
+    "block_r": 16,
+    "row_tiles": 4,
+    "programs": 512,
+    "kernels": [
+      "_paged_block_split_kernel",
+      "_paged_block_reduce_kernel"
+    ],
+    "kv_bytes": 469762048
+  },
+  {
+    "part": "target",
+    "layer": "verify",
+    "shape": "16x16@7168s",
+    "config": "model/rows",
+    "splits": 2,
+    "block_r": 16,
+    "row_tiles": 4,
+    "programs": 512,
+    "kernels": [
+      "_paged_block_split_kernel",
+      "_paged_block_reduce_kernel"
+    ],
+    "kv_bytes": 469762048
+  },
+  {
+    "part": "target",
+    "layer": "verify",
+    "shape": "16x16@7168s",
+    "config": "16:64:4:1/batch",
+    "splits": 4,
+    "block_r": 16,
+    "row_tiles": 4,
+    "programs": 1024,
+    "kernels": [
+      "_paged_block_split_kernel",
+      "_paged_block_reduce_kernel"
+    ],
+    "kv_bytes": 469762048
+  },
+  {
+    "part": "target",
+    "layer": "verify",
+    "shape": "16x16@7168s",
+    "config": "16:64:4:1/rows",
+    "splits": 4,
+    "block_r": 16,
+    "row_tiles": 4,
+    "programs": 1024,
+    "kernels": [
+      "_paged_block_split_kernel",
+      "_paged_block_reduce_kernel"
+    ],
+    "kv_bytes": 469762048
+  },
+  {
+    "part": "target",
+    "layer": "verify",
+    "shape": "16x16@8192",
+    "config": "model/batch",
+    "splits": 2,
+    "block_r": 16,
+    "row_tiles": 4,
+    "programs": 512,
+    "kernels": [
+      "_paged_block_split_kernel",
+      "_paged_block_reduce_kernel"
+    ],
+    "kv_bytes": 536870912
+  },
+  {
+    "part": "target",
+    "layer": "verify",
+    "shape": "16x16@8192",
+    "config": "model/rows",
+    "splits": 2,
+    "block_r": 16,
+    "row_tiles": 4,
+    "programs": 512,
+    "kernels": [
+      "_paged_block_split_kernel",
+      "_paged_block_reduce_kernel"
+    ],
+    "kv_bytes": 536870912
+  },
+  {
+    "part": "target",
+    "layer": "verify",
+    "shape": "16x16@8192",
+    "config": "16:64:4:1/batch",
+    "splits": 4,
+    "block_r": 16,
+    "row_tiles": 4,
+    "programs": 1024,
+    "kernels": [
+      "_paged_block_split_kernel",
+      "_paged_block_reduce_kernel"
+    ],
+    "kv_bytes": 536870912
+  },
+  {
+    "part": "target",
+    "layer": "verify",
+    "shape": "16x16@8192",
+    "config": "16:64:4:1/rows",
+    "splits": 4,
+    "block_r": 16,
+    "row_tiles": 4,
+    "programs": 1024,
+    "kernels": [
+      "_paged_block_split_kernel",
+      "_paged_block_reduce_kernel"
+    ],
+    "kv_bytes": 536870912
+  },
+  {
+    "part": "target",
+    "layer": "verify",
+    "shape": "16x6@2880s",
+    "config": "model/batch",
+    "splits": 2,
+    "block_r": 16,
+    "row_tiles": 2,
+    "programs": 256,
+    "kernels": [
+      "_paged_block_split_kernel",
+      "_paged_block_reduce_kernel"
+    ],
+    "kv_bytes": 188743680
+  },
+  {
+    "part": "target",
+    "layer": "verify",
+    "shape": "16x6@2880s",
+    "config": "model/rows",
+    "splits": 2,
+    "block_r": 16,
+    "row_tiles": 2,
+    "programs": 256,
+    "kernels": [
+      "_paged_block_split_kernel",
+      "_paged_block_reduce_kernel"
+    ],
+    "kv_bytes": 188743680
+  },
+  {
+    "part": "target",
+    "layer": "verify",
+    "shape": "16x6@2880s",
+    "config": "16:64:4:1/batch",
+    "splits": 4,
+    "block_r": 16,
+    "row_tiles": 2,
+    "programs": 512,
+    "kernels": [
+      "_paged_block_split_kernel",
+      "_paged_block_reduce_kernel"
+    ],
+    "kv_bytes": 188743680
+  },
+  {
+    "part": "target",
+    "layer": "verify",
+    "shape": "16x6@2880s",
+    "config": "16:64:4:1/rows",
+    "splits": 4,
+    "block_r": 16,
+    "row_tiles": 2,
+    "programs": 512,
+    "kernels": [
+      "_paged_block_split_kernel",
+      "_paged_block_reduce_kernel"
+    ],
+    "kv_bytes": 188743680
+  },
+  {
+    "part": "drafter",
+    "layer": "sliding",
+    "shape": "16x16@7168s",
+    "config": "model/batch",
+    "splits": 1,
+    "block_r": 16,
+    "row_tiles": 4,
+    "programs": 512,
+    "kernels": [
+      "_paged_block_split_kernel"
+    ],
+    "kv_bytes": 267059200
+  },
+  {
+    "part": "drafter",
+    "layer": "sliding",
+    "shape": "16x16@7168s",
+    "config": "model/rows",
+    "splits": 1,
+    "block_r": 16,
+    "row_tiles": 4,
+    "programs": 512,
+    "kernels": [
+      "_paged_block_split_kernel"
+    ],
+    "kv_bytes": 267059200
+  },
+  {
+    "part": "drafter",
+    "layer": "sliding",
+    "shape": "16x16@7168s",
+    "config": "64:64:4/batch",
+    "splits": 1,
+    "block_r": 64,
+    "row_tiles": 1,
+    "programs": 128,
+    "kernels": [
+      "_paged_block_split_kernel"
+    ],
+    "kv_bytes": 267059200
+  },
+  {
+    "part": "drafter",
+    "layer": "sliding",
+    "shape": "16x16@7168s",
+    "config": "64:64:4/rows",
+    "splits": 1,
+    "block_r": 64,
+    "row_tiles": 1,
+    "programs": 128,
+    "kernels": [
+      "_paged_block_split_kernel"
+    ],
+    "kv_bytes": 267059200
+  },
+  {
+    "part": "drafter",
+    "layer": "full",
+    "shape": "16x16@7168s",
+    "config": "model/batch",
+    "splits": 1,
+    "block_r": 16,
+    "row_tiles": 4,
+    "programs": 512,
+    "kernels": [
+      "_paged_block_split_kernel"
+    ],
+    "kv_bytes": 469762048
+  },
+  {
+    "part": "drafter",
+    "layer": "full",
+    "shape": "16x16@7168s",
+    "config": "model/rows",
+    "splits": 1,
+    "block_r": 16,
+    "row_tiles": 4,
+    "programs": 512,
+    "kernels": [
+      "_paged_block_split_kernel"
+    ],
+    "kv_bytes": 469762048
+  },
+  {
+    "part": "drafter",
+    "layer": "full",
+    "shape": "16x16@7168s",
+    "config": "64:64:4/batch",
+    "splits": 1,
+    "block_r": 64,
+    "row_tiles": 1,
+    "programs": 128,
+    "kernels": [
+      "_paged_block_split_kernel"
+    ],
+    "kv_bytes": 469762048
+  },
+  {
+    "part": "drafter",
+    "layer": "full",
+    "shape": "16x16@7168s",
+    "config": "64:64:4/rows",
+    "splits": 1,
+    "block_r": 64,
+    "row_tiles": 1,
+    "programs": 128,
+    "kernels": [
+      "_paged_block_split_kernel"
+    ],
+    "kv_bytes": 469762048
+  }
+]

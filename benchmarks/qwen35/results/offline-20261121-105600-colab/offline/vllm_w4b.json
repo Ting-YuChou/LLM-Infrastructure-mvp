@@ -1,0 +1,112 @@
+[
+  {
+    "engine": "vllm",
+    "vllm": "0.34.0",
+    "label": "vllm_w4b",
+    "model": "Qwen3.5-9B-AWQ",
+    "quantization": "auto_awq",
+    "cuda_graphs": true,
+    "text_only": {
+      "language_model_only": true
+    },
+    "load_s": 40.1,
+    "batch": 1,
+    "input_len": 128,
+    "output_len": 256,
+    "method": "engine_step",
+    "prefill_steps": 2,
+    "prefill_s": 0.042580833999636525,
+    "decode_steps": 254,
+    "decode_ms_per_step": 8.70623212596918,
+    "decode_ms_p50": 8.70875700002216,
+    "decode_tok_per_s": 114.86025016690898
+  },
+  {
+    "engine": "vllm",
+    "vllm": "0.34.0",
+    "label": "vllm_w4b",
+    "model": "Qwen3.5-9B-AWQ",
+    "quantization": "auto_awq",
+    "cuda_graphs": true,
+    "text_only": {
+      "language_model_only": true
+    },
+    "load_s": 40.1,
+    "batch": 16,
+    "input_len": 1024,
+    "output_len": 256,
+    "method": "engine_step",
+    "prefill_steps": 2,
+    "prefill_s": 0.578707052000027,
+    "decode_steps": 254,
+    "decode_ms_per_step": 10.402293248022234,
+    "decode_ms_p50": 10.419921499760676,
+    "decode_tok_per_s": 1538.1223753754534
+  },
+  {
+    "engine": "vllm",
+    "vllm": "0.34.0",
+    "label": "vllm_w4b",
+    "model": "Qwen3.5-9B-AWQ",
+    "quantization": "auto_awq",
+    "cuda_graphs": true,
+    "text_only": {
+      "language_model_only": true
+    },
+    "load_s": 40.1,
+    "batch": 64,
+    "input_len": 1024,
+    "output_len": 256,
+    "method": "engine_step",
+    "prefill_steps": 5,
+    "prefill_s": 2.3168510719997357,
+    "decode_steps": 254,
+    "decode_ms_per_step": 17.5390089645793,
+    "decode_ms_p50": 17.57843149994187,
+    "decode_tok_per_s": 3649.008910894022
+  },
+  {
+    "engine": "vllm",
+    "vllm": "0.34.0",
+    "label": "vllm_w4b",
+    "model": "Qwen3.5-9B-AWQ",
+    "quantization": "auto_awq",
+    "cuda_graphs": true,
+    "text_only": {
+      "language_model_only": true
+    },
+    "load_s": 40.1,
+    "batch": 128,
+    "input_len": 1024,
+    "output_len": 256,
+    "method": "engine_step",
+    "prefill_steps": 9,
+    "prefill_s": 4.916646096999557,
+    "decode_steps": 254,
+    "decode_ms_per_step": 27.931864527536305,
+    "decode_ms_p50": 28.135245499925077,
+    "decode_tok_per_s": 4582.579865866551
+  },
+  {
+    "engine": "vllm",
+    "vllm": "0.34.0",
+    "label": "vllm_w4b",
+    "model": "Qwen3.5-9B-AWQ",
+    "quantization": "auto_awq",
+    "cuda_graphs": true,
+    "text_only": {
+      "language_model_only": true
+    },
+    "load_s": 40.1,
+    "batch": 256,
+    "input_len": 512,
+    "output_len": 256,
+    "method": "engine_step",
+    "prefill_steps": 18,
+    "prefill_s": 10.829879815000822,
+    "decode_steps": 443,
+    "decode_ms_per_step": 34.22773606094003,
+    "decode_ms_p50": 44.405338000160555,
+    "decode_tok_per_s": 7479.314423373206
+  }
+]

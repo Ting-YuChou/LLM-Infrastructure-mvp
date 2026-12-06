@@ -1,0 +1,290 @@
+[
+  {
+    "kernel": "gdn_prefill",
+    "columns": 4,
+    "num_warps": 1,
+    "matches_fp32": true,
+    "matches_bf16": true
+  },
+  {
+    "kernel": "gdn_prefill",
+    "columns": 8,
+    "num_warps": 1,
+    "matches_fp32": true,
+    "matches_bf16": true
+  },
+  {
+    "kernel": "gdn_prefill",
+    "columns": 16,
+    "num_warps": 1,
+    "matches_fp32": true,
+    "matches_bf16": true
+  },
+  {
+    "kernel": "gdn_rule",
+    "rows": 32,
+    "num_warps": 1,
+    "movers": 1,
+    "slot_tokens": 8,
+    "matches_fp32": true,
+    "matches_bf16": true
+  },
+  {
+    "kernel": "gdn_rule",
+    "rows": 32,
+    "num_warps": 1,
+    "movers": 2,
+    "slot_tokens": 8,
+    "matches_fp32": true,
+    "matches_bf16": true
+  },
+  {
+    "kernel": "gdn_rule",
+    "rows": 32,
+    "num_warps": 2,
+    "movers": 1,
+    "slot_tokens": 16,
+    "matches_fp32": true,
+    "matches_bf16": true
+  },
+  {
+    "kernel": "gdn_rule",
+    "rows": 32,
+    "num_warps": 2,
+    "movers": 2,
+    "slot_tokens": 16,
+    "matches_fp32": true,
+    "matches_bf16": true
+  },
+  {
+    "kernel": "gdn_rule",
+    "rows": 32,
+    "num_warps": 4,
+    "movers": 1,
+    "slot_tokens": 16,
+    "matches_fp32": true,
+    "matches_bf16": true
+  },
+  {
+    "kernel": "gdn_rule",
+    "rows": 16,
+    "num_warps": 1,
+    "movers": 1,
+    "slot_tokens": 8,
+    "matches_fp32": true,
+    "matches_bf16": true
+  },
+  {
+    "kernel": "gdn_rule",
+    "rows": 16,
+    "num_warps": 2,
+    "movers": 1,
+    "slot_tokens": 16,
+    "matches_fp32": true,
+    "matches_bf16": true
+  },
+  {
+    "kernel": "gdn_rule",
+    "rows": 16,
+    "num_warps": 4,
+    "movers": 1,
+    "slot_tokens": 16,
+    "matches_fp32": true,
+    "matches_bf16": true
+  },
+  {
+    "kernel": "gdn_rule",
+    "rows": 64,
+    "num_warps": 1,
+    "movers": 1,
+    "slot_tokens": 16,
+    "matches_fp32": true,
+    "matches_bf16": true
+  },
+  {
+    "kernel": "gdn_rule",
+    "rows": 64,
+    "num_warps": 1,
+    "movers": 2,
+    "slot_tokens": 16,
+    "matches_fp32": true,
+    "matches_bf16": true
+  },
+  {
+    "kernel": "gdn_rule",
+    "rows": 64,
+    "num_warps": 2,
+    "movers": 1,
+    "slot_tokens": 16,
+    "matches_fp32": true,
+    "matches_bf16": true
+  },
+  {
+    "kernel": "gdn_prefill",
+    "sequences": 1,
+    "tokens": 1024,
+    "inputs_ms": 0.123,
+    "rule_ms": {
+      "4:1": 1.182,
+      "8:1": 1.348,
+      "16:1": 1.633,
+      "cuda 32:1:1:8": 1.865,
+      "cuda 32:1:2:8": 1.936,
+      "cuda 32:2:1:16": 1.938,
+      "cuda 32:2:2:16": 1.946,
+      "cuda 32:4:1:16": 2.35,
+      "cuda 16:1:1:8": 2.423,
+      "cuda 16:2:1:16": 1.768,
+      "cuda 16:4:1:16": 1.495,
+      "cuda 64:1:1:16": 0.773,
+      "cuda 64:1:2:16": 1.209,
+      "cuda 64:2:1:16": 1.052
+    },
+    "norm_ms": 0.043,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_prefill",
+    "sequences": 1,
+    "tokens": 4352,
+    "inputs_ms": 0.328,
+    "rule_ms": {
+      "4:1": 3.921,
+      "8:1": 4.577,
+      "16:1": 5.499,
+      "cuda 32:1:1:8": 6.082,
+      "cuda 32:1:2:8": 6.326,
+      "cuda 32:2:1:16": 6.329,
+      "cuda 32:2:2:16": 6.359,
+      "cuda 32:4:1:16": 7.691,
+      "cuda 16:1:1:8": 7.929,
+      "cuda 16:2:1:16": 5.768,
+      "cuda 16:4:1:16": 6.259,
+      "cuda 64:1:1:16": 3.217,
+      "cuda 64:1:2:16": 5.051,
+      "cuda 64:2:1:16": 4.403
+    },
+    "norm_ms": 0.1,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_prefill",
+    "sequences": 2,
+    "tokens": 4352,
+    "inputs_ms": 0.629,
+    "rule_ms": {
+      "4:1": 6.685,
+      "8:1": 6.071,
+      "16:1": 6.883,
+      "cuda 32:1:1:8": 12.407,
+      "cuda 32:1:2:8": 12.627,
+      "cuda 32:2:1:16": 10.788,
+      "cuda 32:2:2:16": 10.721,
+      "cuda 32:4:1:16": 11.007,
+      "cuda 16:1:1:8": 15.094,
+      "cuda 16:2:1:16": 11.676,
+      "cuda 16:4:1:16": 10.666,
+      "cuda 64:1:1:16": 6.055,
+      "cuda 64:1:2:16": 7.855,
+      "cuda 64:2:1:16": 6.692
+    },
+    "norm_ms": 0.204,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_prefill",
+    "sequences": 4,
+    "tokens": 2048,
+    "inputs_ms": 0.595,
+    "rule_ms": {
+      "4:1": 6.112,
+      "8:1": 4.284,
+      "16:1": 4.408,
+      "cuda 32:1:1:8": 11.038,
+      "cuda 32:1:2:8": 11.806,
+      "cuda 32:2:1:16": 9.307,
+      "cuda 32:2:2:16": 10.027,
+      "cuda 32:4:1:16": 8.768,
+      "cuda 16:1:1:8": 11.959,
+      "cuda 16:2:1:16": 11.226,
+      "cuda 16:4:1:16": 10.07,
+      "cuda 64:1:1:16": 5.236,
+      "cuda 64:1:2:16": 7.732,
+      "cuda 64:2:1:16": 5.252
+    },
+    "norm_ms": 0.191,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_prefill",
+    "sequences": 8,
+    "tokens": 1024,
+    "inputs_ms": 0.594,
+    "rule_ms": {
+      "4:1": 5.636,
+      "8:1": 4.02,
+      "16:1": 3.596,
+      "cuda 32:1:1:8": 9.589,
+      "cuda 32:1:2:8": 10.909,
+      "cuda 32:2:1:16": 8.806,
+      "cuda 32:2:2:16": 8.903,
+      "cuda 32:4:1:16": 8.768,
+      "cuda 16:1:1:8": 11.855,
+      "cuda 16:2:1:16": 10.494,
+      "cuda 16:4:1:16": 9.263,
+      "cuda 64:1:1:16": 3.996,
+      "cuda 64:1:2:16": 6.222,
+      "cuda 64:2:1:16": 5.166
+    },
+    "norm_ms": 0.191,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_prefill",
+    "sequences": 16,
+    "tokens": 272,
+    "inputs_ms": 0.328,
+    "rule_ms": {
+      "4:1": 3.329,
+      "8:1": 2.048,
+      "16:1": 1.773,
+      "cuda 32:1:1:8": 5.059,
+      "cuda 32:1:2:8": 5.781,
+      "cuda 32:2:1:16": 4.699,
+      "cuda 32:2:2:16": 4.727,
+      "cuda 32:4:1:16": 4.337,
+      "cuda 16:1:1:8": 6.297,
+      "cuda 16:2:1:16": 5.586,
+      "cuda 16:4:1:16": 4.932,
+      "cuda 64:1:1:16": 2.174,
+      "cuda 64:1:2:16": 3.244,
+      "cuda 64:2:1:16": 2.508
+    },
+    "norm_ms": 0.102,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_prefill",
+    "sequences": 64,
+    "tokens": 128,
+    "inputs_ms": 0.601,
+    "rule_ms": {
+      "4:1": 6.918,
+      "8:1": 3.866,
+      "16:1": 3.057,
+      "cuda 32:1:1:8": 9.472,
+      "cuda 32:1:2:8": 10.842,
+      "cuda 32:2:1:16": 8.825,
+      "cuda 32:2:2:16": 8.872,
+      "cuda 32:4:1:16": 8.151,
+      "cuda 16:1:1:8": 11.83,
+      "cuda 16:2:1:16": 10.565,
+      "cuda 16:4:1:16": 9.315,
+      "cuda 64:1:1:16": 4.081,
+      "cuda 64:1:2:16": 6.323,
+      "cuda 64:2:1:16": 4.786
+    },
+    "norm_ms": 0.191,
+    "finite": true
+  }
+]

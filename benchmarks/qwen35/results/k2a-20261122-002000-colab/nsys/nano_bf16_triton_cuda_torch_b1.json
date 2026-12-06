@@ -1,0 +1,155 @@
+{
+  "label": "nano_bf16_triton_cuda_torch_b1",
+  "window_ms": 1132.254549,
+  "gpu_busy_frac": 0.9896809202397826,
+  "per_step_source": "capture window / 1 steps",
+  "steps": 1,
+  "batch": 1,
+  "per_step": {
+    "wall_ms": 1132.254549,
+    "gpu_busy_ms": 1120.570724,
+    "gpu_idle_ms": 11.683825,
+    "kernels": 152320.0,
+    "launch_calls": 63.0,
+    "launch_api_ms": 956.795386
+  },
+  "kernel_time_by_category": {
+    "gemm": {
+      "ms": 765.191519,
+      "frac": 0.6842380152572569
+    },
+    "elementwise/copy": {
+      "ms": 282.854346,
+      "frac": 0.2529297457019115
+    },
+    "other": {
+      "ms": 35.573727,
+      "frac": 0.03181020143766582
+    },
+    "norm": {
+      "ms": 15.623839,
+      "frac": 0.013970913585176478
+    },
+    "activation": {
+      "ms": 11.334516,
+      "frac": 0.010135379887478368
+    },
+    "attention": {
+      "ms": 7.733959,
+      "frac": 0.006915744130510939
+    }
+  },
+  "top_kernels": [
+    {
+      "name": "gemv_bf16_kernel",
+      "category": "gemm",
+      "count": 8256,
+      "total_ms": 755.365645,
+      "avg_us": 91.49293180717055,
+      "frac": 0.6754516704573116
+    },
+    {
+      "name": "vectorized_elementwise_kernel",
+      "category": "elementwise/copy",
+      "count": 71104,
+      "total_ms": 125.961047,
+      "avg_us": 1.7715043738748875,
+      "frac": 0.11263498700513701
+    },
+    {
+      "name": "elementwise_kernel",
+      "category": "elementwise/copy",
+      "count": 27200,
+      "total_ms": 72.892069,
+      "avg_us": 2.6798554779411767,
+      "frac": 0.06518044617867101
+    },
+    {
+      "name": "unrolled_elementwise_kernel",
+      "category": "elementwise/copy",
+      "count": 17152,
+      "total_ms": 58.283265,
+      "avg_us": 3.398044834421642,
+      "frac": 0.05211718187680638
+    },
+    {
+      "name": "index_elementwise_kernel",
+      "category": "elementwise/copy",
+      "count": 7552,
+      "total_ms": 38.557088,
+      "avg_us": 5.105546610169492,
+      "frac": 0.03447793749948684
+    },
+    {
+      "name": "reduce_kernel",
+      "category": "other",
+      "count": 11328,
+      "total_ms": 35.573727,
+      "avg_us": 3.140336069915254,
+      "frac": 0.03181020143766582
+    },
+    {
+      "name": "kernel",
+      "category": "gemm",
+      "count": 3072,
+      "total_ms": 9.825874,
+      "avg_us": 3.1985266927083336,
+      "frac": 0.008786344799945285
+    },
+    {
+      "name": "_paged_decode_split_kernel",
+      "category": "attention",
+      "count": 512,
+      "total_ms": 5.92807,
+      "avg_us": 11.57826171875,
+      "frac": 0.005300909315365905
+    },
+    {
+      "name": "CatArrayBatchedCopy",
+      "category": "elementwise/copy",
+      "count": 2048,
+      "total_ms": 5.640485,
+      "avg_us": 2.75414306640625,
+      "frac": 0.0050437493956180775
+    },
+    {
+      "name": "_silu_and_mul_kernel",
+      "category": "activation",
+      "count": 2048,
+      "total_ms": 4.665252,
+      "avg_us": 2.277955078125,
+      "frac": 0.004171691256231694
+    },
+    {
+      "name": "CatArrayBatchedCopy_alignedK_contig",
+      "category": "elementwise/copy",
+      "count": 1536,
+      "total_ms": 3.813495,
+      "avg_us": 2.482744140625,
+      "frac": 0.0034100459626153707
+    },
+    {
+      "name": "_paged_decode_reduce_kernel",
+      "category": "attention",
+      "count": 512,
+      "total_ms": 1.805889,
+      "avg_us": 3.527126953125,
+      "frac": 0.0016148348151450334
+    }
+  ],
+  "cuda_api": {
+    "cudaGraphLaunch": {
+      "calls": 63,
+      "total_ms": 956.795386
+    },
+    "cudaDeviceSynchronize": {
+      "calls": 2,
+      "total_ms": 173.034904
+    }
+  },
+  "timeline_slice_ns": [
+    1149289824,
+    1154289824
+  ],
+  "nvtx_phases": {}
+}

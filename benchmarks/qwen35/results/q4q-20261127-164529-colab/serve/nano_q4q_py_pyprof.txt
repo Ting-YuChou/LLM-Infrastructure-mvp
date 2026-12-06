@@ -1,0 +1,126 @@
+4651429 calls, 7.160 s
+Sat Nov 28 01:44:49 2026    /content/p0/results/q4q-20261127-164529-colab/serve/nano_q4q_py_pyprof.prof
+
+         4651429 function calls (4650528 primitive calls) in 7.160 seconds
+
+   Ordered by: internal time
+   List reduced from 569 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    50776    0.859    0.000    1.355    0.000 /content/p0repo/src/serving/nano_vllm/kernels/fast_launch.py:154(key)
+    70897    0.588    0.000    0.588    0.000 {built-in method torch.empty}
+    58121    0.489    0.000    0.499    0.000 {built-in method cuda_utils.launch}
+    25600    0.409    0.000    0.409    0.000 {built-in method nano_vllm_w4a16_g32_sm80_163k.gemm_w4g32}
+     4558    0.278    0.000    0.278    0.000 {built-in method torch._C._nn.linear}
+    25600    0.267    0.000    1.547    0.000 /content/p0repo/src/serving/nano_vllm/kernels/w4a16_g32.py:478(w4g32_linear)
+     4800    0.257    0.000    3.351    0.001 /content/p0repo/src/serving/nano_vllm/qwen35.py:2593(_gdn_paged)
+  1263375    0.242    0.000    0.242    0.000 {method 'append' of 'list' objects}
+    50776    0.194    0.000    2.216    0.000 /content/p0repo/src/serving/nano_vllm/kernels/fast_launch.py:189(__call__)
+   176099    0.185    0.000    0.185    0.000 {method 'get' of 'dict' objects}
+   207396    0.158    0.000    0.158    0.000 {method 'stride' of 'torch._C.TensorBase' objects}
+     7346    0.158    0.000    0.620    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/runtime/jit.py:726(run)
+      200    0.151    0.001    6.744    0.034 /content/p0repo/src/serving/nano_vllm/qwen35.py:2504(_forward_batch)
+    12800    0.147    0.000    0.994    0.000 /content/p0repo/src/serving/nano_vllm/kernels/scaled_rmsnorm.py:125(add_scaled_rms_norm)
+   593270    0.135    0.000    0.135    0.000 {built-in method builtins.isinstance}
+   297160    0.117    0.000    0.117    0.000 {method 'data_ptr' of 'torch._C.TensorBase' objects}
+     5560    0.116    0.000    0.116    0.000 {method 'copy_' of 'torch._C.TensorBase' objects}
+     9600    0.111    0.000    0.111    0.000 {built-in method nano_vllm_gdn_rule_sm80_163k.gdn_rule}
+     4176    0.085    0.000    0.443    0.000 /content/p0repo/src/serving/nano_vllm/kernels/gdn.py:164(gdn_decode)
+     6400    0.076    0.000    0.390    0.000 /content/p0repo/src/serving/nano_vllm/qwen35.py:198(qwen_silu_and_mul)
+   131841    0.074    0.000    0.074    0.000 {built-in method triton._C.libtriton.native_specialize_impl}
+    50775    0.067    0.000    0.089    0.000 /content/p0repo/src/serving/nano_vllm/kernels/fast_launch.py:91(launch_hooks_set)
+     4800    0.065    0.000    1.596    0.000 /content/p0repo/src/serving/nano_vllm/kernels/gdn_prefill.py:530(gdn_prefill)
+    25600    0.055    0.000    0.055    0.000 {built-in method builtins.id}
+     9600    0.053    0.000    0.232    0.000 /content/p0repo/src/serving/nano_vllm/kernels/gdn_rule.py:99(gdn_rule)
+     9600    0.053    0.000    0.499    0.000 /content/p0repo/src/serving/nano_vllm/kernels/gdn_prefill.py:399(_launch_conv_state)
+     1600    0.050    0.000    0.737    0.000 /content/p0repo/src/serving/nano_vllm/qwen35.py:2853(_paged_attention)
+     4800    0.048    0.000    0.579    0.000 /content/p0repo/src/serving/nano_vllm/kernels/gdn_prefill.py:352(gdn_prefill_inputs)
+   256302    0.048    0.000    0.048    0.000 {built-in method builtins.len}
+     7346    0.044    0.000    0.664    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/runtime/jit.py:374(<lambda>)
+    50775    0.044    0.000    0.102    0.000 /content/p0repo/src/serving/nano_vllm/kernels/fast_launch.py:101(_current_stream)
+    58324    0.043    0.000    0.043    0.000 {built-in method torch._C._cuda_getDevice}
+    25622    0.043    0.000    1.597    0.000 /content/p0repo/src/serving/nano_vllm/qwen35.py:2249(_linear)
+     4800    0.038    0.000    0.436    0.000 /content/p0repo/src/serving/nano_vllm/kernels/dense_rows.py:74(dense_rows)
+     1392    0.037    0.000    0.367    0.000 /content/p0repo/src/serving/nano_vllm/kernels/paged_attention.py:633(_paged_decode_attention_triton)
+    53352    0.037    0.000    0.051    0.000 /content/p0repo/src/serving/nano_vllm/kernels/fast_launch.py:63(pow2)
+      820    0.034    0.000    0.034    0.000 {built-in method torch.tensor}
+     6575    0.034    0.000    0.034    0.000 {method 'reshape' of 'torch._C.TensorBase' objects}
+    25775    0.033    0.000    0.064    0.000 /content/p0repo/src/serving/nano_vllm/kernels/w4a16.py:703(w4a16_workspace)
+   140882    0.033    0.000    0.033    0.000 {built-in method builtins.getattr}
+     7269    0.033    0.000    0.058    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/runtime/jit.py:1153(__call__)
+     1600    0.032    0.000    0.139    0.000 /content/p0repo/src/serving/nano_vllm/kernels/gated_attention.py:184(qk_norm_rope)
+    61320    0.031    0.000    0.031    0.000 {method 'is_contiguous' of 'torch._C.TensorBase' objects}
+     7346    0.029    0.000    0.169    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/backends/nvidia/driver.py:297(__call__)
+     7346    0.029    0.000    0.050    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/runtime/jit.py:592(compute_cache_key)
+
+
+Sat Nov 28 01:44:49 2026    /content/p0/results/q4q-20261127-164529-colab/serve/nano_q4q_py_pyprof.prof
+
+         4651429 function calls (4650528 primitive calls) in 7.160 seconds
+
+   Ordered by: cumulative time
+   List reduced from 569 to 60 due to restriction <60>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      200    0.013    0.000    6.809    0.034 /content/p0repo/src/serving/nano_vllm/qwen35.py:2473(forward_batch_taps)
+      200    0.151    0.001    6.744    0.034 /content/p0repo/src/serving/nano_vllm/qwen35.py:2504(_forward_batch)
+     4800    0.257    0.000    3.351    0.001 /content/p0repo/src/serving/nano_vllm/qwen35.py:2593(_gdn_paged)
+    50776    0.194    0.000    2.216    0.000 /content/p0repo/src/serving/nano_vllm/kernels/fast_launch.py:189(__call__)
+    25622    0.043    0.000    1.597    0.000 /content/p0repo/src/serving/nano_vllm/qwen35.py:2249(_linear)
+     4800    0.065    0.000    1.596    0.000 /content/p0repo/src/serving/nano_vllm/kernels/gdn_prefill.py:530(gdn_prefill)
+    25600    0.267    0.000    1.547    0.000 /content/p0repo/src/serving/nano_vllm/kernels/w4a16_g32.py:478(w4g32_linear)
+    50776    0.859    0.000    1.355    0.000 /content/p0repo/src/serving/nano_vllm/kernels/fast_launch.py:154(key)
+     1600    0.014    0.000    1.139    0.001 /content/p0repo/src/serving/nano_vllm/qwen35.py:2817(_attention_paged)
+    12800    0.017    0.000    1.010    0.000 /content/p0repo/src/serving/nano_vllm/qwen35.py:2324(_add_norm)
+    12800    0.147    0.000    0.994    0.000 /content/p0repo/src/serving/nano_vllm/kernels/scaled_rmsnorm.py:125(add_scaled_rms_norm)
+     6400    0.028    0.000    0.920    0.000 /content/p0repo/src/serving/nano_vllm/qwen35.py:2315(_mlp_normed)
+     1600    0.050    0.000    0.737    0.000 /content/p0repo/src/serving/nano_vllm/qwen35.py:2853(_paged_attention)
+     7346    0.044    0.000    0.664    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/runtime/jit.py:374(<lambda>)
+     7346    0.158    0.000    0.620    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/runtime/jit.py:726(run)
+    70897    0.588    0.000    0.588    0.000 {built-in method torch.empty}
+     4800    0.048    0.000    0.579    0.000 /content/p0repo/src/serving/nano_vllm/kernels/gdn_prefill.py:352(gdn_prefill_inputs)
+    58121    0.489    0.000    0.499    0.000 {built-in method cuda_utils.launch}
+     9600    0.053    0.000    0.499    0.000 /content/p0repo/src/serving/nano_vllm/kernels/gdn_prefill.py:399(_launch_conv_state)
+     4176    0.085    0.000    0.443    0.000 /content/p0repo/src/serving/nano_vllm/kernels/gdn.py:164(gdn_decode)
+     4800    0.038    0.000    0.436    0.000 /content/p0repo/src/serving/nano_vllm/kernels/dense_rows.py:74(dense_rows)
+    25600    0.409    0.000    0.409    0.000 {built-in method nano_vllm_w4a16_g32_sm80_163k.gemm_w4g32}
+     1392    0.015    0.000    0.395    0.000 /content/p0repo/src/serving/nano_vllm/kernels/paged_attention.py:591(paged_decode_attention)
+     6400    0.076    0.000    0.390    0.000 /content/p0repo/src/serving/nano_vllm/qwen35.py:198(qwen_silu_and_mul)
+     1392    0.037    0.000    0.367    0.000 /content/p0repo/src/serving/nano_vllm/kernels/paged_attention.py:633(_paged_decode_attention_triton)
+     4558    0.278    0.000    0.278    0.000 {built-in method torch._C._nn.linear}
+     9600    0.011    0.000    0.243    0.000 /content/p0repo/src/serving/nano_vllm/kernels/gdn_prefill.py:466(_launch_rule)
+  1263375    0.242    0.000    0.242    0.000 {method 'append' of 'list' objects}
+     9600    0.053    0.000    0.232    0.000 /content/p0repo/src/serving/nano_vllm/kernels/gdn_rule.py:99(gdn_rule)
+     4800    0.027    0.000    0.221    0.000 /content/p0repo/src/serving/nano_vllm/kernels/gdn_prefill.py:514(_launch_norm)
+     1600    0.004    0.000    0.216    0.000 /content/p0repo/src/serving/nano_vllm/kernels/paged_attention.py:734(paged_prefill_attention)
+     1600    0.025    0.000    0.209    0.000 /content/p0repo/src/serving/nano_vllm/kernels/paged_attention.py:778(_paged_prefill_attention_triton)
+   176099    0.185    0.000    0.185    0.000 {method 'get' of 'dict' objects}
+    176/5    0.006    0.000    0.174    0.035 /content/p0repo/src/serving/nano_vllm/model_runner.py:622(_forward_prepared)
+     4800    0.021    0.000    0.169    0.000 /content/p0repo/src/serving/nano_vllm/kernels/gdn_prefill.py:325(copy_slots)
+     7346    0.029    0.000    0.169    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/backends/nvidia/driver.py:297(__call__)
+   207396    0.158    0.000    0.158    0.000 {method 'stride' of 'torch._C.TensorBase' objects}
+     1600    0.032    0.000    0.139    0.000 /content/p0repo/src/serving/nano_vllm/kernels/gated_attention.py:184(qk_norm_rope)
+   593270    0.135    0.000    0.135    0.000 {built-in method builtins.isinstance}
+      200    0.012    0.000    0.125    0.001 /content/p0repo/src/serving/nano_vllm/model_runner.py:682(prepare)
+      800    0.021    0.000    0.121    0.000 /content/p0repo/src/serving/nano_vllm/metadata.py:171(_pack)
+   297160    0.117    0.000    0.117    0.000 {method 'data_ptr' of 'torch._C.TensorBase' objects}
+     5560    0.116    0.000    0.116    0.000 {method 'copy_' of 'torch._C.TensorBase' objects}
+     9600    0.111    0.000    0.111    0.000 {built-in method nano_vllm_gdn_rule_sm80_163k.gdn_rule}
+      576    0.007    0.000    0.107    0.000 /content/p0repo/src/serving/nano_vllm/qwen35.py:2768(_gdn_verify)
+     1600    0.015    0.000    0.105    0.000 /content/p0repo/src/serving/nano_vllm/kernels/gated_attention.py:242(sigmoid_gate)
+    50775    0.044    0.000    0.102    0.000 /content/p0repo/src/serving/nano_vllm/kernels/fast_launch.py:101(_current_stream)
+    25600    0.026    0.000    0.097    0.000 /content/p0repo/src/serving/nano_vllm/kernels/w4a16_g32.py:470(_weight_sizes)
+      576    0.011    0.000    0.096    0.000 /content/p0repo/src/serving/nano_vllm/kernels/gdn_verify.py:777(gdn_verify)
+      200    0.013    0.000    0.089    0.000 /content/p0repo/src/serving/nano_vllm/metadata.py:69(build_batch)
+    50775    0.067    0.000    0.089    0.000 /content/p0repo/src/serving/nano_vllm/kernels/fast_launch.py:91(launch_hooks_set)
+      200    0.001    0.000    0.084    0.000 /content/p0repo/src/serving/nano_vllm/qwen35.py:2265(_head)
+      178    0.001    0.000    0.082    0.000 /content/p0repo/src/serving/nano_vllm/kernels/two_stage_head.py:329(__call__)
+      178    0.006    0.000    0.081    0.000 /content/p0repo/src/serving/nano_vllm/kernels/two_stage_head.py:369(_launch)
+   131841    0.074    0.000    0.074    0.000 {built-in method triton._C.libtriton.native_specialize_impl}
+      200    0.012    0.000    0.067    0.000 /content/p0repo/src/serving/nano_vllm/qwen35.py:956(prefill_waves)
+    25775    0.033    0.000    0.064    0.000 /content/p0repo/src/serving/nano_vllm/kernels/w4a16.py:703(w4a16_workspace)
+       24    0.004    0.000    0.058    0.002 /content/p0repo/src/serving/nano_vllm/qwen35.py:2793(commit_verify)
+     7269    0.033    0.000    0.058    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/runtime/jit.py:1153(__call__)
+      192    0.001    0.000    0.056    0.000 /content/p0repo/src/serving/nano_vllm/kernels/block_attention.py:353(paged_block_attention)
+
+

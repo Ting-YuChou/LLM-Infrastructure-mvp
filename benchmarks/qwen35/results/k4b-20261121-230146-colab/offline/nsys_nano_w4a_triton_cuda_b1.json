@@ -1,0 +1,20 @@
+[
+  {
+    "label": "nano_w4a_triton_cuda",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "batch": 1,
+    "input_len": 128,
+    "output_len": 256,
+    "method": "nano decode CUDA graphs, attention triton, linear cuda, GDN decode kernel, norms kernels",
+    "decode_ms_per_step": 6.702611235302767,
+    "decode_ms_p50": 6.69685799994113,
+    "decode_tok_per_s": 149.19558436165642,
+    "decode_steps_measured": 255,
+    "prefill_s": 0.033857914999998684,
+    "warm_up_s": 0.2,
+    "kv_blocks": 53122,
+    "gpu_gib": 33.5,
+    "graph_replay_ms": 6.452594399994875,
+    "profiled_steps": 64
+  }
+]

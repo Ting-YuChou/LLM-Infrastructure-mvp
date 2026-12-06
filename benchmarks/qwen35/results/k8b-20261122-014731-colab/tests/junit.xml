@@ -1,0 +1,518 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="13" skipped="0" tests="303" time="275.009" timestamp="2026-11-22T09:51:59.901426+00:00" hostname="4558d90d02e6"><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_qk_norm_rope_kernel_matches_the_reference[1-0-dtype0]" time="3.561" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_qk_norm_rope_kernel_matches_the_reference[1-0-dtype1]" time="0.399"><failure message="AssertionError: assert tensor(0.9619, device='cuda:0') &gt; 0.99&#10; +  where tensor(0.9619, device='cuda:0') = &lt;built-in method mean of Tensor object at 0x7a27094cee40&gt;()&#10; +    where &lt;built-in method mean of Tensor object at 0x7a27094cee40&gt; = tensor([[[1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., ... ..., 1., 1., 1.],\n         [0., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.]]], device='cuda:0').mean&#10;[+4 more lines; full report in element text]">dtype = torch.bfloat16, tokens = 1, extra = 0
+
+    @pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+    @pytest.mark.parametrize("tokens,extra", [(1, 0), (64, 0), (300, 5), (2048, 0)])
+    def test_qk_norm_rope_kernel_matches_the_reference(dtype, tokens, extra):
+        """One decode row, a decode batch and prefill steps of the 9B model's
+        attention: the queries, the keys in the cache and the values (a copy:
+        bit-equal), with the slots no token names left alone."""
+        proj, scales, cos, sin, positions, slots, caches = _case(dtype, tokens, extra=extra)
+        want = qk_norm_rope_reference(proj, scales, cos, sin, positions, slots, caches[0], caches[1], HEADS, 1e-6)
+        got = qk_norm_rope(proj, scales, cos, sin, positions, slots, caches[2], caches[3], HEADS, 1e-6, use_triton=True)
+        assert got.is_contiguous() and got.shape == (tokens, HEADS, HEAD_DIM)
+&gt;       _same_up_to_rounding(got, want, dtype)
+
+tests/gpu/test_nano_vllm_qwen35_fuse_gpu.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+got = tensor([[[ 1.0234,  0.1387, -0.1973,  ..., -1.5078, -0.0620,  0.6523],
+         [-0.6641, -1.3281, -0.0708,  ..., -1.5...
+         [-1.1641,  0.7422, -0.3223,  ..., -1.2031,  0.4473,  1.7344]]],
+       device='cuda:0', dtype=torch.bfloat16)
+want = tensor([[[ 1.0234,  0.1387, -0.1973,  ..., -1.5078, -0.0620,  0.6523],
+         [-0.6641, -1.3281, -0.0708,  ..., -1.5...
+         [-1.1641,  0.7422, -0.3223,  ..., -1.2031,  0.4473,  1.7344]]],
+       device='cuda:0', dtype=torch.bfloat16)
+dtype = torch.bfloat16, same = 0.99
+
+    def _same_up_to_rounding(got, want, dtype, same=0.99):
+        """fp32: the sums of squares differ in order only. Half precision: both
+        round the same fp32 values at the same points, so nearly every element is
+        bit-equal and none is more than a step of its format away."""
+        assert got.dtype == want.dtype == dtype and got.shape == want.shape
+        if dtype == torch.float32:
+            torch.testing.assert_close(got, want, rtol=1e-5, atol=1e-6)
+            return
+&gt;       assert (got == want).float().mean() &gt; same
+E       AssertionError: assert tensor(0.9619, device='cuda:0') &gt; 0.99
+E        +  where tensor(0.9619, device='cuda:0') = &lt;built-in method mean of Tensor object at 0x7a27094cee40&gt;()
+E        +    where &lt;built-in method mean of Tensor object at 0x7a27094cee40&gt; = tensor([[[1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., ... ..., 1., 1., 1.],\n         [0., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.]]], device='cuda:0').mean
+E        +      where tensor([[[1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., ... ..., 1., 1., 1.],\n         [0., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.]]], device='cuda:0') = &lt;built-in method float of Tensor object at 0x7a27094ce940&gt;()
+E        +        where &lt;built-in method float of Tensor object at 0x7a27094ce940&gt; = tensor([[[ 1....orch.bfloat16) == tensor([[[ 1....orch.bfloat16)
+E                 
+E                 Use -v to get more diff.float
+
+tests/gpu/test_nano_vllm_qwen35_fuse_gpu.py:64: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_qk_norm_rope_kernel_matches_the_reference[64-0-dtype0]" time="0.189" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_qk_norm_rope_kernel_matches_the_reference[64-0-dtype1]" time="0.246"><failure message="AssertionError: assert tensor(0.9601, device='cuda:0') &gt; 0.99&#10; +  where tensor(0.9601, device='cuda:0') = &lt;built-in method mean of Tensor object at 0x7a2710ec1cc0&gt;()&#10; +    where &lt;built-in method mean of Tensor object at 0x7a2710ec1cc0&gt; = tensor([[[1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 0., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., ... ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 0., 0.,  ..., 1., 1., 1.]]], device='cuda:0').mean&#10;[+4 more lines; full report in element text]">dtype = torch.bfloat16, tokens = 64, extra = 0
+
+    @pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+    @pytest.mark.parametrize("tokens,extra", [(1, 0), (64, 0), (300, 5), (2048, 0)])
+    def test_qk_norm_rope_kernel_matches_the_reference(dtype, tokens, extra):
+        """One decode row, a decode batch and prefill steps of the 9B model's
+        attention: the queries, the keys in the cache and the values (a copy:
+        bit-equal), with the slots no token names left alone."""
+        proj, scales, cos, sin, positions, slots, caches = _case(dtype, tokens, extra=extra)
+        want = qk_norm_rope_reference(proj, scales, cos, sin, positions, slots, caches[0], caches[1], HEADS, 1e-6)
+        got = qk_norm_rope(proj, scales, cos, sin, positions, slots, caches[2], caches[3], HEADS, 1e-6, use_triton=True)
+        assert got.is_contiguous() and got.shape == (tokens, HEADS, HEAD_DIM)
+&gt;       _same_up_to_rounding(got, want, dtype)
+
+tests/gpu/test_nano_vllm_qwen35_fuse_gpu.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+got = tensor([[[-0.4766,  0.8477,  0.4688,  ...,  1.1016, -0.6602,  0.1689],
+         [-2.2656,  0.9727, -1.5000,  ..., -1.0...
+         [ 0.2617,  0.7422, -0.2490,  ...,  0.2676, -1.3203, -0.8750]]],
+       device='cuda:0', dtype=torch.bfloat16)
+want = tensor([[[-0.4766,  0.8477,  0.4688,  ...,  1.1016, -0.6602,  0.1689],
+         [-2.2656,  0.9766, -1.5000,  ..., -1.0...
+         [ 0.2617,  0.7383, -0.2480,  ...,  0.2676, -1.3203, -0.8750]]],
+       device='cuda:0', dtype=torch.bfloat16)
+dtype = torch.bfloat16, same = 0.99
+
+    def _same_up_to_rounding(got, want, dtype, same=0.99):
+        """fp32: the sums of squares differ in order only. Half precision: both
+        round the same fp32 values at the same points, so nearly every element is
+        bit-equal and none is more than a step of its format away."""
+        assert got.dtype == want.dtype == dtype and got.shape == want.shape
+        if dtype == torch.float32:
+            torch.testing.assert_close(got, want, rtol=1e-5, atol=1e-6)
+            return
+&gt;       assert (got == want).float().mean() &gt; same
+E       AssertionError: assert tensor(0.9601, device='cuda:0') &gt; 0.99
+E        +  where tensor(0.9601, device='cuda:0') = &lt;built-in method mean of Tensor object at 0x7a2710ec1cc0&gt;()
+E        +    where &lt;built-in method mean of Tensor object at 0x7a2710ec1cc0&gt; = tensor([[[1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 0., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., ... ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 0., 0.,  ..., 1., 1., 1.]]], device='cuda:0').mean
+E        +      where tensor([[[1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 0., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., ... ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 0., 0.,  ..., 1., 1., 1.]]], device='cuda:0') = &lt;built-in method float of Tensor object at 0x7a2710ec1b30&gt;()
+E        +        where &lt;built-in method float of Tensor object at 0x7a2710ec1b30&gt; = tensor([[[-0....orch.bfloat16) == tensor([[[-0....orch.bfloat16)
+E                 
+E                 Use -v to get more diff.float
+
+tests/gpu/test_nano_vllm_qwen35_fuse_gpu.py:64: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_qk_norm_rope_kernel_matches_the_reference[300-5-dtype0]" time="0.365" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_qk_norm_rope_kernel_matches_the_reference[300-5-dtype1]" time="0.436"><failure message="AssertionError: assert tensor(0.9614, device='cuda:0') &gt; 0.99&#10; +  where tensor(0.9614, device='cuda:0') = &lt;built-in method mean of Tensor object at 0x7a27110a8c80&gt;()&#10; +    where &lt;built-in method mean of Tensor object at 0x7a27110a8c80&gt; = tensor([[[1., 0., 1.,  ..., 1., 1., 1.],\n         [1., 1., 0.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., ... ..., 1., 1., 1.],\n         [1., 1., 0.,  ..., 1., 1., 1.],\n         [1., 0., 1.,  ..., 1., 1., 1.]]], device='cuda:0').mean&#10;[+4 more lines; full report in element text]">dtype = torch.bfloat16, tokens = 300, extra = 5
+
+    @pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+    @pytest.mark.parametrize("tokens,extra", [(1, 0), (64, 0), (300, 5), (2048, 0)])
+    def test_qk_norm_rope_kernel_matches_the_reference(dtype, tokens, extra):
+        """One decode row, a decode batch and prefill steps of the 9B model's
+        attention: the queries, the keys in the cache and the values (a copy:
+        bit-equal), with the slots no token names left alone."""
+        proj, scales, cos, sin, positions, slots, caches = _case(dtype, tokens, extra=extra)
+        want = qk_norm_rope_reference(proj, scales, cos, sin, positions, slots, caches[0], caches[1], HEADS, 1e-6)
+        got = qk_norm_rope(proj, scales, cos, sin, positions, slots, caches[2], caches[3], HEADS, 1e-6, use_triton=True)
+        assert got.is_contiguous() and got.shape == (tokens, HEADS, HEAD_DIM)
+&gt;       _same_up_to_rounding(got, want, dtype)
+
+tests/gpu/test_nano_vllm_qwen35_fuse_gpu.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+got = tensor([[[ 3.9062e-01,  6.4453e-01,  7.7344e-01,  ..., -2.5195e-01,
+          -1.4375e+00,  3.0396e-02],
+         [-1....0386e-02, -4.5312e-01,  ..., -1.4551e-01,
+           1.2344e+00,  5.3125e-01]]], device='cuda:0', dtype=torch.bfloat16)
+want = tensor([[[ 3.9062e-01,  6.4062e-01,  7.7344e-01,  ..., -2.5195e-01,
+          -1.4375e+00,  3.0396e-02],
+         [-1....9531e-02, -4.5312e-01,  ..., -1.4551e-01,
+           1.2344e+00,  5.3125e-01]]], device='cuda:0', dtype=torch.bfloat16)
+dtype = torch.bfloat16, same = 0.99
+
+    def _same_up_to_rounding(got, want, dtype, same=0.99):
+        """fp32: the sums of squares differ in order only. Half precision: both
+        round the same fp32 values at the same points, so nearly every element is
+        bit-equal and none is more than a step of its format away."""
+        assert got.dtype == want.dtype == dtype and got.shape == want.shape
+        if dtype == torch.float32:
+            torch.testing.assert_close(got, want, rtol=1e-5, atol=1e-6)
+            return
+&gt;       assert (got == want).float().mean() &gt; same
+E       AssertionError: assert tensor(0.9614, device='cuda:0') &gt; 0.99
+E        +  where tensor(0.9614, device='cuda:0') = &lt;built-in method mean of Tensor object at 0x7a27110a8c80&gt;()
+E        +    where &lt;built-in method mean of Tensor object at 0x7a27110a8c80&gt; = tensor([[[1., 0., 1.,  ..., 1., 1., 1.],\n         [1., 1., 0.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., ... ..., 1., 1., 1.],\n         [1., 1., 0.,  ..., 1., 1., 1.],\n         [1., 0., 1.,  ..., 1., 1., 1.]]], device='cuda:0').mean
+E        +      where tensor([[[1., 0., 1.,  ..., 1., 1., 1.],\n         [1., 1., 0.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., ... ..., 1., 1., 1.],\n         [1., 1., 0.,  ..., 1., 1., 1.],\n         [1., 0., 1.,  ..., 1., 1., 1.]]], device='cuda:0') = &lt;built-in method float of Tensor object at 0x7a27110aa350&gt;()
+E        +        where &lt;built-in method float of Tensor object at 0x7a27110aa350&gt; = tensor([[[ 3....orch.bfloat16) == tensor([[[ 3....orch.bfloat16)
+E                 
+E                 Use -v to get more diff.float
+
+tests/gpu/test_nano_vllm_qwen35_fuse_gpu.py:64: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_qk_norm_rope_kernel_matches_the_reference[2048-0-dtype0]" time="0.368" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_qk_norm_rope_kernel_matches_the_reference[2048-0-dtype1]" time="0.438"><failure message="AssertionError: assert tensor(0.9612, device='cuda:0') &gt; 0.99&#10; +  where tensor(0.9612, device='cuda:0') = &lt;built-in method mean of Tensor object at 0x7a2806e5d450&gt;()&#10; +    where &lt;built-in method mean of Tensor object at 0x7a2806e5d450&gt; = tensor([[[1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., ... ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.]]], device='cuda:0').mean&#10;[+4 more lines; full report in element text]">dtype = torch.bfloat16, tokens = 2048, extra = 0
+
+    @pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+    @pytest.mark.parametrize("tokens,extra", [(1, 0), (64, 0), (300, 5), (2048, 0)])
+    def test_qk_norm_rope_kernel_matches_the_reference(dtype, tokens, extra):
+        """One decode row, a decode batch and prefill steps of the 9B model's
+        attention: the queries, the keys in the cache and the values (a copy:
+        bit-equal), with the slots no token names left alone."""
+        proj, scales, cos, sin, positions, slots, caches = _case(dtype, tokens, extra=extra)
+        want = qk_norm_rope_reference(proj, scales, cos, sin, positions, slots, caches[0], caches[1], HEADS, 1e-6)
+        got = qk_norm_rope(proj, scales, cos, sin, positions, slots, caches[2], caches[3], HEADS, 1e-6, use_triton=True)
+        assert got.is_contiguous() and got.shape == (tokens, HEADS, HEAD_DIM)
+&gt;       _same_up_to_rounding(got, want, dtype)
+
+tests/gpu/test_nano_vllm_qwen35_fuse_gpu.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+got = tensor([[[ 7.3047e-01,  5.1953e-01, -3.7891e-01,  ..., -6.2891e-01,
+          -1.2891e-01, -7.5781e-01],
+         [-5....9766e+00, -1.4453e+00,  ..., -4.2480e-02,
+           6.2500e-01, -9.1406e-01]]], device='cuda:0', dtype=torch.bfloat16)
+want = tensor([[[ 7.3047e-01,  5.1953e-01, -3.7891e-01,  ..., -6.2891e-01,
+          -1.2891e-01, -7.5781e-01],
+         [-5....9766e+00, -1.4453e+00,  ..., -4.2480e-02,
+           6.2500e-01, -9.1406e-01]]], device='cuda:0', dtype=torch.bfloat16)
+dtype = torch.bfloat16, same = 0.99
+
+    def _same_up_to_rounding(got, want, dtype, same=0.99):
+        """fp32: the sums of squares differ in order only. Half precision: both
+        round the same fp32 values at the same points, so nearly every element is
+        bit-equal and none is more than a step of its format away."""
+        assert got.dtype == want.dtype == dtype and got.shape == want.shape
+        if dtype == torch.float32:
+            torch.testing.assert_close(got, want, rtol=1e-5, atol=1e-6)
+            return
+&gt;       assert (got == want).float().mean() &gt; same
+E       AssertionError: assert tensor(0.9612, device='cuda:0') &gt; 0.99
+E        +  where tensor(0.9612, device='cuda:0') = &lt;built-in method mean of Tensor object at 0x7a2806e5d450&gt;()
+E        +    where &lt;built-in method mean of Tensor object at 0x7a2806e5d450&gt; = tensor([[[1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., ... ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.]]], device='cuda:0').mean
+E        +      where tensor([[[1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., ... ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.]]], device='cuda:0') = &lt;built-in method float of Tensor object at 0x7a2806e5d4a0&gt;()
+E        +        where &lt;built-in method float of Tensor object at 0x7a2806e5d4a0&gt; = tensor([[[ 7....orch.bfloat16) == tensor([[[ 7....orch.bfloat16)
+E                 
+E                 Use -v to get more diff.float
+
+tests/gpu/test_nano_vllm_qwen35_fuse_gpu.py:64: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_qk_norm_rope_kernel_at_other_sizes[8-2-64-16-dtype0]" time="0.323" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_qk_norm_rope_kernel_at_other_sizes[8-2-64-16-dtype1]" time="0.397"><failure message="AssertionError: assert tensor(0.9640, device='cuda:0') &gt; 0.97&#10; +  where tensor(0.9640, device='cuda:0') = &lt;built-in method mean of Tensor object at 0x7a27110ab070&gt;()&#10; +    where &lt;built-in method mean of Tensor object at 0x7a27110ab070&gt; = tensor([[[0., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., ... ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.],\n         [0., 1., 1.,  ..., 1., 1., 1.]]], device='cuda:0').mean&#10;[+4 more lines; full report in element text]">dtype = torch.bfloat16, heads = 8, kv_heads = 2, dim = 64, rotary = 16
+
+    @pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+    @pytest.mark.parametrize("heads,kv_heads,dim,rotary", [(8, 2, 64, 16), (4, 2, 16, 4), (3, 1, 24, 8), (2, 2, 20, 20)])
+    def test_qk_norm_rope_kernel_at_other_sizes(dtype, heads, kv_heads, dim, rotary):
+        """The GPU tests' toy model's sizes, the CPU toy's, and head sizes that are no power of two."""
+        proj, scales, cos, sin, positions, slots, caches = _case(dtype, 7, heads, kv_heads, dim, rotary, extra=3)
+        want = qk_norm_rope_reference(proj, scales, cos, sin, positions, slots, caches[0], caches[1], heads, 1e-6)
+        got = qk_norm_rope(proj, scales, cos, sin, positions, slots, caches[2], caches[3], heads, 1e-6, use_triton=True)
+&gt;       _same_up_to_rounding(got, want, dtype, same=0.97)
+
+tests/gpu/test_nano_vllm_qwen35_fuse_gpu.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+got = tensor([[[ 7.1484e-01,  2.0605e-01,  1.3828e+00,  ..., -2.4414e-01,
+          -4.0430e-01,  9.0625e-01],
+         [-1....0391e-01,  2.5312e+00,  ..., -9.9219e-01,
+          -1.4922e+00,  1.9043e-01]]], device='cuda:0', dtype=torch.bfloat16)
+want = tensor([[[ 7.1094e-01,  2.0605e-01,  1.3828e+00,  ..., -2.4414e-01,
+          -4.0430e-01,  9.0625e-01],
+         [-1....0391e-01,  2.5312e+00,  ..., -9.9219e-01,
+          -1.4922e+00,  1.9043e-01]]], device='cuda:0', dtype=torch.bfloat16)
+dtype = torch.bfloat16, same = 0.97
+
+    def _same_up_to_rounding(got, want, dtype, same=0.99):
+        """fp32: the sums of squares differ in order only. Half precision: both
+        round the same fp32 values at the same points, so nearly every element is
+        bit-equal and none is more than a step of its format away."""
+        assert got.dtype == want.dtype == dtype and got.shape == want.shape
+        if dtype == torch.float32:
+            torch.testing.assert_close(got, want, rtol=1e-5, atol=1e-6)
+            return
+&gt;       assert (got == want).float().mean() &gt; same
+E       AssertionError: assert tensor(0.9640, device='cuda:0') &gt; 0.97
+E        +  where tensor(0.9640, device='cuda:0') = &lt;built-in method mean of Tensor object at 0x7a27110ab070&gt;()
+E        +    where &lt;built-in method mean of Tensor object at 0x7a27110ab070&gt; = tensor([[[0., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., ... ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.],\n         [0., 1., 1.,  ..., 1., 1., 1.]]], device='cuda:0').mean
+E        +      where tensor([[[0., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., ... ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.],\n         [0., 1., 1.,  ..., 1., 1., 1.]]], device='cuda:0') = &lt;built-in method float of Tensor object at 0x7a27110ab4d0&gt;()
+E        +        where &lt;built-in method float of Tensor object at 0x7a27110ab4d0&gt; = tensor([[[ 7....orch.bfloat16) == tensor([[[ 7....orch.bfloat16)
+E                 
+E                 Use -v to get more diff.float
+
+tests/gpu/test_nano_vllm_qwen35_fuse_gpu.py:64: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_qk_norm_rope_kernel_at_other_sizes[4-2-16-4-dtype0]" time="0.320" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_qk_norm_rope_kernel_at_other_sizes[4-2-16-4-dtype1]" time="0.430"><failure message="AssertionError: assert tensor(0.9442, device='cuda:0') &gt; 0.97&#10; +  where tensor(0.9442, device='cuda:0') = &lt;built-in method mean of Tensor object at 0x7a27110ab4d0&gt;()&#10; +    where &lt;built-in method mean of Tensor object at 0x7a27110ab4d0&gt; = tensor([[[1., 1., 0., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.],\n         [1., 1., 1., 1., 1., 1., 1., 1., 1..., 1., 1., 1., 1.],\n         [1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.]]],\n       device='cuda:0').mean&#10;[+4 more lines; full report in element text]">dtype = torch.bfloat16, heads = 4, kv_heads = 2, dim = 16, rotary = 4
+
+    @pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+    @pytest.mark.parametrize("heads,kv_heads,dim,rotary", [(8, 2, 64, 16), (4, 2, 16, 4), (3, 1, 24, 8), (2, 2, 20, 20)])
+    def test_qk_norm_rope_kernel_at_other_sizes(dtype, heads, kv_heads, dim, rotary):
+        """The GPU tests' toy model's sizes, the CPU toy's, and head sizes that are no power of two."""
+        proj, scales, cos, sin, positions, slots, caches = _case(dtype, 7, heads, kv_heads, dim, rotary, extra=3)
+        want = qk_norm_rope_reference(proj, scales, cos, sin, positions, slots, caches[0], caches[1], heads, 1e-6)
+        got = qk_norm_rope(proj, scales, cos, sin, positions, slots, caches[2], caches[3], heads, 1e-6, use_triton=True)
+&gt;       _same_up_to_rounding(got, want, dtype, same=0.97)
+
+tests/gpu/test_nano_vllm_qwen35_fuse_gpu.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+got = tensor([[[-1.8906,  1.8594,  0.0684, -0.8516, -0.2695,  0.3516, -0.7109,
+          -1.2656,  0.8477, -0.7656, -1.3594,...281, -0.6406, -0.4805,  1.0000, -0.4062,  0.0815,
+          -0.9492,  0.5156]]], device='cuda:0', dtype=torch.bfloat16)
+want = tensor([[[-1.8906,  1.8594,  0.0703, -0.8516, -0.2695,  0.3516, -0.7109,
+          -1.2656,  0.8477, -0.7656, -1.3594,...281, -0.6406, -0.4805,  1.0000, -0.4062,  0.0815,
+          -0.9492,  0.5156]]], device='cuda:0', dtype=torch.bfloat16)
+dtype = torch.bfloat16, same = 0.97
+
+    def _same_up_to_rounding(got, want, dtype, same=0.99):
+        """fp32: the sums of squares differ in order only. Half precision: both
+        round the same fp32 values at the same points, so nearly every element is
+        bit-equal and none is more than a step of its format away."""
+        assert got.dtype == want.dtype == dtype and got.shape == want.shape
+        if dtype == torch.float32:
+            torch.testing.assert_close(got, want, rtol=1e-5, atol=1e-6)
+            return
+&gt;       assert (got == want).float().mean() &gt; same
+E       AssertionError: assert tensor(0.9442, device='cuda:0') &gt; 0.97
+E        +  where tensor(0.9442, device='cuda:0') = &lt;built-in method mean of Tensor object at 0x7a27110ab4d0&gt;()
+E        +    where &lt;built-in method mean of Tensor object at 0x7a27110ab4d0&gt; = tensor([[[1., 1., 0., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.],\n         [1., 1., 1., 1., 1., 1., 1., 1., 1..., 1., 1., 1., 1.],\n         [1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.]]],\n       device='cuda:0').mean
+E        +      where tensor([[[1., 1., 0., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.],\n         [1., 1., 1., 1., 1., 1., 1., 1., 1..., 1., 1., 1., 1.],\n         [1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.]]],\n       device='cuda:0') = &lt;built-in method float of Tensor object at 0x7a27110ab2a0&gt;()
+E        +        where &lt;built-in method float of Tensor object at 0x7a27110ab2a0&gt; = tensor([[[-1....orch.bfloat16) == tensor([[[-1....orch.bfloat16)
+E                 
+E                 Use -v to get more diff.float
+
+tests/gpu/test_nano_vllm_qwen35_fuse_gpu.py:64: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_qk_norm_rope_kernel_at_other_sizes[3-1-24-8-dtype0]" time="0.333" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_qk_norm_rope_kernel_at_other_sizes[3-1-24-8-dtype1]" time="0.451"><failure message="AssertionError: assert tensor(0.9464, device='cuda:0') &gt; 0.97&#10; +  where tensor(0.9464, device='cuda:0') = &lt;built-in method mean of Tensor object at 0x7a2711088af0&gt;()&#10; +    where &lt;built-in method mean of Tensor object at 0x7a2711088af0&gt; = tensor([[[1., 1., 0., 1., 1., 0., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,\n          1., 1., 1., 1., 1., 1., 1.],\n ..., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,\n          1., 1., 1., 1., 1., 1., 1.]]], device='cuda:0').mean&#10;[+4 more lines; full report in element text]">dtype = torch.bfloat16, heads = 3, kv_heads = 1, dim = 24, rotary = 8
+
+    @pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+    @pytest.mark.parametrize("heads,kv_heads,dim,rotary", [(8, 2, 64, 16), (4, 2, 16, 4), (3, 1, 24, 8), (2, 2, 20, 20)])
+    def test_qk_norm_rope_kernel_at_other_sizes(dtype, heads, kv_heads, dim, rotary):
+        """The GPU tests' toy model's sizes, the CPU toy's, and head sizes that are no power of two."""
+        proj, scales, cos, sin, positions, slots, caches = _case(dtype, 7, heads, kv_heads, dim, rotary, extra=3)
+        want = qk_norm_rope_reference(proj, scales, cos, sin, positions, slots, caches[0], caches[1], heads, 1e-6)
+        got = qk_norm_rope(proj, scales, cos, sin, positions, slots, caches[2], caches[3], heads, 1e-6, use_triton=True)
+&gt;       _same_up_to_rounding(got, want, dtype, same=0.97)
+
+tests/gpu/test_nano_vllm_qwen35_fuse_gpu.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+got = tensor([[[-3.0664e-01, -5.6641e-01,  1.5000e+00, -1.7734e+00,  9.2578e-01,
+          -2.1973e-01, -4.0430e-01, -1.1484...656e-01,
+          -1.5547e+00,  2.3730e-01,  9.6484e-01,  2.0703e-01]]],
+       device='cuda:0', dtype=torch.bfloat16)
+want = tensor([[[-3.0664e-01, -5.6641e-01,  1.5078e+00, -1.7734e+00,  9.2578e-01,
+          -2.1875e-01, -4.0430e-01, -1.1484...656e-01,
+          -1.5547e+00,  2.3730e-01,  9.6484e-01,  2.0703e-01]]],
+       device='cuda:0', dtype=torch.bfloat16)
+dtype = torch.bfloat16, same = 0.97
+
+    def _same_up_to_rounding(got, want, dtype, same=0.99):
+        """fp32: the sums of squares differ in order only. Half precision: both
+        round the same fp32 values at the same points, so nearly every element is
+        bit-equal and none is more than a step of its format away."""
+        assert got.dtype == want.dtype == dtype and got.shape == want.shape
+        if dtype == torch.float32:
+            torch.testing.assert_close(got, want, rtol=1e-5, atol=1e-6)
+            return
+&gt;       assert (got == want).float().mean() &gt; same
+E       AssertionError: assert tensor(0.9464, device='cuda:0') &gt; 0.97
+E        +  where tensor(0.9464, device='cuda:0') = &lt;built-in method mean of Tensor object at 0x7a2711088af0&gt;()
+E        +    where &lt;built-in method mean of Tensor object at 0x7a2711088af0&gt; = tensor([[[1., 1., 0., 1., 1., 0., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,\n          1., 1., 1., 1., 1., 1., 1.],\n ..., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,\n          1., 1., 1., 1., 1., 1., 1.]]], device='cuda:0').mean
+E        +      where tensor([[[1., 1., 0., 1., 1., 0., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,\n          1., 1., 1., 1., 1., 1., 1.],\n ..., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,\n          1., 1., 1., 1., 1., 1., 1.]]], device='cuda:0') = &lt;built-in method float of Tensor object at 0x7a27110894a0&gt;()
+E        +        where &lt;built-in method float of Tensor object at 0x7a27110894a0&gt; = tensor([[[-3....orch.bfloat16) == tensor([[[-3....orch.bfloat16)
+E                 
+E                 Use -v to get more diff.float
+
+tests/gpu/test_nano_vllm_qwen35_fuse_gpu.py:64: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_qk_norm_rope_kernel_at_other_sizes[2-2-20-20-dtype0]" time="0.327" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_qk_norm_rope_kernel_at_other_sizes[2-2-20-20-dtype1]" time="0.396"><failure message="AssertionError: assert tensor(0.7821, device='cuda:0') &gt; 0.97&#10; +  where tensor(0.7821, device='cuda:0') = &lt;built-in method mean of Tensor object at 0x7a2711088e10&gt;()&#10; +    where &lt;built-in method mean of Tensor object at 0x7a2711088e10&gt; = tensor([[[1., 0., 0., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 0., 0., 0.,\n          1., 1., 1.],\n         [1., 0.,...         [1., 1., 1., 0., 1., 0., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 0.,\n          1., 1., 1.]]], device='cuda:0').mean&#10;[+4 more lines; full report in element text]">dtype = torch.bfloat16, heads = 2, kv_heads = 2, dim = 20, rotary = 20
+
+    @pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+    @pytest.mark.parametrize("heads,kv_heads,dim,rotary", [(8, 2, 64, 16), (4, 2, 16, 4), (3, 1, 24, 8), (2, 2, 20, 20)])
+    def test_qk_norm_rope_kernel_at_other_sizes(dtype, heads, kv_heads, dim, rotary):
+        """The GPU tests' toy model's sizes, the CPU toy's, and head sizes that are no power of two."""
+        proj, scales, cos, sin, positions, slots, caches = _case(dtype, 7, heads, kv_heads, dim, rotary, extra=3)
+        want = qk_norm_rope_reference(proj, scales, cos, sin, positions, slots, caches[0], caches[1], heads, 1e-6)
+        got = qk_norm_rope(proj, scales, cos, sin, positions, slots, caches[2], caches[3], heads, 1e-6, use_triton=True)
+&gt;       _same_up_to_rounding(got, want, dtype, same=0.97)
+
+tests/gpu/test_nano_vllm_qwen35_fuse_gpu.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+got = tensor([[[-7.9297e-01, -1.9727e-01,  8.9453e-01, -1.1406e+00,  3.0469e-01,
+          -5.3125e-01, -1.3477e-01, -1.0469...      -8.0469e-01,  1.4844e+00,  1.6562e+00,  1.8359e+00,  1.1016e+00]]],
+       device='cuda:0', dtype=torch.bfloat16)
+want = tensor([[[-7.9297e-01, -1.9922e-01,  8.9844e-01, -1.1406e+00,  3.0469e-01,
+          -5.3125e-01, -1.3477e-01, -1.0469...      -8.0469e-01,  1.4922e+00,  1.6562e+00,  1.8359e+00,  1.1016e+00]]],
+       device='cuda:0', dtype=torch.bfloat16)
+dtype = torch.bfloat16, same = 0.97
+
+    def _same_up_to_rounding(got, want, dtype, same=0.99):
+        """fp32: the sums of squares differ in order only. Half precision: both
+        round the same fp32 values at the same points, so nearly every element is
+        bit-equal and none is more than a step of its format away."""
+        assert got.dtype == want.dtype == dtype and got.shape == want.shape
+        if dtype == torch.float32:
+            torch.testing.assert_close(got, want, rtol=1e-5, atol=1e-6)
+            return
+&gt;       assert (got == want).float().mean() &gt; same
+E       AssertionError: assert tensor(0.7821, device='cuda:0') &gt; 0.97
+E        +  where tensor(0.7821, device='cuda:0') = &lt;built-in method mean of Tensor object at 0x7a2711088e10&gt;()
+E        +    where &lt;built-in method mean of Tensor object at 0x7a2711088e10&gt; = tensor([[[1., 0., 0., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 0., 0., 0.,\n          1., 1., 1.],\n         [1., 0.,...         [1., 1., 1., 0., 1., 0., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 0.,\n          1., 1., 1.]]], device='cuda:0').mean
+E        +      where tensor([[[1., 0., 0., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 0., 0., 0.,\n          1., 1., 1.],\n         [1., 0.,...         [1., 1., 1., 0., 1., 0., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 0.,\n          1., 1., 1.]]], device='cuda:0') = &lt;built-in method float of Tensor object at 0x7a2711089630&gt;()
+E        +        where &lt;built-in method float of Tensor object at 0x7a2711089630&gt; = tensor([[[-7....orch.bfloat16) == tensor([[[-7....orch.bfloat16)
+E                 
+E                 Use -v to get more diff.float
+
+tests/gpu/test_nano_vllm_qwen35_fuse_gpu.py:64: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_padding_rows_on_one_slot_leave_the_other_rows_alone" time="0.179" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_sigmoid_gate_kernel_matches_the_reference[1-dtype0]" time="0.245" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_sigmoid_gate_kernel_matches_the_reference[1-dtype1]" time="0.240" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_sigmoid_gate_kernel_matches_the_reference[64-dtype0]" time="0.187" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_sigmoid_gate_kernel_matches_the_reference[64-dtype1]" time="0.184" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_sigmoid_gate_kernel_matches_the_reference[2048-dtype0]" time="0.437" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_sigmoid_gate_kernel_matches_the_reference[2048-dtype1]" time="0.446" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_dense_rows_kernel_matches_the_product[64-4096-1-dtype0]" time="0.469" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_dense_rows_kernel_matches_the_product[64-4096-1-dtype1]" time="0.374" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_dense_rows_kernel_matches_the_product[64-4096-16-dtype0]" time="0.193" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_dense_rows_kernel_matches_the_product[64-4096-16-dtype1]" time="0.174" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_dense_rows_kernel_matches_the_product[64-4096-64-dtype0]" time="0.182" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_dense_rows_kernel_matches_the_product[64-4096-64-dtype1]" time="0.181" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_dense_rows_kernel_matches_the_product[64-4096-128-dtype0]" time="0.194" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_dense_rows_kernel_matches_the_product[64-4096-128-dtype1]" time="0.193" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_dense_rows_kernel_matches_the_product[8-256-1-dtype0]" time="0.414" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_dense_rows_kernel_matches_the_product[8-256-1-dtype1]" time="0.374" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_dense_rows_kernel_matches_the_product[8-256-16-dtype0]" time="0.185" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_dense_rows_kernel_matches_the_product[8-256-16-dtype1]" time="0.181" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_dense_rows_kernel_matches_the_product[8-256-64-dtype0]" time="0.179" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_dense_rows_kernel_matches_the_product[8-256-64-dtype1]" time="0.182" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_dense_rows_kernel_matches_the_product[8-256-128-dtype0]" time="0.172" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_dense_rows_kernel_matches_the_product[8-256-128-dtype1]" time="0.174" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_dense_rows_kernel_matches_the_product[20-1000-1-dtype0]" time="0.478" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_dense_rows_kernel_matches_the_product[20-1000-1-dtype1]" time="0.496" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_dense_rows_kernel_matches_the_product[20-1000-16-dtype0]" time="0.179" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_dense_rows_kernel_matches_the_product[20-1000-16-dtype1]" time="0.176" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_dense_rows_kernel_matches_the_product[20-1000-64-dtype0]" time="0.172" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_dense_rows_kernel_matches_the_product[20-1000-64-dtype1]" time="0.172" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_dense_rows_kernel_matches_the_product[20-1000-128-dtype0]" time="0.176" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_dense_rows_kernel_matches_the_product[20-1000-128-dtype1]" time="0.177" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_dense_rows_past_the_kernels_limit_are_cublas" time="0.339" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_the_load_time_check_passes_at_the_9b_sizes[dtype0]" time="0.203" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_the_load_time_check_passes_at_the_9b_sizes[dtype1]" time="0.190" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_the_kernels_run_inside_a_cuda_graph" time="0.488"><failure message="AssertionError: assert tensor(0.9612, device='cuda:0') &gt; 0.99&#10; +  where tensor(0.9612, device='cuda:0') = &lt;built-in method mean of Tensor object at 0x7a2711108640&gt;()&#10; +    where &lt;built-in method mean of Tensor object at 0x7a2711108640&gt; = tensor([[[1., 0., 1.,  ..., 1., 1., 1.],\n         [1., 1., 0.,  ..., 1., 1., 1.],\n         [1., 0., 0.,  ..., 1., 1., ... ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 0.,  ..., 1., 1., 1.]]], device='cuda:0').mean&#10;[+4 more lines; full report in element text]">def test_the_kernels_run_inside_a_cuda_graph():
+        """Captured once, replayed on new inputs in the same buffers: the
+        reference's values for those inputs."""
+        proj, scales, cos, sin, positions, slots, caches = _case(torch.bfloat16, 4)
+        weight = (torch.randn(64, 4096) * 0.05).to(torch.bfloat16).cuda()
+        x = torch.randn(4, 4096).to(torch.bfloat16).cuda()
+        dense_out = torch.zeros(4, 64, dtype=torch.bfloat16, device="cuda")
+    
+        def step():
+            query = qk_norm_rope(proj, scales, cos, sin, positions, slots, caches[2], caches[3], HEADS, 1e-6, use_triton=True)
+            dense_rows(x, weight, dense_out, use_triton=True)
+            return query, sigmoid_gate(query, proj, use_triton=True)
+    
+        step()  # compiled outside the capture
+        torch.cuda.synchronize()
+        graph = torch.cuda.CUDAGraph()
+        with torch.cuda.graph(graph):
+            query, gated = step()
+        new = _case(torch.bfloat16, 4, seed=7)
+        proj.copy_(new[0])
+        positions.copy_(new[4])
+        slots.copy_(new[5])
+        x.copy_(torch.randn(4, 4096).to(torch.bfloat16))
+        graph.replay()
+        want = qk_norm_rope_reference(proj, scales, cos, sin, positions, slots, caches[0], caches[1], HEADS, 1e-6)
+&gt;       _same_up_to_rounding(query, want, torch.bfloat16)
+
+tests/gpu/test_nano_vllm_qwen35_fuse_gpu.py:207: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+got = tensor([[[ 0.3555, -0.5938, -0.5312,  ..., -0.3613, -0.2432,  0.0505],
+         [ 0.4238,  0.6250, -0.5586,  ...,  1.2...
+         [ 0.4004,  0.4023,  0.1245,  ...,  0.4531,  1.5156, -0.5312]]],
+       device='cuda:0', dtype=torch.bfloat16)
+want = tensor([[[ 0.3555, -0.5977, -0.5312,  ..., -0.3613, -0.2432,  0.0505],
+         [ 0.4238,  0.6250, -0.5625,  ...,  1.2...
+         [ 0.4004,  0.4023,  0.1240,  ...,  0.4531,  1.5156, -0.5312]]],
+       device='cuda:0', dtype=torch.bfloat16)
+dtype = torch.bfloat16, same = 0.99
+
+    def _same_up_to_rounding(got, want, dtype, same=0.99):
+        """fp32: the sums of squares differ in order only. Half precision: both
+        round the same fp32 values at the same points, so nearly every element is
+        bit-equal and none is more than a step of its format away."""
+        assert got.dtype == want.dtype == dtype and got.shape == want.shape
+        if dtype == torch.float32:
+            torch.testing.assert_close(got, want, rtol=1e-5, atol=1e-6)
+            return
+&gt;       assert (got == want).float().mean() &gt; same
+E       AssertionError: assert tensor(0.9612, device='cuda:0') &gt; 0.99
+E        +  where tensor(0.9612, device='cuda:0') = &lt;built-in method mean of Tensor object at 0x7a2711108640&gt;()
+E        +    where &lt;built-in method mean of Tensor object at 0x7a2711108640&gt; = tensor([[[1., 0., 1.,  ..., 1., 1., 1.],\n         [1., 1., 0.,  ..., 1., 1., 1.],\n         [1., 0., 0.,  ..., 1., 1., ... ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 0.,  ..., 1., 1., 1.]]], device='cuda:0').mean
+E        +      where tensor([[[1., 0., 1.,  ..., 1., 1., 1.],\n         [1., 1., 0.,  ..., 1., 1., 1.],\n         [1., 0., 0.,  ..., 1., 1., ... ..., 1., 1., 1.],\n         [1., 1., 1.,  ..., 1., 1., 1.],\n         [1., 1., 0.,  ..., 1., 1., 1.]]], device='cuda:0') = &lt;built-in method float of Tensor object at 0x7a27111084b0&gt;()
+E        +        where &lt;built-in method float of Tensor object at 0x7a27111084b0&gt; = tensor([[[ 0....orch.bfloat16) == tensor([[[ 0....orch.bfloat16)
+E                 
+E                 Use -v to get more diff.float
+
+tests/gpu/test_nano_vllm_qwen35_fuse_gpu.py:64: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_fuse_gpu" name="test_the_kernels_reject_what_they_cannot_take" time="0.179"><failure message="AssertionError: Regex pattern did not match.&#10;  Expected regex: 'one dtype'&#10;  Actual message: 'x (4, 64), weight (4, 64) and out (4, 8) do not match'">def test_the_kernels_reject_what_they_cannot_take():
+        proj, scales, cos, sin, positions, slots, caches = _case(torch.bfloat16, 4)
+        args = (cos, sin, positions, slots, caches[2], caches[3], HEADS, 1e-6)
+        with pytest.raises(ValueError, match="proj must be"):
+            qk_norm_rope(proj[:, :-1], scales, *args, use_triton=True)
+        with pytest.raises(ValueError, match="scales must be"):
+            qk_norm_rope(proj, scales.to(torch.bfloat16), *args, use_triton=True)
+        with pytest.raises(ValueError, match="tables of proj's dtype"):
+            qk_norm_rope(proj, scales, cos.float(), sin.float(), *args[2:], use_triton=True)
+        with pytest.raises(ValueError, match="int64"):
+            qk_norm_rope(proj, scales, cos, sin, positions.int(), *args[3:], use_triton=True)
+        with pytest.raises(ValueError, match="KV caches"):
+            qk_norm_rope(proj, scales, cos, sin, positions, slots, caches[2].float(), caches[3], HEADS, 1e-6, use_triton=True)
+        attn = torch.zeros(4, HEADS, HEAD_DIM, dtype=torch.bfloat16, device="cuda")
+        with pytest.raises(ValueError, match="one row per row"):
+            sigmoid_gate(attn[:3], proj, use_triton=True)
+&gt;       with pytest.raises(ValueError, match="one dtype"):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'one dtype'
+E         Actual message: 'x (4, 64), weight (4, 64) and out (4, 8) do not match'
+
+tests/gpu/test_nano_vllm_qwen35_fuse_gpu.py:231: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_static_forward_on_cuda_matches_cpu" time="2.917" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_paged_path_matches_the_static_path[torch-torch-torch]" time="0.305" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_paged_path_matches_the_static_path[torch-torch-triton]" time="0.605" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_paged_path_matches_the_static_path[triton-torch-torch]" time="5.996" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_paged_path_matches_the_static_path[torch-triton-torch]" time="0.299" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_paged_path_matches_the_static_path[triton-triton-triton]" time="0.260" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_paged_path_matches_the_static_path[triton-cuda-triton]" time="0.258" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_paged_path_with_only_the_norm_kernels[float32]" time="0.345" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_paged_path_with_only_the_norm_kernels[bfloat16]" time="3.478" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_paged_path_with_only_the_attention_kernels[float32]" time="0.575" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_paged_path_with_only_the_attention_kernels[bfloat16]" time="0.594" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_a_model_without_checked_small_kernels_keeps_the_reference" time="0.271"><failure message="AssertionError: assert frozenset() == frozenset({'attention'})&#10;  &#10;  Extra items in the right set:&#10;  'attention'&#10;  Use -v to get more diff">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_gpu0/toy')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7a2708c16ab0&gt;
+
+    def test_a_model_without_checked_small_kernels_keeps_the_reference(checkpoint, monkeypatch):
+        """A load whose check of the small kernels fails leaves ``fused`` empty:
+        the paged path asks for none of them whatever ``fuse_backend`` says."""
+        monkeypatch.setattr(qwen35, "verified_fusions", lambda *args, **kwargs: frozenset())
+        model = NanoQwen35ForCausalLM.from_pretrained(checkpoint, device="cuda", dtype="float32")
+        assert model.fuse_backend == "triton" and model.fused == frozenset()
+        calls = []
+        monkeypatch.setattr(qwen35, "qk_norm_rope", lambda *args, **kwargs: calls.append(1))
+        monkeypatch.setattr(qwen35, "sigmoid_gate", lambda *args, **kwargs: calls.append(1))
+        model.gdn_backend = model.gdn_prefill_backend = model.norm_backend = "torch"
+        _, got = _paged_logits(model)
+&gt;       _, expected = _paged_logits(_load(checkpoint))
+                                    ^^^^^^^^^^^^^^^^^
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:229: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_gpu0/toy')
+device = 'cuda', dtype = 'float32', attention_backend = 'torch'
+linear_backend = 'torch', gdn_backend = 'torch', norm_backend = None
+fuse_backend = 'torch'
+
+    def _load(
+        path, device="cuda", dtype="float32", attention_backend="torch", linear_backend="torch", gdn_backend="torch",
+        norm_backend=None, fuse_backend="torch",
+    ):
+        """The reference operations unless a backend says otherwise (a model the
+        engine loads takes this line's kernels by default). ``gdn_backend`` is
+        for the decode and the prefill kernels alike; ``norm_backend`` follows it
+        when not given; ``fuse_backend`` is the attention layers' small kernels."""
+        model = NanoQwen35ForCausalLM.from_pretrained(
+            path, device=device, dtype=dtype, attention_backend=attention_backend, linear_backend=linear_backend
+        )
+        assert model.gdn_warps == (4 if device == "cuda" else None)  # the build that passed the check at load
+        assert (model.gdn_prefill_build is not None) == (device == "cuda")
+&gt;       assert model.fused == (frozenset({"attention"}) if device == "cuda" else frozenset())
+E       AssertionError: assert frozenset() == frozenset({'attention'})
+E         
+E         Extra items in the right set:
+E         'attention'
+E         Use -v to get more diff
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:91: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_bf16_tracks_fp32[torch]" time="2.724" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_bf16_tracks_fp32[triton]" time="0.310" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_prefill_sequences_together_match_one_at_a_time[float32]" time="0.548" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_prefill_sequences_together_match_one_at_a_time[bfloat16]" time="0.434" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[1-4-backends0]" time="77.070" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[1-4-backends1]" time="0.495" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[1-4-backends2]" time="0.483" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[1-4-backends3]" time="0.484" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[1-4-backends4]" time="0.466" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[1-4-backends5]" time="0.590" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[3-4-backends0]" time="0.635" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[3-4-backends1]" time="0.493" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[3-4-backends2]" time="0.476" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[3-4-backends3]" time="0.474" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[3-4-backends4]" time="0.465" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[3-4-backends5]" time="0.614" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[4-4-backends0]" time="0.634" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[4-4-backends1]" time="0.519" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[4-4-backends2]" time="0.499" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[4-4-backends3]" time="0.487" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[4-4-backends4]" time="0.473" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[4-4-backends5]" time="0.621" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[3-2-backends0]" time="0.720" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[3-2-backends1]" time="0.546" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[3-2-backends2]" time="1.265" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[3-2-backends3]" time="0.534" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[3-2-backends4]" time="0.505" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[3-2-backends5]" time="0.723" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_engine_on_cuda_generates_the_static_paths_tokens[False-False]" time="2.049" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_engine_on_cuda_generates_the_static_paths_tokens[False-True]" time="0.797" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_engine_on_cuda_generates_the_static_paths_tokens[True-False]" time="0.924" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_engine_on_cuda_generates_the_static_paths_tokens[True-True]" time="0.782" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_kv_cache_sizing_takes_the_decode_graphs_pool_out_of_the_budget" time="0.350" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_the_decode_kernel_leaves_the_states_copies_to_the_kv_cache" time="2.287" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_kv_cache_sizing_measures_a_prefill_step_of_many_sequences" time="0.260" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_kv_cache_sizing_takes_the_state_pool_out_of_the_budget" time="0.283" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_gdn_decode_kernel_matches_the_reference[1-0]" time="1.375" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_gdn_decode_kernel_matches_the_reference[5-3]" time="0.236" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_gdn_decode_kernel_matches_the_reference[64-0]" time="0.561" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_gdn_decode_kernel_in_bf16_is_as_close_to_fp32_as_the_reference[2]" time="1.510" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_gdn_decode_kernel_in_bf16_is_as_close_to_fp32_as_the_reference[64]" time="0.611" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_the_load_time_check_takes_four_warps_at_the_9b_sizes[dtype0]" time="0.225" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_the_load_time_check_takes_four_warps_at_the_9b_sizes[dtype1]" time="0.216" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_the_load_time_check_rejects_the_builds_found_wrong[8]" time="1.567" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_the_load_time_check_rejects_the_builds_found_wrong[16]" time="1.331" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_a_model_without_a_checked_build_keeps_the_reference" time="0.288" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_gdn_prefill_kernels_match_the_reference" time="1.660" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_gdn_prefill_kernels_in_bf16_stay_near_the_reference" time="1.639" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_the_load_time_check_takes_a_prefill_build_at_the_9b_sizes[dtype0]" time="0.177" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_the_load_time_check_takes_a_prefill_build_at_the_9b_sizes[dtype1]" time="0.179" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_prefill_kernels_in_the_model_match_the_reference_path[float32]" time="0.355" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_prefill_kernels_in_the_model_match_the_reference_path[bfloat16]" time="1.538" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_a_model_without_a_checked_prefill_build_keeps_the_reference" time="0.287" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_gdn_prefill_kernels_reject_what_they_cannot_take" time="0.191" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_gdn_decode_kernel_rejects_what_it_cannot_take" time="0.201" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_scaled_rms_norm_kernels_match_the_reference[1-4096-dtype0]" time="0.556" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_scaled_rms_norm_kernels_match_the_reference[1-4096-dtype1]" time="0.561" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_scaled_rms_norm_kernels_match_the_reference[64-4096-dtype0]" time="0.195" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_scaled_rms_norm_kernels_match_the_reference[64-4096-dtype1]" time="0.198" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_scaled_rms_norm_kernels_match_the_reference[2048-4096-dtype0]" time="0.428" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_scaled_rms_norm_kernels_match_the_reference[2048-4096-dtype1]" time="0.418" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_scaled_rms_norm_kernels_match_the_reference[5-256-dtype0]" time="0.335" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_scaled_rms_norm_kernels_match_the_reference[5-256-dtype1]" time="0.344" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_scaled_rms_norm_kernels_match_the_reference[3-100-dtype0]" time="0.453" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_scaled_rms_norm_kernels_match_the_reference[3-100-dtype1]" time="0.448" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_scaled_rms_norm_of_heads_inside_a_projection[1-dtype0]" time="0.440" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_scaled_rms_norm_of_heads_inside_a_projection[1-dtype1]" time="0.439" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_scaled_rms_norm_of_heads_inside_a_projection[64-dtype0]" time="0.187" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_scaled_rms_norm_of_heads_inside_a_projection[64-dtype1]" time="0.193" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_scaled_rms_norm_of_heads_inside_a_projection[300-dtype0]" time="0.211" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_scaled_rms_norm_of_heads_inside_a_projection[300-dtype1]" time="0.207" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_scaled_rms_norm_kernels_reject_what_they_cannot_take" time="0.187" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_the_kernel_matches_pytorch_at_the_9b_shapes[12288-4096-64]" time="80.305" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_the_kernel_matches_pytorch_at_the_9b_shapes[10240-4096-0]" time="0.816" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_the_kernel_matches_pytorch_at_the_9b_shapes[4096-4096-0]" time="0.451" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_the_kernel_matches_pytorch_at_the_9b_shapes[24576-4096-0]" time="1.620" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_the_kernel_matches_pytorch_at_the_9b_shapes[4096-12288-0]" time="0.989" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_every_built_tile_and_grid_matches[1]" time="0.206" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_every_built_tile_and_grid_matches[20]" time="0.208" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_every_built_tile_and_grid_matches[40]" time="0.202" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_every_built_tile_and_grid_matches[64]" time="0.203" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_every_built_tile_and_grid_matches[100]" time="0.205" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_every_built_tile_and_grid_matches[300]" time="0.201" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_the_dequantize_kernel_gives_pytorchs_bits" time="1.588" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_dense_rows_follow_the_quantized_columns" time="0.186" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_the_kernel_writes_only_its_columns_of_a_wider_row" time="0.183" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_repeat_calls_give_the_same_bits_and_leave_the_counters_zeroed" time="0.413" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_a_rows_output_does_not_depend_on_the_rows_beside_it" time="0.414" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_what_a_launch_does_not_take_goes_through_the_dequantized_weight" time="0.189" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_the_extension_checks_its_arguments" time="0.186" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_dense_rows_through_their_kernel_leave_the_quantized_columns_alone[1]" time="0.883" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_dense_rows_through_their_kernel_leave_the_quantized_columns_alone[16]" time="0.874" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_dense_rows_through_their_kernel_leave_the_quantized_columns_alone[64]" time="0.878" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_dense_rows_through_their_kernel_leave_the_quantized_columns_alone[128]" time="0.875" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_dense_rows_through_their_kernel_leave_the_quantized_columns_alone[129]" time="0.875" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_a_packed_checkpoint_on_cuda_goes_through_the_kernel" time="0.593" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_a_packed_checkpoint_in_fp32_dequantizes" time="0.239" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_decode_graphs_replay_the_kernel[1-4]" time="0.724" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_decode_graphs_replay_the_kernel[3-4]" time="0.472" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_decode_graphs_replay_the_kernel[4-4]" time="0.470" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_the_engine_serves_a_packed_checkpoint_on_cuda[False]" time="0.544" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_w4_gpu" name="test_the_engine_serves_a_packed_checkpoint_on_cuda[True]" time="0.372" /><testcase classname="tests.unit.test_nano_vllm_qwen35_fuse" name="test_qk_norm_rope_reference_is_the_layers_operations[dtype0]" time="0.004" /><testcase classname="tests.unit.test_nano_vllm_qwen35_fuse" name="test_qk_norm_rope_reference_is_the_layers_operations[dtype1]" time="0.003" /><testcase classname="tests.unit.test_nano_vllm_qwen35_fuse" name="test_sigmoid_gate_reference_is_the_layers_operations[dtype0]" time="0.019"><failure message="assert False&#10;[+3 more lines; full report in element text]">dtype = torch.float32
+
+    @pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+    def test_sigmoid_gate_reference_is_the_layers_operations(dtype):
+        proj, *_ = _attention_case(dtype, extra=3)
+        attn = torch.randn(5, HEADS, HEAD_DIM, generator=torch.Generator().manual_seed(1)).to(dtype)
+        gate = proj[:, : 2 * HEADS * HEAD_DIM].reshape(5, HEADS, 2 * HEAD_DIM).chunk(2, dim=-1)[1]
+        expected = attn.reshape(5, -1) * torch.sigmoid(gate.reshape(5, -1))
+&gt;       assert torch.equal(sigmoid_gate_reference(attn, proj), expected)
+E       assert False
+E        +  where False = &lt;built-in method equal of type object at 0x7a277dff2640&gt;(tensor([[-9.5595e-02, -2.4421e-02, -4.9470e-01, -1.3362e+00, -7.6940e-02,\n         -2.6006e-02, -3.2886e-01, -1.5705e+...-02,  2.9417e-03,  5.4802e-01, -1.4236e-01,  2.3086e-02,\n          4.3858e-01, -1.6169e+00, -8.8324e-01, -8.3006e-01]]), tensor([[-9.5595e-02, -2.4421e-02, -4.9470e-01, -1.3362e+00, -7.6940e-02,\n         -2.6006e-02, -3.2886e-01, -1.5705e+...-02,  2.9417e-03,  5.4802e-01, -1.4236e-01,  2.3086e-02,\n          4.3858e-01, -1.6169e+00, -8.8324e-01, -8.3006e-01]]))
+E        +    where &lt;built-in method equal of type object at 0x7a277dff2640&gt; = torch.equal
+E        +    and   tensor([[-9.5595e-02, -2.4421e-02, -4.9470e-01, -1.3362e+00, -7.6940e-02,\n         -2.6006e-02, -3.2886e-01, -1.5705e+...-02,  2.9417e-03,  5.4802e-01, -1.4236e-01,  2.3086e-02,\n          4.3858e-01, -1.6169e+00, -8.8324e-01, -8.3006e-01]]) = sigmoid_gate_reference(tensor([[[-1.5256e+00, -7.5023e-01, -6.5398e-01, -1.6095e+00, -1.0017e-01,\n          -6.0919e-01, -9.7977e-01, -1.6091...e-01,  7.9927e-01,\n          -2.6190e-01,  1.5133e-01,  1.1982e+00, -2.2833e+00, -1.0130e+00,\n          -8.8789e-01]]]), tensor([[-2.2517e+00, -2.3047e+00, -5.0116e-01, -8.6776e-01,  1.6974e+00,\n          1.3840e+00, -6.3203e-01, -4.2304e+...+00,  2.4793e+00, -1.4455e+00,  4.2442e+00,\n          9.9929e-02,  9.0426e-01,  1.6291e+00, -2.7884e-01, -7.3534e-01]]))
+
+tests/unit/test_nano_vllm_qwen35_fuse.py:91: AssertionError</failure></testcase><testcase classname="tests.unit.test_nano_vllm_qwen35_fuse" name="test_sigmoid_gate_reference_is_the_layers_operations[dtype1]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_fuse" name="test_the_attention_kernels_check_their_arguments_before_launching" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_fuse" name="test_dense_rows_fill_their_columns_of_a_wider_output" time="0.004" /><testcase classname="tests.unit.test_nano_vllm_qwen35_fuse" name="test_the_kernels_take_few_rows_only" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_qwen35_fuse" name="test_attention_layers_reach_the_kernels_through_their_interface" time="0.076"><failure message="assert False&#10;[+2 more lines; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_attention_layers_reach_th0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7a26be059850&gt;
+
+    def test_attention_layers_reach_the_kernels_through_their_interface(tmp_path, monkeypatch):
+        """With ``fuse_backend`` "triton" and the attention kernels among the
+        checked ones, an attention layer is its projection, one call for the
+        queries and the cache write, the attention, one call for the gate and the
+        output projection: no per-head norm and no table lookup of its own. The
+        logits and the KV cache are the reference path's bit for bit (no CUDA
+        here: the calls compute the reference)."""
+        write_toy_checkpoint(tmp_path / "toy")
+        model = _load(tmp_path / "toy")
+        assert model.fuse_backend == "triton" and model.fused == frozenset()
+        assert _load(tmp_path / "toy", use_triton=False).fuse_backend == "torch"
+        config = model.config
+        expected, expected_cache = _steps(model)
+    
+        calls = []
+    
+        def recording_inputs(proj, scales, cos, sin, positions, slots, key_cache, value_cache, num_heads, eps, use_triton=False):
+            calls.append(("inputs", proj.shape[0], tuple(scales.shape), cos.shape[0], use_triton))
+            assert positions.shape == slots.shape == (proj.shape[0],)
+            return qk_norm_rope(proj, scales, cos, sin, positions, slots, key_cache, value_cache, num_heads, eps, use_triton)
+    
+        def recording_gate(attn, proj, use_triton=False):
+            calls.append(("gate", tuple(attn.shape), use_triton))
+            return sigmoid_gate(attn, proj, use_triton)
+    
+        def recording_norm(x, scale, eps, use_triton=False):
+            calls.append(("norm", tuple(x.shape)))
+            return original_norm(x, scale, eps, use_triton)
+    
+        original_norm = qwen35.scaled_rms_norm
+        monkeypatch.setattr(qwen35, "qk_norm_rope", recording_inputs)
+        monkeypatch.setattr(qwen35, "sigmoid_gate", recording_gate)
+        monkeypatch.setattr(qwen35, "scaled_rms_norm", recording_norm)
+    
+        model.fused = frozenset({"attention"})
+        logits, cache = _steps(model)
+&gt;       assert torch.equal(logits, expected)
+E       assert False
+E        +  where False = &lt;built-in method equal of type object at 0x7a277dff2640&gt;(tensor([[-1.3764,  1.1390,  1.9016,  ...,  1.5709, -1.2342,  0.6531],\n        [ 0.0472, -0.5948,  0.4113,  ..., -1.055...3368, -2.4883,  ..., -0.1778,  0.3405,  0.8416],\n        [-0.5759, -3.2266, -0.3770,  ...,  0.6179, -1.9240,  0.3102]]), tensor([[-1.3764,  1.1390,  1.9016,  ...,  1.5709, -1.2342,  0.6531],\n        [ 0.0472, -0.5948,  0.4113,  ..., -1.055...3368, -2.4883,  ..., -0.1778,  0.3405,  0.8416],\n        [-0.5759, -3.2266, -0.3770,  ...,  0.6179, -1.9240,  0.3102]]))
+E        +    where &lt;built-in method equal of type object at 0x7a277dff2640&gt; = torch.equal
+
+tests/unit/test_nano_vllm_qwen35_fuse.py:206: AssertionError</failure></testcase><testcase classname="tests.unit.test_nano_vllm_qwen35_fuse" name="test_dense_rows_of_a_packed_projection_ask_for_the_kernel" time="0.264" /><testcase classname="tests.unit.test_nano_vllm_qwen35_fuse" name="test_the_small_kernels_are_checked_against_their_references[dtype0]" time="0.020" /><testcase classname="tests.unit.test_nano_vllm_qwen35_fuse" name="test_the_small_kernels_are_checked_against_their_references[dtype1]" time="0.020" /><testcase classname="tests.unit.test_nano_vllm_qwen35_fuse" name="test_a_step_of_decode_rows_skips_the_lookups_it_does_not_need" time="0.034" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_chunked_delta_rule_equals_the_token_by_token_rule[1]" time="0.004" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_chunked_delta_rule_equals_the_token_by_token_rule[5]" time="0.004" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_chunked_delta_rule_equals_the_token_by_token_rule[64]" time="0.010" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_chunked_delta_rule_equals_the_token_by_token_rule[65]" time="0.010" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_chunked_delta_rule_equals_the_token_by_token_rule[150]" time="0.019" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_padding_tokens_leave_the_state_and_the_other_outputs_alone[64]" time="0.004" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_padding_tokens_leave_the_state_and_the_other_outputs_alone[7]" time="0.004" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_delta_rule_step_writes_the_value_at_the_key" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_config_reads_the_nested_text_config" time="0.006" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_config_fills_layer_types_from_the_interval" time="0.007" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_other_model_types_are_not_qwen35" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_loader_keeps_the_decoder_and_skips_vision_and_mtp" time="0.007" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_both_checkpoint_layouts_load_the_same_model" time="0.029" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_checkpoints_the_loader_cannot_read_are_rejected" time="0.013" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_missing_tensors_are_reported" time="0.003" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_projections_are_stacked_at_load" time="0.008" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_static_decode_continues_the_prefill" time="0.109" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_static_prefill_in_pieces_equals_one_pass" time="0.047" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_static_cache_is_cleared_by_a_new_prompt" time="0.031" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_paged_prefill_and_decode_equal_the_static_path" time="0.068" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_paged_chunked_prefill_equals_one_pass" time="0.036" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_mixed_batch_decodes_and_prefills_in_one_forward" time="0.064" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_groups_pad_within_their_limit" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_groups_cover_every_token_once_within_the_limit[0]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_groups_cover_every_token_once_within_the_limit[1]" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_groups_cover_every_token_once_within_the_limit[2]" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_groups_cover_every_token_once_within_the_limit[3]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_groups_cover_every_token_once_within_the_limit[4]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_groups_cover_every_token_once_within_the_limit[5]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_groups_cover_every_token_once_within_the_limit[6]" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_groups_cover_every_token_once_within_the_limit[7]" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_groups_cover_every_token_once_within_the_limit[8]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_groups_cover_every_token_once_within_the_limit[9]" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_groups_cover_every_token_once_within_the_limit[10]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_groups_cover_every_token_once_within_the_limit[11]" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_groups_cover_every_token_once_within_the_limit[12]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_groups_cover_every_token_once_within_the_limit[13]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_groups_cover_every_token_once_within_the_limit[14]" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_groups_cover_every_token_once_within_the_limit[15]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_groups_cover_every_token_once_within_the_limit[16]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_groups_cover_every_token_once_within_the_limit[17]" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_groups_cover_every_token_once_within_the_limit[18]" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_groups_cover_every_token_once_within_the_limit[19]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_sequences_of_a_batch_go_through_the_chunked_rule_together" time="0.188" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_a_reused_state_slot_starts_from_no_state" time="0.066" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_the_decode_kernel_is_the_default_and_the_cpu_keeps_the_reference" time="0.084" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_decode_rows_reach_the_kernel_through_its_interface" time="0.073" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_kernel_builds_are_checked_against_the_reference[dtype0]" time="0.040" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_kernel_builds_are_checked_against_the_reference[dtype1]" time="0.040" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_rows_name_each_tokens_sequence" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_rows_reach_the_kernels_through_their_interface[False]" time="0.164" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_rows_reach_the_kernels_through_their_interface[True]" time="0.163" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_builds_are_checked_against_the_reference[dtype0]" time="0.195" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_builds_are_checked_against_the_reference[dtype1]" time="0.209" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_prefill_kernels_check_their_arguments_before_launching" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_scaled_rms_norm_reference_is_the_models_norm[dtype0]" time="0.003" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_scaled_rms_norm_reference_is_the_models_norm[dtype1]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_the_paged_path_norms_through_the_kernels_interface" time="0.031" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_decode_kernel_checks_its_arguments_before_launching" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_forward_batch_returns_logits_for_the_last_token_of_each_sequence" time="0.029" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_batches_without_state_slots_use_row_order" time="0.021" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_hybrid_cache_holds_kv_for_attention_layers_and_states_for_the_rest" time="0.008" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_speculative_verify_rows_are_refused" time="0.008" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_static_forward_matches_transformers[overrides0]" time="0.135" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_static_forward_matches_transformers[overrides1]" time="0.066" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_static_forward_matches_transformers[overrides2]" time="0.051" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_static_forward_matches_transformers[overrides3]" time="0.051" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_static_decode_matches_transformers_with_its_cache[overrides0]" time="0.122" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_static_decode_matches_transformers_with_its_cache[overrides1]" time="0.160" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_paged_forward_matches_transformers[overrides0]" time="0.136" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_paged_forward_matches_transformers[overrides1]" time="0.197" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_paged_forward_matches_transformers[overrides2]" time="0.144" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_paged_forward_matches_transformers[overrides3]" time="0.149" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_greedy_generation_matches_transformers" time="0.483" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_load_model_picks_the_class_from_the_checkpoint" time="0.010" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_engine_gives_the_model_a_state_pool_and_no_prefix_cache" time="0.004" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_speculative_decoding_is_refused" time="0.004" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_kv_sizing_on_cpu_is_the_default" time="0.004" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_engine_tokens_are_the_static_paths[mixed-False]" time="0.487" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_engine_tokens_are_the_static_paths[mixed-True]" time="0.479" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_engine_tokens_are_the_static_paths[prefill_first-False]" time="0.428" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_engine_tokens_are_the_static_paths[prefill_first-True]" time="0.408" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_more_requests_than_state_slots_wait_for_one[False]" time="0.215" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_more_requests_than_state_slots_wait_for_one[True]" time="0.221" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_preempted_sequences_recompute_their_state[mixed-False]" time="0.362" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_preempted_sequences_recompute_their_state[mixed-True]" time="0.354" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_preempted_sequences_recompute_their_state[prefill_first-False]" time="0.376" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_preempted_sequences_recompute_their_state[prefill_first-True]" time="0.370" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_decode_graphs_give_the_static_paths_tokens[4-False]" time="0.543" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_decode_graphs_give_the_static_paths_tokens[4-True]" time="0.526" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_decode_graphs_give_the_static_paths_tokens[2-False]" time="0.525" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_decode_graphs_give_the_static_paths_tokens[2-True]" time="0.522" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_decode_graphs_of_an_attention_only_model_have_no_state_row" time="0.189" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_abort_releases_the_state_slot" time="0.018" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_state_pool_assigns_and_reuses_slots" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_state_pool_refuses_a_prefix_cache" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_qwen35_server" name="test_default_chat_prompt_is_the_legacy_one" time="0.117" /><testcase classname="tests.unit.test_nano_vllm_qwen35_server" name="test_auto_uses_the_tokenizers_template_without_its_bos" time="0.004" /><testcase classname="tests.unit.test_nano_vllm_qwen35_server" name="test_auto_passes_enable_thinking" time="0.003" /><testcase classname="tests.unit.test_nano_vllm_qwen35_server" name="test_auto_without_a_template_falls_back_to_legacy" time="0.007" /><testcase classname="tests.unit.test_nano_vllm_qwen35_server" name="test_chat_template_is_validated_and_read_from_the_environment" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_qwen35_w4" name="test_a_packed_word_holds_eight_inputs_low_nibble_first" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_qwen35_w4" name="test_packing_is_compressed_tensors_own" time="3.481" /><testcase classname="tests.unit.test_nano_vllm_qwen35_w4" name="test_unpacking_checks_what_it_is_given" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_w4" name="test_the_layout_round_trips_codes_scales_and_dense_rows" time="0.005" /><testcase classname="tests.unit.test_nano_vllm_qwen35_w4" name="test_dequantizing_rounds_once_to_the_scales_dtype" time="0.003" /><testcase classname="tests.unit.test_nano_vllm_qwen35_w4" name="test_rounding_to_nearest_stays_within_a_scale" time="0.003" /><testcase classname="tests.unit.test_nano_vllm_qwen35_w4" name="test_the_layout_refuses_what_the_kernel_cannot_take" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_w4" name="test_linear_on_the_cpu_multiplies_by_the_dequantized_weight" time="0.006" /><testcase classname="tests.unit.test_nano_vllm_qwen35_w4" name="test_auto_takes_the_tiled_kernels_rule[1-12288-4096-tile0]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_w4" name="test_auto_takes_the_tiled_kernels_rule[32-4096-12288-tile1]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_w4" name="test_auto_takes_the_tiled_kernels_rule[33-24576-4096-tile2]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_w4" name="test_auto_takes_the_tiled_kernels_rule[64-4096-4096-tile3]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_w4" name="test_auto_takes_the_tiled_kernels_rule[64-10240-4096-tile4]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_w4" name="test_auto_takes_the_tiled_kernels_rule[128-12288-4096-tile5]" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_qwen35_w4" name="test_auto_takes_the_tiled_kernels_rule[192-12288-4096-tile6]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_w4" name="test_auto_takes_the_tiled_kernels_rule[512-4096-4096-tile7]" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_qwen35_w4" name="test_auto_takes_the_tiled_kernels_rule[16-256-384-tile8]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_w4" name="test_launch_settings_can_be_forced_and_are_checked" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_qwen35_w4" name="test_a_packed_checkpoint_loads_as_4_bit_weights" time="0.047" /><testcase classname="tests.unit.test_nano_vllm_qwen35_w4" name="test_packed_and_full_precision_weights_give_the_same_logits" time="0.153" /><testcase classname="tests.unit.test_nano_vllm_qwen35_w4" name="test_the_engine_serves_a_packed_checkpoint" time="0.264" /><testcase classname="tests.unit.test_nano_vllm_qwen35_w4" name="test_the_quantization_config_decides_what_loads" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_w4" name="test_a_linears_tensors_are_grouped_under_its_weight" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_w4" name="test_shapes_and_orders_the_layout_cannot_hold_are_refused" time="0.022" /></testsuite></testsuites>

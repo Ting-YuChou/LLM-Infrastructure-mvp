@@ -1,0 +1,6 @@
+INFO:src.serving.nano_vllm.core:nano-vLLM state pool: 64 slots, 3.12 GiB; 199 state checkpoints, 9.55 GiB; a decode step's peak 0.03 GiB (kept by the decode graphs)
+INFO:src.serving.nano_vllm.core:nano-vLLM KV cache: 11175 blocks (178800 tokens, 9.55 GiB); 10.47 GiB already on the GPU of 39.49 GiB (PyTorch reserved 9.94, allocated 9.88), activation peak 1.17 GiB for 1536 tokens (allocated before: 9.87 GiB)
+INFO:src.serving.nano_vllm.model_runner:nano-vLLM compiled the eager step's kernels for 0-64 decode rows in 8.9 s
+INFO:src.serving.nano_vllm.model_runner:nano-vLLM compiled the speculative step's kernels for 1-64 verify rows of [2, 3, 4, 6, 10, 16] tokens in 88.6 s
+INFO:src.serving.nano_vllm.model_runner:nano-vLLM captured decode CUDA graphs for batch sizes [1, 2, 4, 8, 16, 24, 32, 48, 64] in 4.5 s
+INFO:src.serving.nano_vllm.model_runner:nano-vLLM captured speculative-cycle CUDA graphs for [1, 2, 4, 8, 16, 24, 32, 48, 64] sequences, verify rows of [2, 3, 4, 6, 10, 16] tokens, in 49.1 s

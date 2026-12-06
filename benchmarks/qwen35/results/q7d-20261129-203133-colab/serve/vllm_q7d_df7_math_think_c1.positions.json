@@ -1,0 +1,138 @@
+{
+ "label": "vllm_q7d_df7_math_think_c1",
+ "requests": 4,
+ "output_tokens": 60678,
+ "output_len_min": 11526,
+ "output_len_max": 16384,
+ "tokens_per_chunk": 6.274,
+ "positions": "estimated",
+ "window": 1024,
+ "buckets": [
+  {
+   "from": 0,
+   "to": 2048,
+   "tokens": 8203,
+   "ms_per_token": 1.889,
+   "chunk_ms_p50": 11.798,
+   "chunk_ms_p90": 12.213,
+   "chunk_ms_p99": 12.554
+  },
+  {
+   "from": 2048,
+   "to": 4096,
+   "tokens": 8185,
+   "ms_per_token": 2.044,
+   "chunk_ms_p50": 12.742,
+   "chunk_ms_p90": 13.19,
+   "chunk_ms_p99": 13.498
+  },
+  {
+   "from": 4096,
+   "to": 8192,
+   "tokens": 16388,
+   "ms_per_token": 2.248,
+   "chunk_ms_p50": 14.024,
+   "chunk_ms_p90": 14.671,
+   "chunk_ms_p99": 15.043
+  },
+  {
+   "from": 8192,
+   "to": 16384,
+   "tokens": 27898,
+   "ms_per_token": 2.592,
+   "chunk_ms_p50": 16.217,
+   "chunk_ms_p90": 17.745,
+   "chunk_ms_p99": 18.165
+  }
+ ],
+ "per_request": [
+  {
+   "output_len": 11526,
+   "chunks": 1949,
+   "per_chunk": 5.913,
+   "ms_per_token_by_window": [
+    1.97,
+    2.051,
+    2.136,
+    2.218,
+    2.294,
+    2.36,
+    2.424,
+    2.49,
+    2.562,
+    2.629,
+    2.693,
+    2.739
+   ]
+  },
+  {
+   "output_len": 16384,
+   "chunks": 2867,
+   "per_chunk": 5.714,
+   "ms_per_token_by_window": [
+    2.019,
+    2.095,
+    2.169,
+    2.248,
+    2.327,
+    2.408,
+    2.481,
+    2.548,
+    2.617,
+    2.709,
+    2.793,
+    2.862,
+    2.932,
+    3.0,
+    3.062,
+    3.136
+   ]
+  },
+  {
+   "output_len": 16384,
+   "chunks": 2471,
+   "per_chunk": 6.63,
+   "ms_per_token_by_window": [
+    1.73,
+    1.809,
+    1.881,
+    1.963,
+    2.033,
+    2.089,
+    2.149,
+    2.212,
+    2.276,
+    2.338,
+    2.395,
+    2.459,
+    2.514,
+    2.578,
+    2.645,
+    2.703
+   ]
+  },
+  {
+   "output_len": 16384,
+   "chunks": 2396,
+   "per_chunk": 6.838,
+   "ms_per_token_by_window": [
+    1.679,
+    1.76,
+    1.835,
+    1.902,
+    1.965,
+    2.014,
+    2.064,
+    2.111,
+    2.157,
+    2.211,
+    2.278,
+    2.347,
+    2.413,
+    2.481,
+    2.548,
+    2.616
+   ]
+  }
+ ]
+}

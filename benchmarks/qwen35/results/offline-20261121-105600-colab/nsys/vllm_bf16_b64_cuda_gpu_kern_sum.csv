@@ -1,0 +1,40 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+30.6,419265498,2112,198515.9,157697.0,153089,1520780,231765.9,ampere_bf16_s16816gemm_bf16_256x64_ldg8_f2f_stages_64x3_tn
+21.7,298365406,1536,194248.3,194370.0,189409,199713,2029.7,fused_recurrent_gated_delta_rule_packed_decode_kernel
+12.4,169577440,2048,82801.5,82753.0,81152,85217,646.4,ampere_s16816gemm_bf16_128x64_ldg8_stages_64x4_tn
+12.1,165753012,2048,80934.1,83969.0,68897,88065,6046.0,ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_64x4_tn
+8.3,113704216,512,222078.5,221281.5,217090,233666,3295.9,"void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<(int)256, (int)64, (int)64, (int)4, (bool)0, (bool)0, cutlass::bfloat16_t, Flash_kernel_traits<(int)256, (int)64, (int)64, (int)4, cutlass::bfloat16_t>>, (bool)0, (bool)0, (bool)0, (bool)0, (bool)1, (bool)0, (bool)0, (bool)0>(flash::Flash_fwd_params)"
+5.9,81597093,2048,39842.3,42401.0,29664,45473,5396.3,ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x6_tn
+2.1,28991108,3584,8089.0,4576.0,3968,25376,4458.3,"void cublasLt::splitKreduce_kernel<(int)32, (int)16, int, float, __nv_bfloat16, float, __nv_bfloat16, (bool)0, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, (bool)1, (bool)0, (bool)0, (bool)0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T10 *, T9 *, T5 *, const T6 *, const T6 *, const T11 *, const T4 *, T11 *, void *, long, T6 *, int *, T6 *, T6 *, const T6 *, const T6 *, const T6 *, const T6 *, const T6 *)"
+1.5,20945567,1536,13636.4,13408.0,8704,18144,1487.7,void cutlass::Kernel2<cutlass_80_wmma_tensorop_s161616gemm_bf16_32x32_128x1_tn_align8>(T1::Params)
+1.4,19149661,4096,4675.2,4609.0,4352,5216,198.5,kernel_cutlass_kernel_flashinfernormkernelsfused_add_rmsnormFusedAddRMSNormKernel_object_at__tensorptrbf16gmemalign128oi64409640961_tensorptrbf16gmemalign128oi64409640961_tensorptrbf16gme_0
+0.9,11798549,1536,7681.3,7584.0,7169,9184,298.3,_causal_conv1d_update_kernel
+0.8,11572387,2048,5650.6,5632.0,5536,5952,57.1,"void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &vllm::silu_kernel<c10::BFloat16>, &vllm::packed_silu_kernel<__nv_bfloat162>, (bool)1, (bool)1, (bool)0, (bool)0>(T1 *, const T1 *, int, float, float, float)"
+0.5,6665096,1536,4339.3,4320.0,4128,5952,112.4,_fused_gdn_gated_rms_norm_kernel
+0.3,4609688,1024,4501.6,4528.0,3776,5344,577.1,"void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 12)]::operator ()() const::[lambda(c10::BFloat16) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)"
+0.2,3156278,64,49316.8,49344.5,47872,52224,822.9,_gumbel_sample_kernel
+0.2,2466932,64,38545.8,38544.5,38496,38593,28.5,postprocess_mamba_fused_kernel
+0.2,2464885,64,38513.8,38528.0,38432,38624,37.8,precopy_mamba_align_fused_kernel
+0.2,2451256,512,4787.6,4768.0,4672,5056,79.9,_fused_qk_rmsnorm_rope_gate_kernel
+0.1,1665643,512,3253.2,3232.0,3072,3712,91.3,"void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(const T1 *, const T1 *, T2 *, T2 *, const long *, long, long, long, long, long, int, int, int, const float *, const float *, int)"
+0.1,1450237,512,2832.5,2816.0,2720,3040,59.5,_fused_sigmoid_gate_mul_kernel
+0.1,1147742,512,2241.7,2209.0,2176,2496,58.0,"void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(float) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)"
+0.0,524483,64,8195.0,8192.0,7744,8768,231.4,_gather_block_tables_kernel
+0.0,454120,64,7095.6,7072.0,6816,7744,163.0,_prepare_rope_positions_kernel
+0.0,439554,64,6868.0,6848.0,6624,7360,175.5,_combine_sampled_and_draft_tokens_kernel
+0.0,429731,64,6714.5,6688.0,6528,7296,157.5,_get_num_sampled_and_rejected_kernel
+0.0,396067,64,6188.5,6240.0,4864,7072,430.4,_post_update_kernel
+0.0,382210,128,2986.0,3104.0,2560,3488,288.2,"void at::native::vectorized_gather_kernel<(int)16, long>(char *, char *, T2 *, int, long, long, long, long, bool)"
+0.0,368035,64,5750.5,5728.0,5600,6176,126.3,"void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)8>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &, bool)::[lambda(int) (instance 1)]>(long, T3)"
+0.0,288288,64,4504.5,4496.0,4352,4736,70.7,"void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)4>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &, bool)::[lambda(int) (instance 1)]>(long, T3)"
+0.0,285252,64,4457.1,4448.0,4416,4544,21.7,_compute_slot_mappings_kernel
+0.0,239362,128,1870.0,1776.5,1728,2336,172.3,"void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)"
+0.0,232598,64,3634.3,3616.0,3584,3776,45.2,kernel_cutlass_kernel_flashinfernormkernelsrmsnormRMSNormKernel_object_at__tensorptrbf16gmemalign128oi64409640961_tensorptrbf16gmemalign16o40961_tensorptrbf16gmemalign128oi64409640961___F_0
+0.0,208132,64,3252.1,3232.5,2976,3840,192.9,_gumbel_combine_kernel
+0.0,183744,64,2871.0,2880.0,2848,3008,30.4,preprocess_mamba_align_fused_kernel
+0.0,170432,64,2663.0,2656.0,2624,2848,49.9,get_aligned_state_indices_multi_group_kernel
+0.0,144737,64,2261.5,2272.0,2240,2336,18.1,_prepare_pos_seq_lens_kernel
+0.0,139577,64,2180.9,2176.0,2176,2208,11.4,"void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(long) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)"
+0.0,139137,64,2174.0,2176.0,2144,2208,15.0,_scatter_num_accepted_kernel
+0.0,117313,64,1833.0,1856.0,1760,2080,63.1,"void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<bool>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)"
+0.0,116449,64,1819.5,1824.0,1792,2016,28.4,"void <unnamed>::elementwise_kernel_with_index<int, at::native::arange_cuda_out(const c10::Scalar &, const c10::Scalar &, const c10::Scalar &, at::Tensor &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 3)]::operator ()() const::[lambda(long) (instance 1)]>(T1, T2, function_traits<T2>::result_type *)"

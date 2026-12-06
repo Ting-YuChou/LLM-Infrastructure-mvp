@@ -1,0 +1,25 @@
+[
+  {
+    "engine": "vllm",
+    "vllm": "0.34.0",
+    "label": "ncu_vllm_w4a_b1",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "quantization": "compressed-tensors",
+    "cuda_graphs": true,
+    "text_only": {
+      "language_model_only": true
+    },
+    "load_s": 56.9,
+    "batch": 1,
+    "input_len": 128,
+    "output_len": 32,
+    "method": "engine_step",
+    "prefill_steps": 2,
+    "prefill_s": 0.1639670530003059,
+    "decode_steps": 30,
+    "decode_ms_per_step": 39.60682346661694,
+    "decode_ms_p50": 39.42143949984711,
+    "profiled_decode_ms_per_step": 19615.668157290278,
+    "decode_tok_per_s": 25.248174745517307
+  }
+]

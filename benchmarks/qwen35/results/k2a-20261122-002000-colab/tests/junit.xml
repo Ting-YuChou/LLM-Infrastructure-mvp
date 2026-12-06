@@ -1,0 +1,1018 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="26" skipped="0" tests="103" time="129.271" timestamp="2026-11-22T00:22:53.071164+00:00" hostname="2ccf482b9936"><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_static_forward_on_cuda_matches_cpu" time="3.806" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_paged_path_matches_the_static_path[torch-torch-torch]" time="0.361" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_paged_path_matches_the_static_path[torch-torch-triton]" time="1.054"><failure message="AssertionError: Tensor-likes are not close!&#10;&#10;Mismatched elements: 3558 / 44544 (8.0%)&#10;Greatest absolute difference: 6.838655471801758 at index (86, 411) (up to 0.002 allowed)&#10;Greatest relative difference: 3226.22265625 at index (80, 387) (up to 0.002 allowed)">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_gpu0/toy')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x78fbd4db0170&gt;
+attention_backend = 'torch', linear_backend = 'torch', gdn_backend = 'triton'
+
+    @pytest.mark.parametrize("attention_backend,linear_backend,gdn_backend", [
+        ("torch", "torch", "torch"), ("torch", "torch", "triton"), ("triton", "torch", "torch"),
+        ("torch", "triton", "torch"), ("triton", "triton", "triton"), ("triton", "cuda", "triton"),
+    ])
+    def test_paged_path_matches_the_static_path(checkpoint, monkeypatch, attention_backend, linear_backend, gdn_backend):
+        model = _load(
+            checkpoint, attention_backend=attention_backend, linear_backend=linear_backend, gdn_backend=gdn_backend
+        )
+        reference = _load(checkpoint)
+        launches = []
+        monkeypatch.setattr(qwen35, "gdn_decode", lambda *args, **kwargs: launches.append(1) or gdn_decode(*args, **kwargs))
+        prompts, logits = _paged_logits(model)
+        # The kernel takes the decode rows of the mixed step and of the six decode
+        # steps, in each of the three Gated DeltaNet layers, and only when asked.
+        assert len(launches) == (7 * 3 if gdn_backend == "triton" else 0)
+        for slot, ids in prompts.items():
+            count = logits[slot].shape[0]
+            expected = reference.forward(torch.tensor([ids[:count]]).cuda(), reference.new_cache(1, 128))[0]
+&gt;           torch.testing.assert_close(logits[slot], expected, atol=2e-3, rtol=2e-3)
+E           AssertionError: Tensor-likes are not close!
+E           
+E           Mismatched elements: 3558 / 44544 (8.0%)
+E           Greatest absolute difference: 6.838655471801758 at index (86, 411) (up to 0.002 allowed)
+E           Greatest relative difference: 3226.22265625 at index (80, 387) (up to 0.002 allowed)
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:119: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_paged_path_matches_the_static_path[triton-torch-torch]" time="6.088" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_paged_path_matches_the_static_path[torch-triton-torch]" time="0.309" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_paged_path_matches_the_static_path[triton-triton-triton]" time="0.263"><failure message="AssertionError: Tensor-likes are not close!&#10;&#10;Mismatched elements: 3573 / 44544 (8.0%)&#10;Greatest absolute difference: 7.437122344970703 at index (86, 411) (up to 0.002 allowed)&#10;Greatest relative difference: 4911.5205078125 at index (80, 387) (up to 0.002 allowed)">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_gpu0/toy')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x78fbd13e19d0&gt;
+attention_backend = 'triton', linear_backend = 'triton', gdn_backend = 'triton'
+
+    @pytest.mark.parametrize("attention_backend,linear_backend,gdn_backend", [
+        ("torch", "torch", "torch"), ("torch", "torch", "triton"), ("triton", "torch", "torch"),
+        ("torch", "triton", "torch"), ("triton", "triton", "triton"), ("triton", "cuda", "triton"),
+    ])
+    def test_paged_path_matches_the_static_path(checkpoint, monkeypatch, attention_backend, linear_backend, gdn_backend):
+        model = _load(
+            checkpoint, attention_backend=attention_backend, linear_backend=linear_backend, gdn_backend=gdn_backend
+        )
+        reference = _load(checkpoint)
+        launches = []
+        monkeypatch.setattr(qwen35, "gdn_decode", lambda *args, **kwargs: launches.append(1) or gdn_decode(*args, **kwargs))
+        prompts, logits = _paged_logits(model)
+        # The kernel takes the decode rows of the mixed step and of the six decode
+        # steps, in each of the three Gated DeltaNet layers, and only when asked.
+        assert len(launches) == (7 * 3 if gdn_backend == "triton" else 0)
+        for slot, ids in prompts.items():
+            count = logits[slot].shape[0]
+            expected = reference.forward(torch.tensor([ids[:count]]).cuda(), reference.new_cache(1, 128))[0]
+&gt;           torch.testing.assert_close(logits[slot], expected, atol=2e-3, rtol=2e-3)
+E           AssertionError: Tensor-likes are not close!
+E           
+E           Mismatched elements: 3573 / 44544 (8.0%)
+E           Greatest absolute difference: 7.437122344970703 at index (86, 411) (up to 0.002 allowed)
+E           Greatest relative difference: 4911.5205078125 at index (80, 387) (up to 0.002 allowed)
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:119: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_paged_path_matches_the_static_path[triton-cuda-triton]" time="0.265"><failure message="AssertionError: Tensor-likes are not close!&#10;&#10;Mismatched elements: 3573 / 44544 (8.0%)&#10;Greatest absolute difference: 8.26986312866211 at index (86, 338) (up to 0.002 allowed)&#10;Greatest relative difference: 4546.654296875 at index (80, 387) (up to 0.002 allowed)">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_gpu0/toy')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x78fbd13e1f10&gt;
+attention_backend = 'triton', linear_backend = 'cuda', gdn_backend = 'triton'
+
+    @pytest.mark.parametrize("attention_backend,linear_backend,gdn_backend", [
+        ("torch", "torch", "torch"), ("torch", "torch", "triton"), ("triton", "torch", "torch"),
+        ("torch", "triton", "torch"), ("triton", "triton", "triton"), ("triton", "cuda", "triton"),
+    ])
+    def test_paged_path_matches_the_static_path(checkpoint, monkeypatch, attention_backend, linear_backend, gdn_backend):
+        model = _load(
+            checkpoint, attention_backend=attention_backend, linear_backend=linear_backend, gdn_backend=gdn_backend
+        )
+        reference = _load(checkpoint)
+        launches = []
+        monkeypatch.setattr(qwen35, "gdn_decode", lambda *args, **kwargs: launches.append(1) or gdn_decode(*args, **kwargs))
+        prompts, logits = _paged_logits(model)
+        # The kernel takes the decode rows of the mixed step and of the six decode
+        # steps, in each of the three Gated DeltaNet layers, and only when asked.
+        assert len(launches) == (7 * 3 if gdn_backend == "triton" else 0)
+        for slot, ids in prompts.items():
+            count = logits[slot].shape[0]
+            expected = reference.forward(torch.tensor([ids[:count]]).cuda(), reference.new_cache(1, 128))[0]
+&gt;           torch.testing.assert_close(logits[slot], expected, atol=2e-3, rtol=2e-3)
+E           AssertionError: Tensor-likes are not close!
+E           
+E           Mismatched elements: 3573 / 44544 (8.0%)
+E           Greatest absolute difference: 8.26986312866211 at index (86, 338) (up to 0.002 allowed)
+E           Greatest relative difference: 4546.654296875 at index (80, 387) (up to 0.002 allowed)
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:119: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_bf16_tracks_fp32[torch]" time="2.685" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_bf16_tracks_fp32[triton]" time="1.351"><failure message="AssertionError: assert tensor(0.8736, device='cuda:0') &gt; 0.9&#10; +  where tensor(0.8736, device='cuda:0') = &lt;built-in method mean of Tensor object at 0x78fbd4d2cb40&gt;()&#10; +    where &lt;built-in method mean of Tensor object at 0x78fbd4d2cb40&gt; = tensor([1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 0., 1., 1., 1., 1.,\n        1., 1., 1., 1., 1., 1., 1., 1....., 1., 1., 1., 1., 0., 1.,\n        1., 1., 1., 1., 1., 1., 1., 1., 1., 0., 0., 0., 0., 0., 0.],\n       device='cuda:0').mean&#10;[+4 more lines; full report in element text]">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_gpu0/toy')
+gdn_backend = 'triton'
+
+    @pytest.mark.parametrize("gdn_backend", ["torch", "triton"])
+    def test_bf16_tracks_fp32(checkpoint, gdn_backend):
+        """bf16 weights and activations (the recurrent state stays fp32): the
+        logits stay near the fp32 model's."""
+        _, expected = _paged_logits(_load(checkpoint))
+        model = _load(
+            checkpoint, dtype="bfloat16", attention_backend="triton", linear_backend="triton", gdn_backend=gdn_backend
+        )
+        assert model.dtype == torch.bfloat16
+        _, got = _paged_logits(model)
+        for slot in expected:
+            a, b = got[slot].float(), expected[slot]
+            assert (a - b).abs().mean() &lt; 0.1 * b.std()
+&gt;           assert (a.argmax(-1) == b.argmax(-1)).float().mean() &gt; 0.9
+E           AssertionError: assert tensor(0.8736, device='cuda:0') &gt; 0.9
+E            +  where tensor(0.8736, device='cuda:0') = &lt;built-in method mean of Tensor object at 0x78fbd4d2cb40&gt;()
+E            +    where &lt;built-in method mean of Tensor object at 0x78fbd4d2cb40&gt; = tensor([1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 0., 1., 1., 1., 1.,\n        1., 1., 1., 1., 1., 1., 1., 1....., 1., 1., 1., 1., 0., 1.,\n        1., 1., 1., 1., 1., 1., 1., 1., 1., 0., 0., 0., 0., 0., 0.],\n       device='cuda:0').mean
+E            +      where tensor([1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 0., 1., 1., 1., 1.,\n        1., 1., 1., 1., 1., 1., 1., 1....., 1., 1., 1., 1., 0., 1.,\n        1., 1., 1., 1., 1., 1., 1., 1., 1., 0., 0., 0., 0., 0., 0.],\n       device='cuda:0') = &lt;built-in method float of Tensor object at 0x78fbd4d38910&gt;()
+E            +        where &lt;built-in method float of Tensor object at 0x78fbd4d38910&gt; = tensor([345, ...vice='cuda:0') == tensor([345, ...vice='cuda:0')
+E                     
+E                     Use -v to get more diff.float
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:135: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[1-4-backends0]" time="79.525" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[1-4-backends1]" time="0.429"><failure message="AssertionError: Tensor-likes are not close!&#10;&#10;Mismatched elements: 512 / 512 (100.0%)&#10;Greatest absolute difference: 7.684054374694824 at index (0, 281) (up to 0.001 allowed)&#10;Greatest relative difference: 243.12838745117188 at index (0, 17) (up to 0.001 allowed)">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_gpu0/toy')
+backends = ('torch', 'torch', 'triton'), batch = 1, graph_batch = 4
+
+    @pytest.mark.parametrize("backends", [
+        ("torch", "torch", "torch"), ("torch", "torch", "triton"), ("triton", "triton", "triton"),
+        ("triton", "cuda", "triton"),
+    ])
+    @pytest.mark.parametrize("batch,graph_batch", [(1, 4), (3, 4), (4, 4), (3, 2)])
+    def test_decode_graph_replay_matches_eager(checkpoint, backends, batch, graph_batch):
+        """The same sequences on two runners, one replaying decode graphs: 20
+        steps (block tables grow, a batch of three is padded to a graph of four
+        or runs outside graphs of two) give the eager runner's logits."""
+        model = _load(checkpoint, attention_backend=backends[0], linear_backend=backends[1], gdn_backend=backends[2])
+        greedy = SamplingOptions(max_tokens=64, temperature=0.0)
+        runners, logits = [], []
+        for graphs in (graph_batch, 0):
+            runner, manager = _decode_runner(model, graphs)
+            seqs = [
+                Sequence(prompt_token_ids=_ids(length, seed=length), sampling=greedy)
+                for length in (21, 40, 9, 33)[:batch]
+            ]
+            for seq in seqs:
+                manager.allocate(seq)
+                seq.num_scheduled_tokens = len(seq)
+            logits.append(runner.forward(seqs, is_prefill=True).float().cpu())
+            for seq in seqs:  # what the scheduler does once the prefill launches
+                seq.num_cached_tokens, seq.num_scheduled_tokens, seq.is_prefill = len(seq), 0, False
+            runners.append((runner, manager, seqs))
+        assert runners[0][0]._graphs.longs.shape[0] == 6
+        for _ in range(20):
+            tokens = logits[1].argmax(-1).tolist()
+            for index, (runner, manager, seqs) in enumerate(runners):
+                for seq, token in zip(seqs, tokens):
+                    seq.append_token(token)
+                    manager.may_append(seq)
+                logits[index] = runner.forward(seqs, is_prefill=False).float().cpu()
+                for seq in seqs:
+                    seq.num_cached_tokens += 1
+&gt;           torch.testing.assert_close(logits[0], logits[1], rtol=1e-3, atol=1e-3)
+E           AssertionError: Tensor-likes are not close!
+E           
+E           Mismatched elements: 512 / 512 (100.0%)
+E           Greatest absolute difference: 7.684054374694824 at index (0, 281) (up to 0.001 allowed)
+E           Greatest relative difference: 243.12838745117188 at index (0, 17) (up to 0.001 allowed)
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:206: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[1-4-backends2]" time="0.424"><failure message="AssertionError: Tensor-likes are not close!&#10;&#10;Mismatched elements: 511 / 512 (99.8%)&#10;Greatest absolute difference: 6.857715606689453 at index (0, 505) (up to 0.001 allowed)&#10;Greatest relative difference: 188.62245178222656 at index (0, 465) (up to 0.001 allowed)">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_gpu0/toy')
+backends = ('triton', 'triton', 'triton'), batch = 1, graph_batch = 4
+
+    @pytest.mark.parametrize("backends", [
+        ("torch", "torch", "torch"), ("torch", "torch", "triton"), ("triton", "triton", "triton"),
+        ("triton", "cuda", "triton"),
+    ])
+    @pytest.mark.parametrize("batch,graph_batch", [(1, 4), (3, 4), (4, 4), (3, 2)])
+    def test_decode_graph_replay_matches_eager(checkpoint, backends, batch, graph_batch):
+        """The same sequences on two runners, one replaying decode graphs: 20
+        steps (block tables grow, a batch of three is padded to a graph of four
+        or runs outside graphs of two) give the eager runner's logits."""
+        model = _load(checkpoint, attention_backend=backends[0], linear_backend=backends[1], gdn_backend=backends[2])
+        greedy = SamplingOptions(max_tokens=64, temperature=0.0)
+        runners, logits = [], []
+        for graphs in (graph_batch, 0):
+            runner, manager = _decode_runner(model, graphs)
+            seqs = [
+                Sequence(prompt_token_ids=_ids(length, seed=length), sampling=greedy)
+                for length in (21, 40, 9, 33)[:batch]
+            ]
+            for seq in seqs:
+                manager.allocate(seq)
+                seq.num_scheduled_tokens = len(seq)
+            logits.append(runner.forward(seqs, is_prefill=True).float().cpu())
+            for seq in seqs:  # what the scheduler does once the prefill launches
+                seq.num_cached_tokens, seq.num_scheduled_tokens, seq.is_prefill = len(seq), 0, False
+            runners.append((runner, manager, seqs))
+        assert runners[0][0]._graphs.longs.shape[0] == 6
+        for _ in range(20):
+            tokens = logits[1].argmax(-1).tolist()
+            for index, (runner, manager, seqs) in enumerate(runners):
+                for seq, token in zip(seqs, tokens):
+                    seq.append_token(token)
+                    manager.may_append(seq)
+                logits[index] = runner.forward(seqs, is_prefill=False).float().cpu()
+                for seq in seqs:
+                    seq.num_cached_tokens += 1
+&gt;           torch.testing.assert_close(logits[0], logits[1], rtol=1e-3, atol=1e-3)
+E           AssertionError: Tensor-likes are not close!
+E           
+E           Mismatched elements: 511 / 512 (99.8%)
+E           Greatest absolute difference: 6.857715606689453 at index (0, 505) (up to 0.001 allowed)
+E           Greatest relative difference: 188.62245178222656 at index (0, 465) (up to 0.001 allowed)
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:206: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[1-4-backends3]" time="0.429"><failure message="AssertionError: Tensor-likes are not close!&#10;&#10;Mismatched elements: 511 / 512 (99.8%)&#10;Greatest absolute difference: 2.7352757453918457 at index (0, 397) (up to 0.001 allowed)&#10;Greatest relative difference: 71.40068817138672 at index (0, 193) (up to 0.001 allowed)">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_gpu0/toy')
+backends = ('triton', 'cuda', 'triton'), batch = 1, graph_batch = 4
+
+    @pytest.mark.parametrize("backends", [
+        ("torch", "torch", "torch"), ("torch", "torch", "triton"), ("triton", "triton", "triton"),
+        ("triton", "cuda", "triton"),
+    ])
+    @pytest.mark.parametrize("batch,graph_batch", [(1, 4), (3, 4), (4, 4), (3, 2)])
+    def test_decode_graph_replay_matches_eager(checkpoint, backends, batch, graph_batch):
+        """The same sequences on two runners, one replaying decode graphs: 20
+        steps (block tables grow, a batch of three is padded to a graph of four
+        or runs outside graphs of two) give the eager runner's logits."""
+        model = _load(checkpoint, attention_backend=backends[0], linear_backend=backends[1], gdn_backend=backends[2])
+        greedy = SamplingOptions(max_tokens=64, temperature=0.0)
+        runners, logits = [], []
+        for graphs in (graph_batch, 0):
+            runner, manager = _decode_runner(model, graphs)
+            seqs = [
+                Sequence(prompt_token_ids=_ids(length, seed=length), sampling=greedy)
+                for length in (21, 40, 9, 33)[:batch]
+            ]
+            for seq in seqs:
+                manager.allocate(seq)
+                seq.num_scheduled_tokens = len(seq)
+            logits.append(runner.forward(seqs, is_prefill=True).float().cpu())
+            for seq in seqs:  # what the scheduler does once the prefill launches
+                seq.num_cached_tokens, seq.num_scheduled_tokens, seq.is_prefill = len(seq), 0, False
+            runners.append((runner, manager, seqs))
+        assert runners[0][0]._graphs.longs.shape[0] == 6
+        for _ in range(20):
+            tokens = logits[1].argmax(-1).tolist()
+            for index, (runner, manager, seqs) in enumerate(runners):
+                for seq, token in zip(seqs, tokens):
+                    seq.append_token(token)
+                    manager.may_append(seq)
+                logits[index] = runner.forward(seqs, is_prefill=False).float().cpu()
+                for seq in seqs:
+                    seq.num_cached_tokens += 1
+&gt;           torch.testing.assert_close(logits[0], logits[1], rtol=1e-3, atol=1e-3)
+E           AssertionError: Tensor-likes are not close!
+E           
+E           Mismatched elements: 511 / 512 (99.8%)
+E           Greatest absolute difference: 2.7352757453918457 at index (0, 397) (up to 0.001 allowed)
+E           Greatest relative difference: 71.40068817138672 at index (0, 193) (up to 0.001 allowed)
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:206: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[3-4-backends0]" time="0.638" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[3-4-backends1]" time="0.460"><failure message="AssertionError: Tensor-likes are not close!&#10;&#10;Mismatched elements: 1536 / 1536 (100.0%)&#10;Greatest absolute difference: 9.061579704284668 at index (2, 335) (up to 0.001 allowed)&#10;Greatest relative difference: 916.4339599609375 at index (1, 164) (up to 0.001 allowed)">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_gpu0/toy')
+backends = ('torch', 'torch', 'triton'), batch = 3, graph_batch = 4
+
+    @pytest.mark.parametrize("backends", [
+        ("torch", "torch", "torch"), ("torch", "torch", "triton"), ("triton", "triton", "triton"),
+        ("triton", "cuda", "triton"),
+    ])
+    @pytest.mark.parametrize("batch,graph_batch", [(1, 4), (3, 4), (4, 4), (3, 2)])
+    def test_decode_graph_replay_matches_eager(checkpoint, backends, batch, graph_batch):
+        """The same sequences on two runners, one replaying decode graphs: 20
+        steps (block tables grow, a batch of three is padded to a graph of four
+        or runs outside graphs of two) give the eager runner's logits."""
+        model = _load(checkpoint, attention_backend=backends[0], linear_backend=backends[1], gdn_backend=backends[2])
+        greedy = SamplingOptions(max_tokens=64, temperature=0.0)
+        runners, logits = [], []
+        for graphs in (graph_batch, 0):
+            runner, manager = _decode_runner(model, graphs)
+            seqs = [
+                Sequence(prompt_token_ids=_ids(length, seed=length), sampling=greedy)
+                for length in (21, 40, 9, 33)[:batch]
+            ]
+            for seq in seqs:
+                manager.allocate(seq)
+                seq.num_scheduled_tokens = len(seq)
+            logits.append(runner.forward(seqs, is_prefill=True).float().cpu())
+            for seq in seqs:  # what the scheduler does once the prefill launches
+                seq.num_cached_tokens, seq.num_scheduled_tokens, seq.is_prefill = len(seq), 0, False
+            runners.append((runner, manager, seqs))
+        assert runners[0][0]._graphs.longs.shape[0] == 6
+        for _ in range(20):
+            tokens = logits[1].argmax(-1).tolist()
+            for index, (runner, manager, seqs) in enumerate(runners):
+                for seq, token in zip(seqs, tokens):
+                    seq.append_token(token)
+                    manager.may_append(seq)
+                logits[index] = runner.forward(seqs, is_prefill=False).float().cpu()
+                for seq in seqs:
+                    seq.num_cached_tokens += 1
+&gt;           torch.testing.assert_close(logits[0], logits[1], rtol=1e-3, atol=1e-3)
+E           AssertionError: Tensor-likes are not close!
+E           
+E           Mismatched elements: 1536 / 1536 (100.0%)
+E           Greatest absolute difference: 9.061579704284668 at index (2, 335) (up to 0.001 allowed)
+E           Greatest relative difference: 916.4339599609375 at index (1, 164) (up to 0.001 allowed)
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:206: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[3-4-backends2]" time="0.459"><failure message="AssertionError: Tensor-likes are not close!&#10;&#10;Mismatched elements: 1533 / 1536 (99.8%)&#10;Greatest absolute difference: 9.79572868347168 at index (2, 374) (up to 0.001 allowed)&#10;Greatest relative difference: 411.2983703613281 at index (0, 78) (up to 0.001 allowed)">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_gpu0/toy')
+backends = ('triton', 'triton', 'triton'), batch = 3, graph_batch = 4
+
+    @pytest.mark.parametrize("backends", [
+        ("torch", "torch", "torch"), ("torch", "torch", "triton"), ("triton", "triton", "triton"),
+        ("triton", "cuda", "triton"),
+    ])
+    @pytest.mark.parametrize("batch,graph_batch", [(1, 4), (3, 4), (4, 4), (3, 2)])
+    def test_decode_graph_replay_matches_eager(checkpoint, backends, batch, graph_batch):
+        """The same sequences on two runners, one replaying decode graphs: 20
+        steps (block tables grow, a batch of three is padded to a graph of four
+        or runs outside graphs of two) give the eager runner's logits."""
+        model = _load(checkpoint, attention_backend=backends[0], linear_backend=backends[1], gdn_backend=backends[2])
+        greedy = SamplingOptions(max_tokens=64, temperature=0.0)
+        runners, logits = [], []
+        for graphs in (graph_batch, 0):
+            runner, manager = _decode_runner(model, graphs)
+            seqs = [
+                Sequence(prompt_token_ids=_ids(length, seed=length), sampling=greedy)
+                for length in (21, 40, 9, 33)[:batch]
+            ]
+            for seq in seqs:
+                manager.allocate(seq)
+                seq.num_scheduled_tokens = len(seq)
+            logits.append(runner.forward(seqs, is_prefill=True).float().cpu())
+            for seq in seqs:  # what the scheduler does once the prefill launches
+                seq.num_cached_tokens, seq.num_scheduled_tokens, seq.is_prefill = len(seq), 0, False
+            runners.append((runner, manager, seqs))
+        assert runners[0][0]._graphs.longs.shape[0] == 6
+        for _ in range(20):
+            tokens = logits[1].argmax(-1).tolist()
+            for index, (runner, manager, seqs) in enumerate(runners):
+                for seq, token in zip(seqs, tokens):
+                    seq.append_token(token)
+                    manager.may_append(seq)
+                logits[index] = runner.forward(seqs, is_prefill=False).float().cpu()
+                for seq in seqs:
+                    seq.num_cached_tokens += 1
+&gt;           torch.testing.assert_close(logits[0], logits[1], rtol=1e-3, atol=1e-3)
+E           AssertionError: Tensor-likes are not close!
+E           
+E           Mismatched elements: 1533 / 1536 (99.8%)
+E           Greatest absolute difference: 9.79572868347168 at index (2, 374) (up to 0.001 allowed)
+E           Greatest relative difference: 411.2983703613281 at index (0, 78) (up to 0.001 allowed)
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:206: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[3-4-backends3]" time="0.452"><failure message="AssertionError: Tensor-likes are not close!&#10;&#10;Mismatched elements: 1534 / 1536 (99.9%)&#10;Greatest absolute difference: 4.321535110473633 at index (1, 0) (up to 0.001 allowed)&#10;Greatest relative difference: 105.94121551513672 at index (2, 234) (up to 0.001 allowed)">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_gpu0/toy')
+backends = ('triton', 'cuda', 'triton'), batch = 3, graph_batch = 4
+
+    @pytest.mark.parametrize("backends", [
+        ("torch", "torch", "torch"), ("torch", "torch", "triton"), ("triton", "triton", "triton"),
+        ("triton", "cuda", "triton"),
+    ])
+    @pytest.mark.parametrize("batch,graph_batch", [(1, 4), (3, 4), (4, 4), (3, 2)])
+    def test_decode_graph_replay_matches_eager(checkpoint, backends, batch, graph_batch):
+        """The same sequences on two runners, one replaying decode graphs: 20
+        steps (block tables grow, a batch of three is padded to a graph of four
+        or runs outside graphs of two) give the eager runner's logits."""
+        model = _load(checkpoint, attention_backend=backends[0], linear_backend=backends[1], gdn_backend=backends[2])
+        greedy = SamplingOptions(max_tokens=64, temperature=0.0)
+        runners, logits = [], []
+        for graphs in (graph_batch, 0):
+            runner, manager = _decode_runner(model, graphs)
+            seqs = [
+                Sequence(prompt_token_ids=_ids(length, seed=length), sampling=greedy)
+                for length in (21, 40, 9, 33)[:batch]
+            ]
+            for seq in seqs:
+                manager.allocate(seq)
+                seq.num_scheduled_tokens = len(seq)
+            logits.append(runner.forward(seqs, is_prefill=True).float().cpu())
+            for seq in seqs:  # what the scheduler does once the prefill launches
+                seq.num_cached_tokens, seq.num_scheduled_tokens, seq.is_prefill = len(seq), 0, False
+            runners.append((runner, manager, seqs))
+        assert runners[0][0]._graphs.longs.shape[0] == 6
+        for _ in range(20):
+            tokens = logits[1].argmax(-1).tolist()
+            for index, (runner, manager, seqs) in enumerate(runners):
+                for seq, token in zip(seqs, tokens):
+                    seq.append_token(token)
+                    manager.may_append(seq)
+                logits[index] = runner.forward(seqs, is_prefill=False).float().cpu()
+                for seq in seqs:
+                    seq.num_cached_tokens += 1
+&gt;           torch.testing.assert_close(logits[0], logits[1], rtol=1e-3, atol=1e-3)
+E           AssertionError: Tensor-likes are not close!
+E           
+E           Mismatched elements: 1534 / 1536 (99.9%)
+E           Greatest absolute difference: 4.321535110473633 at index (1, 0) (up to 0.001 allowed)
+E           Greatest relative difference: 105.94121551513672 at index (2, 234) (up to 0.001 allowed)
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:206: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[4-4-backends0]" time="0.641" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[4-4-backends1]" time="0.462"><failure message="AssertionError: Tensor-likes are not close!&#10;&#10;Mismatched elements: 2039 / 2048 (99.6%)&#10;Greatest absolute difference: 7.59495735168457 at index (0, 281) (up to 0.001 allowed)&#10;Greatest relative difference: 875.9175415039062 at index (0, 414) (up to 0.001 allowed)">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_gpu0/toy')
+backends = ('torch', 'torch', 'triton'), batch = 4, graph_batch = 4
+
+    @pytest.mark.parametrize("backends", [
+        ("torch", "torch", "torch"), ("torch", "torch", "triton"), ("triton", "triton", "triton"),
+        ("triton", "cuda", "triton"),
+    ])
+    @pytest.mark.parametrize("batch,graph_batch", [(1, 4), (3, 4), (4, 4), (3, 2)])
+    def test_decode_graph_replay_matches_eager(checkpoint, backends, batch, graph_batch):
+        """The same sequences on two runners, one replaying decode graphs: 20
+        steps (block tables grow, a batch of three is padded to a graph of four
+        or runs outside graphs of two) give the eager runner's logits."""
+        model = _load(checkpoint, attention_backend=backends[0], linear_backend=backends[1], gdn_backend=backends[2])
+        greedy = SamplingOptions(max_tokens=64, temperature=0.0)
+        runners, logits = [], []
+        for graphs in (graph_batch, 0):
+            runner, manager = _decode_runner(model, graphs)
+            seqs = [
+                Sequence(prompt_token_ids=_ids(length, seed=length), sampling=greedy)
+                for length in (21, 40, 9, 33)[:batch]
+            ]
+            for seq in seqs:
+                manager.allocate(seq)
+                seq.num_scheduled_tokens = len(seq)
+            logits.append(runner.forward(seqs, is_prefill=True).float().cpu())
+            for seq in seqs:  # what the scheduler does once the prefill launches
+                seq.num_cached_tokens, seq.num_scheduled_tokens, seq.is_prefill = len(seq), 0, False
+            runners.append((runner, manager, seqs))
+        assert runners[0][0]._graphs.longs.shape[0] == 6
+        for _ in range(20):
+            tokens = logits[1].argmax(-1).tolist()
+            for index, (runner, manager, seqs) in enumerate(runners):
+                for seq, token in zip(seqs, tokens):
+                    seq.append_token(token)
+                    manager.may_append(seq)
+                logits[index] = runner.forward(seqs, is_prefill=False).float().cpu()
+                for seq in seqs:
+                    seq.num_cached_tokens += 1
+&gt;           torch.testing.assert_close(logits[0], logits[1], rtol=1e-3, atol=1e-3)
+E           AssertionError: Tensor-likes are not close!
+E           
+E           Mismatched elements: 2039 / 2048 (99.6%)
+E           Greatest absolute difference: 7.59495735168457 at index (0, 281) (up to 0.001 allowed)
+E           Greatest relative difference: 875.9175415039062 at index (0, 414) (up to 0.001 allowed)
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:206: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[4-4-backends2]" time="0.458"><failure message="AssertionError: Tensor-likes are not close!&#10;&#10;Mismatched elements: 2042 / 2048 (99.7%)&#10;Greatest absolute difference: 9.155637741088867 at index (2, 374) (up to 0.001 allowed)&#10;Greatest relative difference: 293.15826416015625 at index (1, 302) (up to 0.001 allowed)">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_gpu0/toy')
+backends = ('triton', 'triton', 'triton'), batch = 4, graph_batch = 4
+
+    @pytest.mark.parametrize("backends", [
+        ("torch", "torch", "torch"), ("torch", "torch", "triton"), ("triton", "triton", "triton"),
+        ("triton", "cuda", "triton"),
+    ])
+    @pytest.mark.parametrize("batch,graph_batch", [(1, 4), (3, 4), (4, 4), (3, 2)])
+    def test_decode_graph_replay_matches_eager(checkpoint, backends, batch, graph_batch):
+        """The same sequences on two runners, one replaying decode graphs: 20
+        steps (block tables grow, a batch of three is padded to a graph of four
+        or runs outside graphs of two) give the eager runner's logits."""
+        model = _load(checkpoint, attention_backend=backends[0], linear_backend=backends[1], gdn_backend=backends[2])
+        greedy = SamplingOptions(max_tokens=64, temperature=0.0)
+        runners, logits = [], []
+        for graphs in (graph_batch, 0):
+            runner, manager = _decode_runner(model, graphs)
+            seqs = [
+                Sequence(prompt_token_ids=_ids(length, seed=length), sampling=greedy)
+                for length in (21, 40, 9, 33)[:batch]
+            ]
+            for seq in seqs:
+                manager.allocate(seq)
+                seq.num_scheduled_tokens = len(seq)
+            logits.append(runner.forward(seqs, is_prefill=True).float().cpu())
+            for seq in seqs:  # what the scheduler does once the prefill launches
+                seq.num_cached_tokens, seq.num_scheduled_tokens, seq.is_prefill = len(seq), 0, False
+            runners.append((runner, manager, seqs))
+        assert runners[0][0]._graphs.longs.shape[0] == 6
+        for _ in range(20):
+            tokens = logits[1].argmax(-1).tolist()
+            for index, (runner, manager, seqs) in enumerate(runners):
+                for seq, token in zip(seqs, tokens):
+                    seq.append_token(token)
+                    manager.may_append(seq)
+                logits[index] = runner.forward(seqs, is_prefill=False).float().cpu()
+                for seq in seqs:
+                    seq.num_cached_tokens += 1
+&gt;           torch.testing.assert_close(logits[0], logits[1], rtol=1e-3, atol=1e-3)
+E           AssertionError: Tensor-likes are not close!
+E           
+E           Mismatched elements: 2042 / 2048 (99.7%)
+E           Greatest absolute difference: 9.155637741088867 at index (2, 374) (up to 0.001 allowed)
+E           Greatest relative difference: 293.15826416015625 at index (1, 302) (up to 0.001 allowed)
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:206: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[4-4-backends3]" time="0.453"><failure message="AssertionError: Tensor-likes are not close!&#10;&#10;Mismatched elements: 2042 / 2048 (99.7%)&#10;Greatest absolute difference: 9.82243537902832 at index (2, 374) (up to 0.001 allowed)&#10;Greatest relative difference: 4856.81103515625 at index (1, 270) (up to 0.001 allowed)">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_gpu0/toy')
+backends = ('triton', 'cuda', 'triton'), batch = 4, graph_batch = 4
+
+    @pytest.mark.parametrize("backends", [
+        ("torch", "torch", "torch"), ("torch", "torch", "triton"), ("triton", "triton", "triton"),
+        ("triton", "cuda", "triton"),
+    ])
+    @pytest.mark.parametrize("batch,graph_batch", [(1, 4), (3, 4), (4, 4), (3, 2)])
+    def test_decode_graph_replay_matches_eager(checkpoint, backends, batch, graph_batch):
+        """The same sequences on two runners, one replaying decode graphs: 20
+        steps (block tables grow, a batch of three is padded to a graph of four
+        or runs outside graphs of two) give the eager runner's logits."""
+        model = _load(checkpoint, attention_backend=backends[0], linear_backend=backends[1], gdn_backend=backends[2])
+        greedy = SamplingOptions(max_tokens=64, temperature=0.0)
+        runners, logits = [], []
+        for graphs in (graph_batch, 0):
+            runner, manager = _decode_runner(model, graphs)
+            seqs = [
+                Sequence(prompt_token_ids=_ids(length, seed=length), sampling=greedy)
+                for length in (21, 40, 9, 33)[:batch]
+            ]
+            for seq in seqs:
+                manager.allocate(seq)
+                seq.num_scheduled_tokens = len(seq)
+            logits.append(runner.forward(seqs, is_prefill=True).float().cpu())
+            for seq in seqs:  # what the scheduler does once the prefill launches
+                seq.num_cached_tokens, seq.num_scheduled_tokens, seq.is_prefill = len(seq), 0, False
+            runners.append((runner, manager, seqs))
+        assert runners[0][0]._graphs.longs.shape[0] == 6
+        for _ in range(20):
+            tokens = logits[1].argmax(-1).tolist()
+            for index, (runner, manager, seqs) in enumerate(runners):
+                for seq, token in zip(seqs, tokens):
+                    seq.append_token(token)
+                    manager.may_append(seq)
+                logits[index] = runner.forward(seqs, is_prefill=False).float().cpu()
+                for seq in seqs:
+                    seq.num_cached_tokens += 1
+&gt;           torch.testing.assert_close(logits[0], logits[1], rtol=1e-3, atol=1e-3)
+E           AssertionError: Tensor-likes are not close!
+E           
+E           Mismatched elements: 2042 / 2048 (99.7%)
+E           Greatest absolute difference: 9.82243537902832 at index (2, 374) (up to 0.001 allowed)
+E           Greatest relative difference: 4856.81103515625 at index (1, 270) (up to 0.001 allowed)
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:206: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[3-2-backends0]" time="0.738" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[3-2-backends1]" time="0.451"><failure message="AssertionError: Tensor-likes are not close!&#10;&#10;Mismatched elements: 1531 / 1536 (99.7%)&#10;Greatest absolute difference: 4.5658698081970215 at index (1, 272) (up to 0.001 allowed)&#10;Greatest relative difference: 87.55610656738281 at index (0, 414) (up to 0.001 allowed)">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_gpu0/toy')
+backends = ('torch', 'torch', 'triton'), batch = 3, graph_batch = 2
+
+    @pytest.mark.parametrize("backends", [
+        ("torch", "torch", "torch"), ("torch", "torch", "triton"), ("triton", "triton", "triton"),
+        ("triton", "cuda", "triton"),
+    ])
+    @pytest.mark.parametrize("batch,graph_batch", [(1, 4), (3, 4), (4, 4), (3, 2)])
+    def test_decode_graph_replay_matches_eager(checkpoint, backends, batch, graph_batch):
+        """The same sequences on two runners, one replaying decode graphs: 20
+        steps (block tables grow, a batch of three is padded to a graph of four
+        or runs outside graphs of two) give the eager runner's logits."""
+        model = _load(checkpoint, attention_backend=backends[0], linear_backend=backends[1], gdn_backend=backends[2])
+        greedy = SamplingOptions(max_tokens=64, temperature=0.0)
+        runners, logits = [], []
+        for graphs in (graph_batch, 0):
+            runner, manager = _decode_runner(model, graphs)
+            seqs = [
+                Sequence(prompt_token_ids=_ids(length, seed=length), sampling=greedy)
+                for length in (21, 40, 9, 33)[:batch]
+            ]
+            for seq in seqs:
+                manager.allocate(seq)
+                seq.num_scheduled_tokens = len(seq)
+            logits.append(runner.forward(seqs, is_prefill=True).float().cpu())
+            for seq in seqs:  # what the scheduler does once the prefill launches
+                seq.num_cached_tokens, seq.num_scheduled_tokens, seq.is_prefill = len(seq), 0, False
+            runners.append((runner, manager, seqs))
+        assert runners[0][0]._graphs.longs.shape[0] == 6
+        for _ in range(20):
+            tokens = logits[1].argmax(-1).tolist()
+            for index, (runner, manager, seqs) in enumerate(runners):
+                for seq, token in zip(seqs, tokens):
+                    seq.append_token(token)
+                    manager.may_append(seq)
+                logits[index] = runner.forward(seqs, is_prefill=False).float().cpu()
+                for seq in seqs:
+                    seq.num_cached_tokens += 1
+&gt;           torch.testing.assert_close(logits[0], logits[1], rtol=1e-3, atol=1e-3)
+E           AssertionError: Tensor-likes are not close!
+E           
+E           Mismatched elements: 1531 / 1536 (99.7%)
+E           Greatest absolute difference: 4.5658698081970215 at index (1, 272) (up to 0.001 allowed)
+E           Greatest relative difference: 87.55610656738281 at index (0, 414) (up to 0.001 allowed)
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:206: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[3-2-backends2]" time="1.179"><failure message="AssertionError: Tensor-likes are not close!&#10;&#10;Mismatched elements: 1528 / 1536 (99.5%)&#10;Greatest absolute difference: 4.11856746673584 at index (1, 272) (up to 0.001 allowed)&#10;Greatest relative difference: 192.98814392089844 at index (0, 50) (up to 0.001 allowed)">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_gpu0/toy')
+backends = ('triton', 'triton', 'triton'), batch = 3, graph_batch = 2
+
+    @pytest.mark.parametrize("backends", [
+        ("torch", "torch", "torch"), ("torch", "torch", "triton"), ("triton", "triton", "triton"),
+        ("triton", "cuda", "triton"),
+    ])
+    @pytest.mark.parametrize("batch,graph_batch", [(1, 4), (3, 4), (4, 4), (3, 2)])
+    def test_decode_graph_replay_matches_eager(checkpoint, backends, batch, graph_batch):
+        """The same sequences on two runners, one replaying decode graphs: 20
+        steps (block tables grow, a batch of three is padded to a graph of four
+        or runs outside graphs of two) give the eager runner's logits."""
+        model = _load(checkpoint, attention_backend=backends[0], linear_backend=backends[1], gdn_backend=backends[2])
+        greedy = SamplingOptions(max_tokens=64, temperature=0.0)
+        runners, logits = [], []
+        for graphs in (graph_batch, 0):
+            runner, manager = _decode_runner(model, graphs)
+            seqs = [
+                Sequence(prompt_token_ids=_ids(length, seed=length), sampling=greedy)
+                for length in (21, 40, 9, 33)[:batch]
+            ]
+            for seq in seqs:
+                manager.allocate(seq)
+                seq.num_scheduled_tokens = len(seq)
+            logits.append(runner.forward(seqs, is_prefill=True).float().cpu())
+            for seq in seqs:  # what the scheduler does once the prefill launches
+                seq.num_cached_tokens, seq.num_scheduled_tokens, seq.is_prefill = len(seq), 0, False
+            runners.append((runner, manager, seqs))
+        assert runners[0][0]._graphs.longs.shape[0] == 6
+        for _ in range(20):
+            tokens = logits[1].argmax(-1).tolist()
+            for index, (runner, manager, seqs) in enumerate(runners):
+                for seq, token in zip(seqs, tokens):
+                    seq.append_token(token)
+                    manager.may_append(seq)
+                logits[index] = runner.forward(seqs, is_prefill=False).float().cpu()
+                for seq in seqs:
+                    seq.num_cached_tokens += 1
+&gt;           torch.testing.assert_close(logits[0], logits[1], rtol=1e-3, atol=1e-3)
+E           AssertionError: Tensor-likes are not close!
+E           
+E           Mismatched elements: 1528 / 1536 (99.5%)
+E           Greatest absolute difference: 4.11856746673584 at index (1, 272) (up to 0.001 allowed)
+E           Greatest relative difference: 192.98814392089844 at index (0, 50) (up to 0.001 allowed)
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:206: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_decode_graph_replay_matches_eager[3-2-backends3]" time="0.448"><failure message="AssertionError: Tensor-likes are not close!&#10;&#10;Mismatched elements: 1524 / 1536 (99.2%)&#10;Greatest absolute difference: 2.7473883628845215 at index (0, 193) (up to 0.001 allowed)&#10;Greatest relative difference: 222.5511932373047 at index (2, 251) (up to 0.001 allowed)">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_gpu0/toy')
+backends = ('triton', 'cuda', 'triton'), batch = 3, graph_batch = 2
+
+    @pytest.mark.parametrize("backends", [
+        ("torch", "torch", "torch"), ("torch", "torch", "triton"), ("triton", "triton", "triton"),
+        ("triton", "cuda", "triton"),
+    ])
+    @pytest.mark.parametrize("batch,graph_batch", [(1, 4), (3, 4), (4, 4), (3, 2)])
+    def test_decode_graph_replay_matches_eager(checkpoint, backends, batch, graph_batch):
+        """The same sequences on two runners, one replaying decode graphs: 20
+        steps (block tables grow, a batch of three is padded to a graph of four
+        or runs outside graphs of two) give the eager runner's logits."""
+        model = _load(checkpoint, attention_backend=backends[0], linear_backend=backends[1], gdn_backend=backends[2])
+        greedy = SamplingOptions(max_tokens=64, temperature=0.0)
+        runners, logits = [], []
+        for graphs in (graph_batch, 0):
+            runner, manager = _decode_runner(model, graphs)
+            seqs = [
+                Sequence(prompt_token_ids=_ids(length, seed=length), sampling=greedy)
+                for length in (21, 40, 9, 33)[:batch]
+            ]
+            for seq in seqs:
+                manager.allocate(seq)
+                seq.num_scheduled_tokens = len(seq)
+            logits.append(runner.forward(seqs, is_prefill=True).float().cpu())
+            for seq in seqs:  # what the scheduler does once the prefill launches
+                seq.num_cached_tokens, seq.num_scheduled_tokens, seq.is_prefill = len(seq), 0, False
+            runners.append((runner, manager, seqs))
+        assert runners[0][0]._graphs.longs.shape[0] == 6
+        for _ in range(20):
+            tokens = logits[1].argmax(-1).tolist()
+            for index, (runner, manager, seqs) in enumerate(runners):
+                for seq, token in zip(seqs, tokens):
+                    seq.append_token(token)
+                    manager.may_append(seq)
+                logits[index] = runner.forward(seqs, is_prefill=False).float().cpu()
+                for seq in seqs:
+                    seq.num_cached_tokens += 1
+&gt;           torch.testing.assert_close(logits[0], logits[1], rtol=1e-3, atol=1e-3)
+E           AssertionError: Tensor-likes are not close!
+E           
+E           Mismatched elements: 1524 / 1536 (99.2%)
+E           Greatest absolute difference: 2.7473883628845215 at index (0, 193) (up to 0.001 allowed)
+E           Greatest relative difference: 222.5511932373047 at index (2, 251) (up to 0.001 allowed)
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:206: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_engine_on_cuda_generates_the_static_paths_tokens[False-False]" time="1.016"><failure message="assert [[500, 98, 45...173, 34, ...]] == [[500, 98, 45...62, 330, ...]]&#10;  &#10;  At index 0 diff: [500, 98, 456, 493, 98, 144, 293, 468, 60, 223, 334, 216, 59, 183, 116, 422, 413, 2, 233, 178, 80, 99, 108, 359] != [500, 98, 456, 54, 219, 171, 72, 375, 201, 105, 209, 475, 444, 19, 418, 264, 486, 509, 238, 374, 160, 296, 378, 494]&#10;  Use -v to get more diff">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_gpu0/toy')
+async_scheduling = False, enforce_eager = False
+
+    @pytest.mark.parametrize("enforce_eager", [False, True])
+    @pytest.mark.parametrize("async_scheduling", [False, True])
+    def test_engine_on_cuda_generates_the_static_paths_tokens(checkpoint, async_scheduling, enforce_eager):
+        """The engine with its default backends (Triton attention and GEMV, the
+        Gated DeltaNet decode kernel), warmed up as before serving (decode CUDA
+        graphs unless enforce_eager),
+        three requests, one arriving late and prefilling in chunks beside the
+        others' decodes."""
+        config = _config(checkpoint, async_scheduling=async_scheduling, enforce_eager=enforce_eager)
+        core = EngineCore(config, load_model(config))
+        core.capture_graphs()
+        assert core.model_runner.model.gdn_backend == "triton"
+        assert (core.model_runner._graphs is None) == enforce_eager
+        assert core.model_runner._pieces is None  # steps with prompt rows stay eager
+        reference = _load(checkpoint)
+        prompts = [_ids(40, 7), _ids(9, 8), _ids(75, 9)]
+        expected = [_greedy(reference, prompt, 24) for prompt in prompts]
+        tokens = {index: [] for index in range(3)}
+        finished, step = set(), 0
+        while len(finished) &lt; 3:
+            for index, prompt in enumerate(prompts):
+                if step == (0, 0, 4)[index]:
+                    sampling = SamplingOptions(max_tokens=24, temperature=0.0)
+                    core.add_request(EngineRequest(index, prompt, sampling))
+            for output in core.step():
+                assert output.error is None, output.error
+                if output.token_id is not None:
+                    tokens[output.req_id].append(output.token_id)
+                if output.finished:
+                    finished.add(output.req_id)
+            step += 1
+            assert step &lt; 500
+        while core.has_work():
+            core.step()
+&gt;       assert [tokens[index] for index in range(3)] == expected
+E       assert [[500, 98, 45...173, 34, ...]] == [[500, 98, 45...62, 330, ...]]
+E         
+E         At index 0 diff: [500, 98, 456, 493, 98, 144, 293, 468, 60, 223, 334, 216, 59, 183, 116, 422, 413, 2, 233, 178, 80, 99, 108, 359] != [500, 98, 456, 54, 219, 171, 72, 375, 201, 105, 209, 475, 444, 19, 418, 264, 486, 509, 238, 374, 160, 296, 378, 494]
+E         Use -v to get more diff
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:243: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_engine_on_cuda_generates_the_static_paths_tokens[False-True]" time="0.884"><failure message="assert [[500, 238, 2...47, 264, ...]] == [[500, 98, 45...62, 330, ...]]&#10;  &#10;  At index 0 diff: [500, 238, 238, 320, 75, 203, 186, 26, 217, 30, 229, 107, 324, 392, 112, 1, 5, 76, 183, 183, 202, 256, 116, 443] != [500, 98, 456, 54, 219, 171, 72, 375, 201, 105, 209, 475, 444, 19, 418, 264, 486, 509, 238, 374, 160, 296, 378, 494]&#10;  Use -v to get more diff">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_gpu0/toy')
+async_scheduling = False, enforce_eager = True
+
+    @pytest.mark.parametrize("enforce_eager", [False, True])
+    @pytest.mark.parametrize("async_scheduling", [False, True])
+    def test_engine_on_cuda_generates_the_static_paths_tokens(checkpoint, async_scheduling, enforce_eager):
+        """The engine with its default backends (Triton attention and GEMV, the
+        Gated DeltaNet decode kernel), warmed up as before serving (decode CUDA
+        graphs unless enforce_eager),
+        three requests, one arriving late and prefilling in chunks beside the
+        others' decodes."""
+        config = _config(checkpoint, async_scheduling=async_scheduling, enforce_eager=enforce_eager)
+        core = EngineCore(config, load_model(config))
+        core.capture_graphs()
+        assert core.model_runner.model.gdn_backend == "triton"
+        assert (core.model_runner._graphs is None) == enforce_eager
+        assert core.model_runner._pieces is None  # steps with prompt rows stay eager
+        reference = _load(checkpoint)
+        prompts = [_ids(40, 7), _ids(9, 8), _ids(75, 9)]
+        expected = [_greedy(reference, prompt, 24) for prompt in prompts]
+        tokens = {index: [] for index in range(3)}
+        finished, step = set(), 0
+        while len(finished) &lt; 3:
+            for index, prompt in enumerate(prompts):
+                if step == (0, 0, 4)[index]:
+                    sampling = SamplingOptions(max_tokens=24, temperature=0.0)
+                    core.add_request(EngineRequest(index, prompt, sampling))
+            for output in core.step():
+                assert output.error is None, output.error
+                if output.token_id is not None:
+                    tokens[output.req_id].append(output.token_id)
+                if output.finished:
+                    finished.add(output.req_id)
+            step += 1
+            assert step &lt; 500
+        while core.has_work():
+            core.step()
+&gt;       assert [tokens[index] for index in range(3)] == expected
+E       assert [[500, 238, 2...47, 264, ...]] == [[500, 98, 45...62, 330, ...]]
+E         
+E         At index 0 diff: [500, 238, 238, 320, 75, 203, 186, 26, 217, 30, 229, 107, 324, 392, 112, 1, 5, 76, 183, 183, 202, 256, 116, 443] != [500, 98, 456, 54, 219, 171, 72, 375, 201, 105, 209, 475, 444, 19, 418, 264, 486, 509, 238, 374, 160, 296, 378, 494]
+E         Use -v to get more diff
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:243: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_engine_on_cuda_generates_the_static_paths_tokens[True-False]" time="1.002"><failure message="assert [[500, 98, 17... 97, 80, ...]] == [[500, 98, 45...62, 330, ...]]&#10;  &#10;  At index 0 diff: [500, 98, 175, 75, 65, 102, 327, 329, 261, 474, 179, 411, 64, 504, 451, 148, 99, 119, 406, 480, 289, 82, 402, 18] != [500, 98, 456, 54, 219, 171, 72, 375, 201, 105, 209, 475, 444, 19, 418, 264, 486, 509, 238, 374, 160, 296, 378, 494]&#10;  Use -v to get more diff">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_gpu0/toy')
+async_scheduling = True, enforce_eager = False
+
+    @pytest.mark.parametrize("enforce_eager", [False, True])
+    @pytest.mark.parametrize("async_scheduling", [False, True])
+    def test_engine_on_cuda_generates_the_static_paths_tokens(checkpoint, async_scheduling, enforce_eager):
+        """The engine with its default backends (Triton attention and GEMV, the
+        Gated DeltaNet decode kernel), warmed up as before serving (decode CUDA
+        graphs unless enforce_eager),
+        three requests, one arriving late and prefilling in chunks beside the
+        others' decodes."""
+        config = _config(checkpoint, async_scheduling=async_scheduling, enforce_eager=enforce_eager)
+        core = EngineCore(config, load_model(config))
+        core.capture_graphs()
+        assert core.model_runner.model.gdn_backend == "triton"
+        assert (core.model_runner._graphs is None) == enforce_eager
+        assert core.model_runner._pieces is None  # steps with prompt rows stay eager
+        reference = _load(checkpoint)
+        prompts = [_ids(40, 7), _ids(9, 8), _ids(75, 9)]
+        expected = [_greedy(reference, prompt, 24) for prompt in prompts]
+        tokens = {index: [] for index in range(3)}
+        finished, step = set(), 0
+        while len(finished) &lt; 3:
+            for index, prompt in enumerate(prompts):
+                if step == (0, 0, 4)[index]:
+                    sampling = SamplingOptions(max_tokens=24, temperature=0.0)
+                    core.add_request(EngineRequest(index, prompt, sampling))
+            for output in core.step():
+                assert output.error is None, output.error
+                if output.token_id is not None:
+                    tokens[output.req_id].append(output.token_id)
+                if output.finished:
+                    finished.add(output.req_id)
+            step += 1
+            assert step &lt; 500
+        while core.has_work():
+            core.step()
+&gt;       assert [tokens[index] for index in range(3)] == expected
+E       assert [[500, 98, 17... 97, 80, ...]] == [[500, 98, 45...62, 330, ...]]
+E         
+E         At index 0 diff: [500, 98, 175, 75, 65, 102, 327, 329, 261, 474, 179, 411, 64, 504, 451, 148, 99, 119, 406, 480, 289, 82, 402, 18] != [500, 98, 456, 54, 219, 171, 72, 375, 201, 105, 209, 475, 444, 19, 418, 264, 486, 509, 238, 374, 160, 296, 378, 494]
+E         Use -v to get more diff
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:243: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_engine_on_cuda_generates_the_static_paths_tokens[True-True]" time="0.893"><failure message="assert [[500, 238, 2...14, 471, ...]] == [[500, 98, 45...62, 330, ...]]&#10;  &#10;  At index 0 diff: [500, 238, 238, 259, 370, 370, 187, 148, 302, 378, 443, 149, 133, 407, 310, 260, 222, 217, 89, 500, 329, 436, 395, 281] != [500, 98, 456, 54, 219, 171, 72, 375, 201, 105, 209, 475, 444, 19, 418, 264, 486, 509, 238, 374, 160, 296, 378, 494]&#10;  Use -v to get more diff">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_gpu0/toy')
+async_scheduling = True, enforce_eager = True
+
+    @pytest.mark.parametrize("enforce_eager", [False, True])
+    @pytest.mark.parametrize("async_scheduling", [False, True])
+    def test_engine_on_cuda_generates_the_static_paths_tokens(checkpoint, async_scheduling, enforce_eager):
+        """The engine with its default backends (Triton attention and GEMV, the
+        Gated DeltaNet decode kernel), warmed up as before serving (decode CUDA
+        graphs unless enforce_eager),
+        three requests, one arriving late and prefilling in chunks beside the
+        others' decodes."""
+        config = _config(checkpoint, async_scheduling=async_scheduling, enforce_eager=enforce_eager)
+        core = EngineCore(config, load_model(config))
+        core.capture_graphs()
+        assert core.model_runner.model.gdn_backend == "triton"
+        assert (core.model_runner._graphs is None) == enforce_eager
+        assert core.model_runner._pieces is None  # steps with prompt rows stay eager
+        reference = _load(checkpoint)
+        prompts = [_ids(40, 7), _ids(9, 8), _ids(75, 9)]
+        expected = [_greedy(reference, prompt, 24) for prompt in prompts]
+        tokens = {index: [] for index in range(3)}
+        finished, step = set(), 0
+        while len(finished) &lt; 3:
+            for index, prompt in enumerate(prompts):
+                if step == (0, 0, 4)[index]:
+                    sampling = SamplingOptions(max_tokens=24, temperature=0.0)
+                    core.add_request(EngineRequest(index, prompt, sampling))
+            for output in core.step():
+                assert output.error is None, output.error
+                if output.token_id is not None:
+                    tokens[output.req_id].append(output.token_id)
+                if output.finished:
+                    finished.add(output.req_id)
+            step += 1
+            assert step &lt; 500
+        while core.has_work():
+            core.step()
+&gt;       assert [tokens[index] for index in range(3)] == expected
+E       assert [[500, 238, 2...14, 471, ...]] == [[500, 98, 45...62, 330, ...]]
+E         
+E         At index 0 diff: [500, 238, 238, 259, 370, 370, 187, 148, 302, 378, 443, 149, 133, 407, 310, 260, 222, 217, 89, 500, 329, 436, 395, 281] != [500, 98, 456, 54, 219, 171, 72, 375, 201, 105, 209, 475, 444, 19, 418, 264, 486, 509, 238, 374, 160, 296, 378, 494]
+E         Use -v to get more diff
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:243: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_kv_cache_sizing_takes_the_decode_graphs_pool_out_of_the_budget" time="0.301"><failure message="assert 2247572 &lt; 2247572">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_gpu0/toy')
+
+    def test_kv_cache_sizing_takes_the_decode_graphs_pool_out_of_the_budget(checkpoint):
+        """64 rows of the reference decode step's activations (states gathered,
+        decayed, written) stay in the decode graphs' pool; an eager engine keeps
+        them for KV, and the decode kernel, which updates the states in place,
+        leaves most of them to KV too."""
+        model = _load(checkpoint)
+        settings = dict(num_kvcache_blocks=0, max_num_seqs=64, cuda_graph_max_bs=64)
+        size_kv_cache(_config(checkpoint, **settings), model)  # kernels compiled, workspaces made
+        graphs = size_kv_cache(_config(checkpoint, **settings), model)
+        eager = size_kv_cache(_config(checkpoint, enforce_eager=True, **settings), model)
+        assert 0 &lt; graphs &lt; eager
+        model.gdn_backend = "triton"
+        size_kv_cache(_config(checkpoint, **settings), model)
+        fused = size_kv_cache(_config(checkpoint, **settings), model)
+        # Per row and layer the reference holds several copies of a 32 KiB state.
+&gt;       assert graphs &lt; fused &lt;= eager
+E       assert 2247572 &lt; 2247572
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:262: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_kv_cache_sizing_takes_the_state_pool_out_of_the_budget" time="0.240" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_gdn_decode_kernel_matches_the_reference[1-0]" time="1.506"><failure message="AssertionError: Tensor-likes are not close!&#10;&#10;Mismatched elements: 546 / 4096 (13.3%)&#10;Greatest absolute difference: 0.017309606075286865 at index (0, 3397) (up to 0.0002 allowed)&#10;Greatest relative difference: 1.007287859916687 at index (0, 3394) (up to 0.0002 allowed)">rows = 1, padding = 0
+
+    @pytest.mark.parametrize("rows,padding", [(1, 0), (5, 3), (64, 0)])
+    def test_gdn_decode_kernel_matches_the_reference(rows, padding):
+        """Four steps in fp32: the kernel's output, recurrent state and
+        convolution state against the reference operations. One row starts its
+        sequence on a slot full of NaN, which the kernel must not read."""
+        config, (conv_weight, a_log, dt_bias, norm_weight), conv, state, slots, kernel_slots = _gdn_case(
+            torch.float32, rows, padding
+        )
+        kernel_conv, kernel_state = conv.clone(), state.clone()
+        start = rows // 2
+        conv[slots[start]] = 0
+        state[slots[start]] = 0
+        kernel_conv[slots[start]] = float("nan")
+        kernel_state[slots[start]] = float("nan")
+        for step in range(4):
+            positions, kernel_positions = _gdn_positions(rows, padding, step, start)
+            proj = gdn_decode_proj(config, rows + padding, torch.float32, "cuda", seed=step)
+            want = gdn_decode_reference(
+                config, proj[:rows], conv, state, slots, positions, conv_weight, a_log, dt_bias, norm_weight, 1e-6
+            )
+            got = gdn_decode(
+                proj, kernel_conv, kernel_state, kernel_slots, kernel_positions, conv_weight, a_log, dt_bias,
+                norm_weight, 1e-6,
+            )
+&gt;           torch.testing.assert_close(got[:rows], want, rtol=2e-4, atol=2e-4)
+E           AssertionError: Tensor-likes are not close!
+E           
+E           Mismatched elements: 546 / 4096 (13.3%)
+E           Greatest absolute difference: 0.017309606075286865 at index (0, 3397) (up to 0.0002 allowed)
+E           Greatest relative difference: 1.007287859916687 at index (0, 3394) (up to 0.0002 allowed)
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:324: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_gdn_decode_kernel_matches_the_reference[5-3]" time="0.228"><failure message="AssertionError: Tensor-likes are not close!&#10;&#10;Mismatched elements: 12432 / 20480 (60.7%)&#10;Greatest absolute difference: 2.3985559940338135 at index (3, 2088) (up to 0.0002 allowed)&#10;Greatest relative difference: 4890.15625 at index (0, 3936) (up to 0.0002 allowed)">rows = 5, padding = 3
+
+    @pytest.mark.parametrize("rows,padding", [(1, 0), (5, 3), (64, 0)])
+    def test_gdn_decode_kernel_matches_the_reference(rows, padding):
+        """Four steps in fp32: the kernel's output, recurrent state and
+        convolution state against the reference operations. One row starts its
+        sequence on a slot full of NaN, which the kernel must not read."""
+        config, (conv_weight, a_log, dt_bias, norm_weight), conv, state, slots, kernel_slots = _gdn_case(
+            torch.float32, rows, padding
+        )
+        kernel_conv, kernel_state = conv.clone(), state.clone()
+        start = rows // 2
+        conv[slots[start]] = 0
+        state[slots[start]] = 0
+        kernel_conv[slots[start]] = float("nan")
+        kernel_state[slots[start]] = float("nan")
+        for step in range(4):
+            positions, kernel_positions = _gdn_positions(rows, padding, step, start)
+            proj = gdn_decode_proj(config, rows + padding, torch.float32, "cuda", seed=step)
+            want = gdn_decode_reference(
+                config, proj[:rows], conv, state, slots, positions, conv_weight, a_log, dt_bias, norm_weight, 1e-6
+            )
+            got = gdn_decode(
+                proj, kernel_conv, kernel_state, kernel_slots, kernel_positions, conv_weight, a_log, dt_bias,
+                norm_weight, 1e-6,
+            )
+&gt;           torch.testing.assert_close(got[:rows], want, rtol=2e-4, atol=2e-4)
+E           AssertionError: Tensor-likes are not close!
+E           
+E           Mismatched elements: 12432 / 20480 (60.7%)
+E           Greatest absolute difference: 2.3985559940338135 at index (3, 2088) (up to 0.0002 allowed)
+E           Greatest relative difference: 4890.15625 at index (0, 3936) (up to 0.0002 allowed)
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:324: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_gdn_decode_kernel_matches_the_reference[64-0]" time="0.532"><failure message="AssertionError: Tensor-likes are not close!&#10;&#10;Mismatched elements: 200455 / 262144 (76.5%)&#10;Greatest absolute difference: 4.143931865692139 at index (47, 2117) (up to 0.0002 allowed)&#10;Greatest relative difference: 340117.25 at index (21, 3911) (up to 0.0002 allowed)">rows = 64, padding = 0
+
+    @pytest.mark.parametrize("rows,padding", [(1, 0), (5, 3), (64, 0)])
+    def test_gdn_decode_kernel_matches_the_reference(rows, padding):
+        """Four steps in fp32: the kernel's output, recurrent state and
+        convolution state against the reference operations. One row starts its
+        sequence on a slot full of NaN, which the kernel must not read."""
+        config, (conv_weight, a_log, dt_bias, norm_weight), conv, state, slots, kernel_slots = _gdn_case(
+            torch.float32, rows, padding
+        )
+        kernel_conv, kernel_state = conv.clone(), state.clone()
+        start = rows // 2
+        conv[slots[start]] = 0
+        state[slots[start]] = 0
+        kernel_conv[slots[start]] = float("nan")
+        kernel_state[slots[start]] = float("nan")
+        for step in range(4):
+            positions, kernel_positions = _gdn_positions(rows, padding, step, start)
+            proj = gdn_decode_proj(config, rows + padding, torch.float32, "cuda", seed=step)
+            want = gdn_decode_reference(
+                config, proj[:rows], conv, state, slots, positions, conv_weight, a_log, dt_bias, norm_weight, 1e-6
+            )
+            got = gdn_decode(
+                proj, kernel_conv, kernel_state, kernel_slots, kernel_positions, conv_weight, a_log, dt_bias,
+                norm_weight, 1e-6,
+            )
+&gt;           torch.testing.assert_close(got[:rows], want, rtol=2e-4, atol=2e-4)
+E           AssertionError: Tensor-likes are not close!
+E           
+E           Mismatched elements: 200455 / 262144 (76.5%)
+E           Greatest absolute difference: 4.143931865692139 at index (47, 2117) (up to 0.0002 allowed)
+E           Greatest relative difference: 340117.25 at index (21, 3911) (up to 0.0002 allowed)
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:324: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_gdn_decode_kernel_in_bf16_is_as_close_to_fp32_as_the_reference[2]" time="1.669"><failure message="AssertionError: assert 0.005183580331504345 &lt; (0.02 * 0.21373812854290009)&#10; +  where 0.21373812854290009 = float(tensor(0.2137, device='cuda:0'))&#10; +    where tensor(0.2137, device='cuda:0') = &lt;built-in method mean of Tensor object at 0x78fbc0146ee0&gt;()&#10; +      where &lt;built-in method mean of Tensor object at 0x78fbc0146ee0&gt; = tensor([[0.0197, 0.3249, 0.0477,  ..., 0.0733, 0.3665, 1.6043],\n        [0.0519, 0.2017, 0.2994,  ..., 0.0043, 0.0164, 0.6178]],\n       device='cuda:0').mean&#10;[+2 more lines; full report in element text]">rows = 2
+
+    @pytest.mark.parametrize("rows", [2, 64])
+    def test_gdn_decode_kernel_in_bf16_is_as_close_to_fp32_as_the_reference(rows):
+        """bf16 activations, fp32 state: the kernel and the bf16 reference round
+        in different places (the kernel convolves in fp32), so each is held
+        against the fp32 reference on the same inputs. Over eight steps the
+        kernel's output and state stay as near to it as the bf16 reference's."""
+        config, weights, conv, state, slots, _ = _gdn_case(torch.bfloat16, rows, 0)
+        conv_weight, a_log, dt_bias, norm_weight = weights
+        kernel = (conv.clone(), state.clone())
+        exact = (conv.float(), state.clone())
+        errors = {"kernel": [], "reference": [], "kernel state": [], "reference state": []}
+        for step in range(8):
+            positions = torch.full((rows,), 50 + step, device="cuda")
+            proj = gdn_decode_proj(config, rows, torch.bfloat16, "cuda", seed=step)
+            want = gdn_decode_reference(
+                config, proj.float(), *exact, slots, positions, conv_weight.float(), a_log, dt_bias,
+                norm_weight.float(), 1e-6,
+            )
+            reference = gdn_decode_reference(
+                config, proj, conv, state, slots, positions, conv_weight, a_log, dt_bias, norm_weight, 1e-6
+            )
+            got = gdn_decode(proj, *kernel, slots, positions, conv_weight, a_log, dt_bias, norm_weight, 1e-6)
+            assert got.dtype == torch.bfloat16
+            errors["kernel"].append(float((got.float() - want).abs().mean()))
+            errors["reference"].append(float((reference.float() - want).abs().mean()))
+            errors["kernel state"].append(float((kernel[1] - exact[1]).abs().mean()))
+            errors["reference state"].append(float((state - exact[1]).abs().mean()))
+&gt;           assert errors["kernel"][-1] &lt; 0.02 * float(want.abs().mean())
+E           AssertionError: assert 0.005183580331504345 &lt; (0.02 * 0.21373812854290009)
+E            +  where 0.21373812854290009 = float(tensor(0.2137, device='cuda:0'))
+E            +    where tensor(0.2137, device='cuda:0') = &lt;built-in method mean of Tensor object at 0x78fbc0146ee0&gt;()
+E            +      where &lt;built-in method mean of Tensor object at 0x78fbc0146ee0&gt; = tensor([[0.0197, 0.3249, 0.0477,  ..., 0.0733, 0.3665, 1.6043],\n        [0.0519, 0.2017, 0.2994,  ..., 0.0043, 0.0164, 0.6178]],\n       device='cuda:0').mean
+E            +        where tensor([[0.0197, 0.3249, 0.0477,  ..., 0.0733, 0.3665, 1.6043],\n        [0.0519, 0.2017, 0.2994,  ..., 0.0043, 0.0164, 0.6178]],\n       device='cuda:0') = &lt;built-in method abs of Tensor object at 0x78fbc0144d70&gt;()
+E            +          where &lt;built-in method abs of Tensor object at 0x78fbc0144d70&gt; = tensor([[ 0.0197, -0.3249,  0.0477,  ...,  0.0733,  0.3665,  1.6043],\n        [-0.0519,  0.2017, -0.2994,  ...,  0.0043,  0.0164, -0.6178]],\n       device='cuda:0').abs
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:356: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_gdn_decode_kernel_in_bf16_is_as_close_to_fp32_as_the_reference[64]" time="0.559"><failure message="AssertionError: assert 0.0061772787012159824 &lt; (0.02 * 0.2510412633419037)&#10; +  where 0.2510412633419037 = float(tensor(0.2510, device='cuda:0'))&#10; +    where tensor(0.2510, device='cuda:0') = &lt;built-in method mean of Tensor object at 0x78fbc0144af0&gt;()&#10;[+3 more lines; full report in element text]">rows = 64
+
+    @pytest.mark.parametrize("rows", [2, 64])
+    def test_gdn_decode_kernel_in_bf16_is_as_close_to_fp32_as_the_reference(rows):
+        """bf16 activations, fp32 state: the kernel and the bf16 reference round
+        in different places (the kernel convolves in fp32), so each is held
+        against the fp32 reference on the same inputs. Over eight steps the
+        kernel's output and state stay as near to it as the bf16 reference's."""
+        config, weights, conv, state, slots, _ = _gdn_case(torch.bfloat16, rows, 0)
+        conv_weight, a_log, dt_bias, norm_weight = weights
+        kernel = (conv.clone(), state.clone())
+        exact = (conv.float(), state.clone())
+        errors = {"kernel": [], "reference": [], "kernel state": [], "reference state": []}
+        for step in range(8):
+            positions = torch.full((rows,), 50 + step, device="cuda")
+            proj = gdn_decode_proj(config, rows, torch.bfloat16, "cuda", seed=step)
+            want = gdn_decode_reference(
+                config, proj.float(), *exact, slots, positions, conv_weight.float(), a_log, dt_bias,
+                norm_weight.float(), 1e-6,
+            )
+            reference = gdn_decode_reference(
+                config, proj, conv, state, slots, positions, conv_weight, a_log, dt_bias, norm_weight, 1e-6
+            )
+            got = gdn_decode(proj, *kernel, slots, positions, conv_weight, a_log, dt_bias, norm_weight, 1e-6)
+            assert got.dtype == torch.bfloat16
+            errors["kernel"].append(float((got.float() - want).abs().mean()))
+            errors["reference"].append(float((reference.float() - want).abs().mean()))
+            errors["kernel state"].append(float((kernel[1] - exact[1]).abs().mean()))
+            errors["reference state"].append(float((state - exact[1]).abs().mean()))
+&gt;           assert errors["kernel"][-1] &lt; 0.02 * float(want.abs().mean())
+E           AssertionError: assert 0.0061772787012159824 &lt; (0.02 * 0.2510412633419037)
+E            +  where 0.2510412633419037 = float(tensor(0.2510, device='cuda:0'))
+E            +    where tensor(0.2510, device='cuda:0') = &lt;built-in method mean of Tensor object at 0x78fbc0144af0&gt;()
+E            +      where &lt;built-in method mean of Tensor object at 0x78fbc0144af0&gt; = tensor([[0.6347, 0.2490, 0.0067,  ..., 1.1854, 0.4064, 0.1210],\n        [0.1112, 0.1198, 0.1939,  ..., 0.0253, 0.0441,... ..., 0.1707, 0.1841, 0.3895],\n        [0.3157, 0.5566, 0.2929,  ..., 0.4815, 0.0526, 0.0973]],\n       device='cuda:0').mean
+E            +        where tensor([[0.6347, 0.2490, 0.0067,  ..., 1.1854, 0.4064, 0.1210],\n        [0.1112, 0.1198, 0.1939,  ..., 0.0253, 0.0441,... ..., 0.1707, 0.1841, 0.3895],\n        [0.3157, 0.5566, 0.2929,  ..., 0.4815, 0.0526, 0.0973]],\n       device='cuda:0') = &lt;built-in method abs of Tensor object at 0x78fbc0147930&gt;()
+E            +          where &lt;built-in method abs of Tensor object at 0x78fbc0147930&gt; = tensor([[ 0.6347, -0.2490,  0.0067,  ..., -1.1854,  0.4064,  0.1210],\n        [-0.1112, -0.1198, -0.1939,  ..., -0.025...1707, -0.1841,  0.3895],\n        [-0.3157,  0.5566, -0.2929,  ...,  0.4815,  0.0526,  0.0973]],\n       device='cuda:0').abs
+
+tests/gpu/test_nano_vllm_qwen35_gpu.py:356: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_gpu" name="test_gdn_decode_kernel_rejects_what_it_cannot_take" time="0.201" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_chunked_delta_rule_equals_the_token_by_token_rule[1]" time="0.005" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_chunked_delta_rule_equals_the_token_by_token_rule[5]" time="0.004" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_chunked_delta_rule_equals_the_token_by_token_rule[64]" time="0.010" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_chunked_delta_rule_equals_the_token_by_token_rule[65]" time="0.011" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_chunked_delta_rule_equals_the_token_by_token_rule[150]" time="0.021" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_delta_rule_step_writes_the_value_at_the_key" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_config_reads_the_nested_text_config" time="0.007" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_config_fills_layer_types_from_the_interval" time="0.007" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_other_model_types_are_not_qwen35" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_loader_keeps_the_decoder_and_skips_vision_and_mtp" time="0.007" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_both_checkpoint_layouts_load_the_same_model" time="0.029" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_quantized_checkpoints_are_rejected_for_now" time="0.013" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_missing_tensors_are_reported" time="0.003" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_projections_are_stacked_at_load" time="0.008" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_static_decode_continues_the_prefill" time="0.104" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_static_prefill_in_pieces_equals_one_pass" time="0.048" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_static_cache_is_cleared_by_a_new_prompt" time="0.030" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_paged_prefill_and_decode_equal_the_static_path" time="0.069" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_paged_chunked_prefill_equals_one_pass" time="0.036" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_mixed_batch_decodes_and_prefills_in_one_forward" time="0.067" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_a_reused_state_slot_starts_from_no_state" time="0.068" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_the_decode_kernel_is_the_default_and_the_cpu_keeps_the_reference" time="0.083" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_decode_rows_reach_the_kernel_through_its_interface" time="0.072" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_decode_kernel_checks_its_arguments_before_launching" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_forward_batch_returns_logits_for_the_last_token_of_each_sequence" time="0.033" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_batches_without_state_slots_use_row_order" time="0.023" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_hybrid_cache_holds_kv_for_attention_layers_and_states_for_the_rest" time="0.008" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_speculative_verify_rows_are_refused" time="0.008" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_static_forward_matches_transformers[overrides0]" time="0.137" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_static_forward_matches_transformers[overrides1]" time="0.066" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_static_forward_matches_transformers[overrides2]" time="0.058" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_static_forward_matches_transformers[overrides3]" time="0.054" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_static_decode_matches_transformers_with_its_cache[overrides0]" time="0.121" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_static_decode_matches_transformers_with_its_cache[overrides1]" time="0.158" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_paged_forward_matches_transformers[overrides0]" time="0.134" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_paged_forward_matches_transformers[overrides1]" time="0.197" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_paged_forward_matches_transformers[overrides2]" time="0.131" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_paged_forward_matches_transformers[overrides3]" time="0.134" /><testcase classname="tests.unit.test_nano_vllm_qwen35_model" name="test_greedy_generation_matches_transformers" time="0.430" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_load_model_picks_the_class_from_the_checkpoint" time="0.009" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_engine_gives_the_model_a_state_pool_and_no_prefix_cache" time="0.004" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_speculative_decoding_is_refused" time="0.004" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_kv_sizing_on_cpu_is_the_default" time="0.004" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_engine_tokens_are_the_static_paths[mixed-False]" time="0.421" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_engine_tokens_are_the_static_paths[mixed-True]" time="0.470" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_engine_tokens_are_the_static_paths[prefill_first-False]" time="0.439" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_engine_tokens_are_the_static_paths[prefill_first-True]" time="0.405" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_more_requests_than_state_slots_wait_for_one[False]" time="0.213" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_more_requests_than_state_slots_wait_for_one[True]" time="0.240" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_preempted_sequences_recompute_their_state[mixed-False]" time="0.387" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_preempted_sequences_recompute_their_state[mixed-True]" time="0.366" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_preempted_sequences_recompute_their_state[prefill_first-False]" time="0.375" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_preempted_sequences_recompute_their_state[prefill_first-True]" time="0.373" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_decode_graphs_give_the_static_paths_tokens[4-False]" time="0.522" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_decode_graphs_give_the_static_paths_tokens[4-True]" time="0.516" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_decode_graphs_give_the_static_paths_tokens[2-False]" time="0.516" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_decode_graphs_give_the_static_paths_tokens[2-True]" time="0.516" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_decode_graphs_of_an_attention_only_model_have_no_state_row" time="0.191" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_abort_releases_the_state_slot" time="0.019" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_state_pool_assigns_and_reuses_slots" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_qwen35_engine" name="test_state_pool_refuses_a_prefix_cache" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_qwen35_server" name="test_default_chat_prompt_is_the_legacy_one" time="0.117" /><testcase classname="tests.unit.test_nano_vllm_qwen35_server" name="test_auto_uses_the_tokenizers_template_without_its_bos" time="0.003" /><testcase classname="tests.unit.test_nano_vllm_qwen35_server" name="test_auto_passes_enable_thinking" time="0.003" /><testcase classname="tests.unit.test_nano_vllm_qwen35_server" name="test_auto_without_a_template_falls_back_to_legacy" time="0.006" /><testcase classname="tests.unit.test_nano_vllm_qwen35_server" name="test_chat_template_is_validated_and_read_from_the_environment" time="0.001" /></testsuite></testsuites>

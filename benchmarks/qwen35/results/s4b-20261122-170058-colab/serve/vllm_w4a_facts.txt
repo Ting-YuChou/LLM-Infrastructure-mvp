@@ -1,0 +1,36 @@
+(APIServer pid=11310) INFO 11-23 01:17:43 [startup.py:38]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.34.0
+(APIServer pid=11310) INFO 11-23 01:17:46 [model.py:1041] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(APIServer pid=11310) INFO 11-23 01:17:47 [config.py:1097] Mamba cache mode is set to 'align' for Qwen3_5ForConditionalGeneration by default when prefix caching is enabled
+(APIServer pid=11310) INFO 11-23 01:17:47 [vllm.py:815] Auto-enabling VLLM_USE_BREAKABLE_CUDAGRAPH=1. Set VLLM_USE_BREAKABLE_CUDAGRAPH=0 to opt out.
+(EngineCore pid=11458) INFO 11-23 01:18:03 [core.py:153] Initializing a V1 LLM engine (v0.34.0) with config: model='/content/p0/q35/models/Qwen3.5-9B-AWQ-4bit', speculative_config=None, tokenizer='/content/p0/q35/models/Qwen3.5-9B-AWQ-4bit', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=8192, downl
+(EngineCore pid=11458) INFO 11-23 01:18:06 [__init__.py:949] Using MarlinLinearKernel for mixed-precision linear
+(EngineCore pid=11458) INFO 11-23 01:18:06 [compressed_tensors_wNa16.py:151] Using MarlinLinearKernel for CompressedTensorsWNA16
+(EngineCore pid=11458) INFO 11-23 01:18:06 [qwen_gdn_linear_attn.py:379] Using Triton/FLA GDN prefill kernel (requested=auto, head_k_dim=128).
+(EngineCore pid=11458) INFO 11-23 01:18:06 [cuda.py:549] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=11458) INFO 11-23 01:18:06 [flash_attn.py:1131] Using FlashAttention version 2
+(EngineCore pid=11458) INFO 11-23 01:18:10 [interface.py:1120] Setting attention block size to 576 tokens to ensure that attention page size is >= mamba page size.
+(EngineCore pid=11458) INFO 11-23 01:18:10 [interface.py:1144] Padding mamba page size by 9.92% to ensure that mamba page size and attention page size are exactly equal.
+(EngineCore pid=11458) INFO 11-23 01:18:10 [utils.py:419] Using LBNHC KV cache layout.
+(EngineCore pid=11458) INFO 11-23 01:18:14 [gpu_worker.py:795] Available KV cache memory: 31.22 GiB
+(EngineCore pid=11458) INFO 11-23 01:18:14 [kv_cache_utils.py:861] kv cache group sizes (576, 576, 576, 576)
+(EngineCore pid=11458) INFO 11-23 01:18:14 [qwen_triton_warmup.py:405] Warming up Qwen GDN Triton kernels for model_type=qwen3_5_text.
+(EngineCore pid=11458) INFO 11-23 01:18:17 [breakable_cudagraph.py:302] Breakable CUDA graph enabled
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:00<00:07,  6.53it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:09,  5.35it/s]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:00<00:08,  5.64it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:00<00:08, 
+Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   3%|▎         | 1/35 [00:00<00:03,  9.93it/s]Capturing CUDA graphs (FULL):   9%|▊         | 3/35 [00:00<00:03, 10.33it/s]Capturing CUDA graphs (FULL):  14%|█▍        | 5/35 [00:00<00:02, 10.27it/s]Capturing CUDA graphs (FULL):  20%|██        | 7/35 [00:00<00:02, 10.25it/s]Capturing 
+(EngineCore pid=11458) INFO 11-23 01:18:27 [gpu_worker.py:1175] Free memory on device (38.97/39.49 GiB) on startup. Desired GPU memory utilization is (1.0, 39.49 GiB). Actual usage is 7.9 GiB for consumed memory (weights + non-torch), 0.38 GiB for peak activation, and 0.71 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=32601345024` (30.36 GiB) to fit into r
+(EngineCore pid=11458) INFO 11-23 01:18:28 [extensible_kv_cache.py:693] Memory after warmup: 30.33 GiB free, 0.03 GiB committed to the KV cache, 1.31 GiB kept for transient activations (1.31 GiB allocated at peak, 0.82 GiB of torch reservation growth); 1595 KV cache blocks (28.04 GiB) fit within the requested 39.49 GiB. Torch may reserve up to 9.82 GiB.
+(EngineCore pid=11458) INFO 11-23 01:18:28 [kv_cache_utils.py:1168] GPU KV cache size: 622,201 tokens, Maximum concurrency for 8,192 tokens per request: 75.95x
+(EngineCore pid=11458) INFO 11-23 01:18:28 [extensible_kv_cache.py:536] Extended KV cache to 1595 blocks (28.05 GiB).
+(EngineCore pid=11458) INFO 11-23 01:18:28 [core.py:458] init engine (profile, create kv cache, warmup model) took 17.83 s
+(EngineCore pid=11458) INFO 11-23 01:18:28 [vllm.py:815] Auto-enabling VLLM_USE_BREAKABLE_CUDAGRAPH=1. Set VLLM_USE_BREAKABLE_CUDAGRAPH=0 to opt out.
+(APIServer pid=11310) WARNING 11-23 01:18:30 [serving.py:320] The chat template requires system-first ordering, so inline system messages in /v1/messages requests (e.g. Claude Code's per-turn reminders) are merged into the leading system prompt. Each new one changes the prompt prefix, so the rest of the conversation misses the prefix cache. Pass a --chat-template that accepts non-leading system me
+(APIServer pid=11310) INFO 11-23 01:18:30 [launcher.py:197] Route: /version, Methods: GET
+(APIServer pid=11310) INFO 11-23 01:18:50 [loggers.py:335] Engine 000: Avg prompt throughput: 614.4 tokens/s, Avg generation throughput: 69.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.3%, Prefix cache hit rate: 0.0%
+(APIServer pid=11310) INFO 11-23 01:19:00 [loggers.py:335] Engine 000: Avg prompt throughput: 409.6 tokens/s, Avg generation throughput: 58.6 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=11310) INFO 11-23 01:19:10 [loggers.py:335] Engine 000: Avg prompt throughput: 921.6 tokens/s, Avg generation throughput: 3.0 tokens/s, Running: 12 reqs, Waiting: 4 reqs, GPU KV cache usage: 4.2%, Prefix cache hit rate: 0.0%
+(APIServer pid=11310) INFO 11-23 01:19:20 [loggers.py:335] Engine 000: Avg prompt throughput: 5631.7 tokens/s, Avg generation throughput: 816.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=11310) INFO 11-23 01:19:30 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=11310) INFO 11-23 01:19:40 [loggers.py:335] Engine 000: Avg prompt throughput: 3513.3 tokens/s, Avg generation throughput: 11.4 tokens/s, Running: 11 reqs, Waiting: 5 reqs, GPU KV cache usage: 7.5%, Prefix cache hit rate: 3.3%
+(APIServer pid=11310) INFO 11-23 01:19:50 [loggers.py:335] Engine 000: Avg prompt throughput: 8928.3 tokens/s, Avg generation throughput: 394.1 tokens/s, Running: 15 reqs, Waiting: 1 reqs, GPU KV cache usage: 9.4%, Prefix cache hit rate: 13.4%
+(APIServer pid=11310) INFO 11-23 01:20:00 [loggers.py:335] Engine 000: Avg prompt throughput: 7456.0 tokens/s, Avg generation throughput: 601.5 tokens/s, Running: 13 reqs, Waiting: 0 reqs, GPU KV cache usage: 8.7%, Prefix cache hit rate: 35.8%
+(APIServer pid=11310) INFO 11-23 01:20:10 [loggers.py:335] Engine 000: Avg prompt throughput: 4575.8 tokens/s, Avg generation throughput: 891.7 tokens/s, Running: 16 reqs, Waiting: 0 reqs, GPU KV cache usage: 10.2%, Prefix cache hit rate: 58.5%

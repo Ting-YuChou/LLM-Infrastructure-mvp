@@ -1,0 +1,20 @@
+[
+  {
+    "label": "nano_bf16_triton_cuda",
+    "model": "Qwen3.5-9B",
+    "batch": 1,
+    "input_len": 128,
+    "output_len": 128,
+    "method": "nano decode CUDA graphs, attention triton, linear cuda, GDN decode kernel, norms kernels",
+    "decode_ms_per_step": 13.00728640944189,
+    "decode_ms_p50": 13.004813999941689,
+    "decode_tok_per_s": 76.87998622634369,
+    "decode_steps_measured": 127,
+    "prefill_s": 0.07842140200000358,
+    "warm_up_s": 0.2,
+    "kv_blocks": 34265,
+    "gpu_gib": 33.52,
+    "graph_replay_ms": 12.762149799997738,
+    "profiled_steps": 64
+  }
+]

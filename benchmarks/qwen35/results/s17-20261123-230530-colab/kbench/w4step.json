@@ -1,0 +1,38 @@
+[
+  {
+    "rows": 1024,
+    "same_bits": true,
+    "ms": {
+      "dequantize + cublas": 72.67346159997032,
+      "prefetch": 69.25417180000295,
+      "cublas bf16": 60.86947900002997,
+      "dequantize alone": 15.037959600067552
+    },
+    "saved_ms": 3.4192897999673733,
+    "share_of_dequantize_hidden": 0.28967255509040235
+  },
+  {
+    "rows": 2048,
+    "same_bits": true,
+    "ms": {
+      "dequantize + cublas": 125.69210560004649,
+      "prefetch": 121.6045934000249,
+      "cublas bf16": 113.95979419994546,
+      "dequantize alone": 15.038090799953352
+    },
+    "saved_ms": 4.087512200021592,
+    "share_of_dequantize_hidden": 0.3483978613102952
+  },
+  {
+    "rows": 4096,
+    "same_bits": true,
+    "ms": {
+      "dequantize + cublas": 230.7510447999448,
+      "prefetch": 227.16943819996231,
+      "cublas bf16": 219.4762821999575,
+      "dequantize alone": 15.059851400019397
+    },
+    "saved_ms": 3.5816065999824787,
+    "share_of_dequantize_hidden": 0.3176658105410143
+  }
+]

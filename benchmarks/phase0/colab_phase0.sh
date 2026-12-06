@@ -23,6 +23,7 @@
 # work), P0_RUN_ID, P0_STEPS, P0_CONCURRENCY (default 1..128: 40 GB leaves room
 # for ~145k KV tokens, so 256 concurrent 1280-token requests would just queue),
 # and every P1_* / P2_* / P3_* variable that is set (see benchmarks/phase{1,2,3}/run_phase*.sh).
+# BENCH_PHASE=qwen35 (benchmarks/qwen35/run_qwen35.sh, the Qwen3.5-9B line) passes every Q35_* variable.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -54,6 +55,8 @@ upload_code() {
   paths+=(tests/unit/tiny_llama.py src/monitoring/metrics.py src/api/model_routing.py
     config/model_routing.nano.json config/nano_vllm_config.yaml)
   if [[ -d "${REPO_DIR}/tests/gpu" ]]; then paths+=(tests/gpu); fi
+  # The Qwen3.5 tests' checkpoint builder (benchmarks/qwen35).
+  if [[ -f "${REPO_DIR}/tests/unit/tiny_qwen35.py" ]]; then paths+=(tests/unit/tiny_qwen35.py); fi
   tarball="$(mktemp -d)/p0code.tgz"
   (cd "${REPO_DIR}" &&
     COPYFILE_DISABLE=1 tar --no-mac-metadata --exclude results --exclude __pycache__ \
@@ -66,7 +69,7 @@ upload_code() {
 
 run() {
   local env_args=(--env "P0_RUN_ID=${RUN_ID}" --env "BENCH_PHASE=${PHASE}") name names=()
-  for name in P0_STEPS P0_CONCURRENCY P0_SGLANG_SPEC ${!P1_@} ${!P2_@} ${!P3_@}; do
+  for name in P0_STEPS P0_CONCURRENCY P0_SGLANG_SPEC ${!P1_@} ${!P2_@} ${!P3_@} ${!Q35_@}; do
     if [[ -n "${!name:-}" ]]; then env_args+=(--env "${name}=${!name}"); names+=("${name}"); fi
   done
   # The kernel keeps every --env of earlier runs; the launcher drops those.
