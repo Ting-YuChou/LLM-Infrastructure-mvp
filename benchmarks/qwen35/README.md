@@ -9,13 +9,14 @@ cache, fp32 recurrent states and an exact bf16 `lm_head`.
 ## Highlights
 
 - **Speculative decoding**, 24 cells of real text: nano with its drafter has the highest tok/s in
-  every cell against the best of eight opponent servers, 1.15x to 2.09x (geometric mean 1.42x).
-- **Serving without speculative decoding**, 13 cells: the highest tok/s (geometric mean 1.12x),
-  and the lowest TTFT p50 and mean E2EL in every cell.
+  every cell against the best of up to eight opponent servers, 1.15x to 2.09x (geometric mean
+  1.42x).
+- **Serving without speculative decoding**, 13 cells: the highest tok/s in 12 and a tie in the
+  13th (geometric mean 1.12x), and the lowest TTFT p50 and mean E2EL in every cell.
 - **Offline decode**: a step takes 0.95x to 0.99x of vLLM's time at batch 1 to 256, and 0.94x to
   0.98x at 4k to 32k tokens of context.
 - **Long reasoning** (thinking on, up to 16k output tokens) with drafters: 1.86x the best vLLM
-  server's tok/s at c1 and 1.29x at c16.
+  server's tok/s at c1 and 1.28x at c16.
 - **Opt-in int8 KV cache**: +18% tok/s on long outputs at c16 and c64, 1.59x vLLM's own 8-bit
   cache, with GSM8K accuracy unchanged.
 - **Same model**: wikitext-2 perplexity 8.692 against vLLM's 8.698, top-1 agreement 98.68%.
@@ -23,8 +24,9 @@ cache, fp32 recurrent states and an exact bf16 `lm_head`.
 ## Speculative decoding
 
 nano's tok/s over the best opponent server in each cell. The opponents: vLLM with no drafter, with
-MTP 1, 2 and 3 and with DFlash 7 and 15; SGLang with no drafter and with NEXTN. Real prompts, up to
-256 output tokens, greedy unless marked, all servers on one VM (run
+MTP 1, 2 and 3 and with DFlash 7 and 15; SGLang with no drafter and with NEXTN (the sampled and
+shared-prefix cells ran vLLM with no drafter, with MTP 3 and with DFlash 7 and 15). Real prompts, up
+to 256 output tokens, greedy unless marked, all servers on one VM (run
 [`q6`](results/q6-20261128-012931-colab/summary.md)).
 
 | workload | c1 | c4 | c16 | c64 |
@@ -57,8 +59,8 @@ nano / vLLM / SGLang.
 | c16, prompts sharing 4,096-token prefixes, 128 output tokens | 718 / 643 / 560 | 209 / 275 / 1,157 | 2,845 / 3,174 / 3,657 |
 | Poisson arrivals, 4 req/s | 966 / 954 / 958 | 118 / 225 / 125 | 3,020 / 4,034 / 3,632 |
 
-Cells won, counting nano's better server (with or without its drafter) against the opponents' best
-server for each metric:
+Cells where nano is as good or better, counting nano's better server (with or without its drafter)
+against the opponents' best server for each metric:
 
 | metric | speculative (24 cells) | without (13 cells) |
 |---|---|---|
@@ -102,7 +104,7 @@ At 4,096 to 32,768 tokens of context (batch 1 to 64), nano's step takes 0.94x to
 | c16, 16 × 16,384 | 1,530 | 1,412 (SGLang) | 1.08 |
 | c64, 64 × 8,192 | 2,937 | 2,749 (vLLM) | 1.07 |
 | long reasoning c1, with drafters | 985 | 531 (vLLM DFlash 15) | 1.86 |
-| long reasoning c16, with drafters | 3,058 | 2,367 (vLLM DFlash 15) | 1.29 |
+| long reasoning c16, with drafters | 3,058 | 2,383 (vLLM DFlash 7) | 1.28 |
 
 - The first three rows: random 1,024-token prompts, output to the length shown (runs
   [`q7a`](results/q7a-20261129-054740-colab/q7a_tables.md) and
