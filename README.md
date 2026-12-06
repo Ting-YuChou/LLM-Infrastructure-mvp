@@ -28,7 +28,7 @@ A complete end-to-end infrastructure for large language model training and deplo
   - ✅ OpenAI-Compatible API
   - ✅ Streaming Generation Support
   - ✅ Model Quantization (INT8/INT4)
-  - ✅ [nano_vllm](src/serving/nano_vllm/README.md): an engine written from scratch, with its own Triton/CUDA kernels; decodes faster than vLLM 0.19.1 on A100 (BF16, FP8 KV, W4A16)
+  - ✅ [nano_vllm](src/serving/nano_vllm/README.md): an engine written from scratch, with its own Triton/CUDA kernels; on A100, Llama 3.1 8B decodes faster than vLLM 0.19.1 (BF16, FP8 KV, W4A16), and [Qwen3.5-9B](benchmarks/qwen35/README.md) serves more tok/s than vLLM 0.34.0 and SGLang 0.5.23
   - ✅ Lossless speculative decoding in nano_vllm with the public DFlash drafter: on the AWQ checkpoint it serves 1.09× to 2.02× the tokens per second of vLLM 0.33.0 with the same drafter ([results](#nano_vllm-speculative-decoding))
 
 - **Production-Ready Infrastructure**

@@ -7,12 +7,17 @@ and with 4-bit weights, greedy or sampled. With the public DFlash drafter it
 does lossless speculative decoding, and on the AWQ checkpoint it serves more
 tokens per second than vLLM 0.33.0 with the same drafter at every load measured.
 
-All numbers below come from a Google Colab A100-SXM4-40GB with Llama 3.1 8B
-Instruct. Each comparison was measured in a single run on a single VM, except
-the speculative decoding baselines, which come from an earlier VM of the same
-type. Nothing has been measured on other GPUs.
+It also serves Qwen3.5-9B, a hybrid of Gated DeltaNet and attention layers.
+Against vLLM 0.34.0 and SGLang 0.5.23, loading the same 4-bit checkpoint on the
+same GPU, nano has the highest tok/s in every cell of the final comparison but
+one tie, with or without speculative decoding
+([results](#results-qwen35-9b)).
 
-## Results
+All numbers below come from a Google Colab A100-SXM4-40GB. Each Llama 3.1 8B
+comparison was measured in a single run on a single VM, except the speculative
+decoding baselines, which come from an earlier VM of the same type.
+
+## Results: Llama 3.1 8B
 
 ### Speculative decoding (DFlash drafter)
 
@@ -159,6 +164,121 @@ measured in that same run, and SGLang was not part of it.
 - **Starting point**: the first version of nano took 44.1 ms per token at b=1
   and 619 ms per decode step at b=16. It now takes 12.05 and 14.13 ms.
 
+## Results: Qwen3.5-9B
+
+Qwen3.5-9B has 24 Gated DeltaNet layers, which keep a fixed-size recurrent
+state per sequence, and 8 attention layers. nano, vLLM 0.34.0 and SGLang 0.5.23
+load the same 4-bit checkpoint, `cyankiwi/Qwen3.5-9B-AWQ-4bit`. nano runs it
+losslessly by default (bf16 KV cache, fp32 recurrent states, an exact bf16
+`lm_head`): wikitext-2 perplexity 8.692 against vLLM's 8.698, top-1 agreement
+98.68%
+([q6 quality](../../../benchmarks/qwen35/results/q6-20261128-012931-colab/quality/quality.md)).
+Every table links the run it comes from.
+
+### Speculative decoding
+
+nano loads the public DFlash drafter, `z-lab/Qwen3.5-9B-DFlash`, in 4 bits.
+Each cell is nano's tok/s over the best opponent server: vLLM without a drafter,
+with MTP 1, 2 and 3 and with DFlash 7 and 15, and SGLang without a drafter and
+with NEXTN (the sampled and shared-prefix cells ran vLLM without a drafter, with
+MTP 3 and with DFlash 7 and 15). Real prompts, up to 256 output tokens, greedy
+unless marked, all servers on one VM
+([q6 summary](../../../benchmarks/qwen35/results/q6-20261128-012931-colab/summary.md#speculative-decoding)):
+
+| workload | c=1 | c=4 | c=16 | c=64 |
+|---|---:|---:|---:|---:|
+| alpaca | 1.44× | 1.41× | 1.31× | 1.15× |
+| humaneval | 1.64× | 1.44× | 1.17× | 1.38× |
+| gsm8k | 1.58× | | 1.33× | |
+| gsm8k, thinking on | 1.58× | | 1.34× | |
+| long prompts | 1.38× | | 1.15× | |
+| alpaca, sampled | 1.35× | | 1.35× | |
+| humaneval, sampled | 1.64× | | 1.18× | |
+| docqa (shared prefixes) | 1.53× | | 1.27× | 1.28× |
+| fewshot (shared prefixes) | 1.61× | | 1.79× | 2.09× |
+
+Geometric mean 1.42×. For example, humaneval c=1: 1,110 tok/s against vLLM
+DFlash 15's 677; humaneval c=64: 4,616 against vLLM DFlash 7's 3,336.
+
+### Serving without a drafter
+
+Random 1,024-token prompts and 256 output tokens unless noted, greedy, all
+servers on one VM; each cell lists nano / vLLM / SGLang
+([q6 summary](../../../benchmarks/qwen35/results/q6-20261128-012931-colab/summary.md#serving)):
+
+| workload | tok/s | TTFT p50 (ms) | mean E2EL (ms) |
+|---|---|---|---|
+| c=1, prompts sent before | 179 / 151 / 151 | 25 / 57 / 105 | 1,426 / 1,698 / 1,695 |
+| c=16, prompts sent before | 1,586 / 1,277 / 1,266 | 114 / 507 / 839 | 2,573 / 3,198 / 3,233 |
+| c=64, prompts sent before | 2,106 / 1,804 / 644 | 491 / 733 / 3,611 | 7,728 / 9,027 / 23,963 |
+| c=16, new prompts, 128 output tokens | 926 / 816 / 828 | 473 / 640 / 868 | 2,203 / 2,501 / 2,471 |
+| c=64, sampled | 2,090 / 1,754 / 649 | 492 / 597 / 3,599 | 7,784 / 9,289 / 23,773 |
+| c=16, shared 4,096-token prefixes, 128 output tokens | 718 / 643 / 560 | 209 / 275 / 1,157 | 2,845 / 3,174 / 3,657 |
+| Poisson arrivals, 4 req/s | 966 / 954 / 958 | 118 / 225 / 125 | 3,020 / 4,034 / 3,632 |
+
+Over the run's 13 cells, nano has the highest tok/s (geometric mean 1.12×; one
+cell, a stream paced at 2 tok/s, is a tie) and the lowest TTFT p50 and mean
+E2EL. It loses TPOT p50 and ITL p99 in some c=16 and c=64 cells, where the
+winning server runs fewer sequences at a time and its queued requests pay for
+it in TTFT and tok/s, and ITL p99 for a stream next to arriving long prompts
+(121 ms against vLLM's 64).
+
+### Offline decode
+
+ms a decode step with async scheduling, both engines on one VM
+([q6d](../../../benchmarks/qwen35/results/q6d-20261128-171658-colab/offline));
+b=256 compares medians:
+
+| batch | nano | vLLM | nano / vLLM |
+|---|---:|---:|---:|
+| 1 | 6.15 | 6.40 | 0.96 |
+| 16 | 8.07 | 8.46 | 0.95 |
+| 64 | 15.44 | 16.31 | 0.95 |
+| 128 | 26.12 | 26.92 | 0.97 |
+| 256 | 45.43 | 45.87 | 0.99 |
+
+At 4,096 to 32,768 tokens of context (batch 1 to 64), nano's step takes 0.94×
+to 0.98× of vLLM's
+([q7a2 tables](../../../benchmarks/qwen35/results/q7a2-20261129-152311-colab/q7a2_tables.md)).
+
+### Long outputs
+
+| workload | nano tok/s | best opponent | nano / best | run |
+|---|---:|---|---:|---|
+| c=1, 2 × 16,384 output tokens | 174.7 | 155.1 (SGLang) | 1.13× | [q7a](../../../benchmarks/qwen35/results/q7a-20261129-054740-colab/q7a_tables.md) |
+| c=16, 16 × 16,384 | 1,530 | 1,412 (SGLang) | 1.08× | [q7a](../../../benchmarks/qwen35/results/q7a-20261129-054740-colab/q7a_tables.md) |
+| c=64, 64 × 8,192 | 2,937 | 2,749 (vLLM) | 1.07× | [q7f](../../../benchmarks/qwen35/results/q7f-20261130-163026-colab/q7f_tables.md) |
+| long reasoning c=1, with drafters | 985 | 531 (vLLM DFlash 15) | 1.86× | [q7h](../../../benchmarks/qwen35/results/q7h-20261130-201409-colab/q7h_tables.md), [q7b](../../../benchmarks/qwen35/results/q7b-20261129-162119-colab/q7b_tables.md) |
+| long reasoning c=16, with drafters | 3,058 | 2,383 (vLLM DFlash 7) | 1.28× | [q7h](../../../benchmarks/qwen35/results/q7h-20261130-201409-colab/q7h_tables.md), [q7b](../../../benchmarks/qwen35/results/q7b-20261129-162119-colab/q7b_tables.md) |
+
+The first three rows: random 1,024-token prompts, a row's servers on one VM.
+Long reasoning: MATH-500's level-5 problems, thinking on, greedy, up to 16,384
+output tokens; nano comes from q7h and vLLM from q7b, two VMs (SGLang was not
+run).
+
+### int8 KV cache (opt-in)
+
+`KV_CACHE_DTYPE=fp8` stores the attention layers' KV in 8 bits, as int8 codes by
+default (`NANO_KV_CODEC=fp8` for e4m3): 16.25 KiB a token against bf16's 32.
+Long outputs on one VM
+([q5c tables](../../../benchmarks/qwen35/results/q5c-20261205-023322-colab/q5c_tables.md)):
+
+| 1,024-token prompts | bf16 KV | int8 KV |
+|---|---:|---:|
+| c=16, 16 × 16,384 tokens: tok/s | 1,533 | 1,804 (+17.7%) |
+| c=64, 64 × 8,192 tokens: tok/s | 2,939 | 3,491 (+18.8%) |
+| c=64: ITL p99 (ms) | 27.3 | 21.3 (−22%) |
+
+On the same VM, vLLM's only 8-bit KV cache on the A100 (`--kv-cache-dtype
+int8_per_token_head`) ran c=64 at 2,200 tok/s, 0.80× its bf16 cache; nano's int8
+cache is 1.59× that. Against nano's bf16 cache, wikitext-2 perplexity changes by
++0.00% and top-1 agreement is 98.69%
+([q5b tables](../../../benchmarks/qwen35/results/q5b-20261205-000409-colab/q5b_tables.md)).
+On all 1,319 GSM8K test problems (greedy, thinking off), nano int8 scores
+94.77%, nano bf16 94.69% and vLLM bf16 95.22%; neither gap to vLLM is
+significant (McNemar p = 0.31 and 0.19;
+[q5d tables](../../../benchmarks/qwen35/results/q5d-20261205-050518-colab/q5d_tables.md)).
+
 ## What's inside
 
 Engine:
@@ -199,6 +319,20 @@ Kernels (`kernels/`):
   residual add + RMSNorm, and SiLU-and-mul
 - `linear.py`, `csrc/gemv_bf16.cu`: the BF16 decode GEMV, in Triton and in CUDA
 
+Qwen3.5-9B (`qwen35.py`):
+
+- Recurrent-state slots, and checkpoints of those states kept in KV blocks,
+  which give the hybrid model a prefix cache (`state_pool.py`)
+- Gated DeltaNet kernels: a layer's decode step in one launch
+  (`kernels/gdn.py`); prefill with a CUDA delta rule, or FLA's chunked rule for
+  long prompts (`gdn_prefill.py`, `gdn_rule.py`, `fla_gdn.py`); a speculative
+  step's verify and commit, one launch each (`gdn_verify.py`)
+- W4A16 for the checkpoint's group-32 scales (`w4a16_g32.py`,
+  `csrc/w4a16_g32*.cu`), and the 248k-vocabulary `lm_head` in two stages: int8
+  logits pick the candidate rows, bf16 computes only those (`two_stage_head.py`)
+- Triton launches without Triton's per-launch host work (`fast_launch.py`), and
+  the 8-bit KV cache in int8 or e4m3 codes (`kv_pairs.py`)
+
 ## Run it
 
 ```bash
@@ -212,6 +346,11 @@ fp8` turns on the FP8 KV cache. `engine.speculative_model` (a DFlash drafter,
 for example `z-lab/LLaMA3.1-8B-Instruct-DFlash-UltraChat`) turns on speculative
 decoding; `engine.speculative_weight_quant: w4a16` quantizes the drafter to 4
 bits at load.
+
+For Qwen3.5-9B, point `model.name` at the BF16 checkpoint or at a
+compressed-tensors 4-bit one such as `cyankiwi/Qwen3.5-9B-AWQ-4bit` (quantizing
+at load is Llama only). The settings behind its results are in
+[benchmarks/qwen35/README.md](../../../benchmarks/qwen35/README.md#run-it).
 
 The benchmarks run on Colab through a single driver script, which starts a VM,
 runs the steps and downloads the results:
@@ -244,6 +383,11 @@ needs a GPU.
 | TTFT with piecewise CUDA graphs | [ttft summary](../../../benchmarks/phase2/results/ttft-20261023-041614-colab/summary.md) | [phase2 README](../../../benchmarks/phase2/README.md) |
 | Decode attention kernel | [run5 kbench](../../../benchmarks/phase1/results/20261022-p1-run5/kbench/kbench.md) | [phase1 README](../../../benchmarks/phase1/README.md) |
 | Baseline and roofline | [phase0 summary](../../../benchmarks/phase0/results/20261022-colab-a100-40gb/summary.md) | [phase0 README](../../../benchmarks/phase0/README.md) |
+| Qwen3.5-9B: speculative decoding and serving vs vLLM / SGLang | [q6 summary](../../../benchmarks/qwen35/results/q6-20261128-012931-colab/summary.md) | [qwen35 README](../../../benchmarks/qwen35/README.md) |
+| Qwen3.5-9B: quality vs vLLM | [q6 quality](../../../benchmarks/qwen35/results/q6-20261128-012931-colab/quality/quality.md) | same |
+| Qwen3.5-9B: offline decode | [q6d offline](../../../benchmarks/qwen35/results/q6d-20261128-171658-colab/offline), [q7a2 tables](../../../benchmarks/qwen35/results/q7a2-20261129-152311-colab/q7a2_tables.md) | same |
+| Qwen3.5-9B: long outputs and long reasoning | [q7a](../../../benchmarks/qwen35/results/q7a-20261129-054740-colab/q7a_tables.md), [q7f](../../../benchmarks/qwen35/results/q7f-20261130-163026-colab/q7f_tables.md), [q7h](../../../benchmarks/qwen35/results/q7h-20261130-201409-colab/q7h_tables.md), [q7b](../../../benchmarks/qwen35/results/q7b-20261129-162119-colab/q7b_tables.md) tables | same |
+| Qwen3.5-9B: int8 KV cache (speed, quality, GSM8K) | [q5c](../../../benchmarks/qwen35/results/q5c-20261205-023322-colab/q5c_tables.md), [q5b](../../../benchmarks/qwen35/results/q5b-20261205-000409-colab/q5b_tables.md), [q5d](../../../benchmarks/qwen35/results/q5d-20261205-050518-colab/q5d_tables.md) tables | same |
 
 Every run, including failures and fixes, is logged in `LOG.md` in each
 `benchmarks/phase*/` directory.
