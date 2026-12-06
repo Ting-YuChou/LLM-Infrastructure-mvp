@@ -1,0 +1,54 @@
+{
+  "label": "gdn_verify",
+  "kernels_profiled": 8,
+  "total_kernel_us": 1352.416,
+  "dram_GBps_over_kernel_time": 751.6636301256418,
+  "time_by_category": {
+    "other": {
+      "us": 1352.416,
+      "frac": 1.0
+    }
+  },
+  "kernels": [
+    {
+      "name": "_gdn_verify_kernel",
+      "category": "other",
+      "launches": 4,
+      "time_us": 704.2239999999999,
+      "time_frac": 0.5207155194851288,
+      "avg_us": 176.05599999999998,
+      "dram_pct": 35.1397515,
+      "mem_pct": 35.1397515,
+      "dram_GBps": 541.9048484573091,
+      "sm_pct": 28.090805,
+      "achieved_occ": 11.37960775,
+      "theoretical_occ": 12.5,
+      "regs": 255.0,
+      "l2_hit": 21.3393665,
+      "top_stalls": [
+        "long_scoreboard",
+        "wait"
+      ]
+    },
+    {
+      "name": "_gdn_commit_kernel",
+      "category": "other",
+      "launches": 4,
+      "time_us": 648.192,
+      "time_frac": 0.4792844805148712,
+      "avg_us": 162.048,
+      "dram_pct": 56.191472000000005,
+      "mem_pct": 56.191472000000005,
+      "dram_GBps": 979.554699842022,
+      "sm_pct": 21.7862535,
+      "achieved_occ": 11.50635075,
+      "theoretical_occ": 12.5,
+      "regs": 255.0,
+      "l2_hit": 56.846237,
+      "top_stalls": [
+        "long_scoreboard",
+        "lg_throttle"
+      ]
+    }
+  ]
+}

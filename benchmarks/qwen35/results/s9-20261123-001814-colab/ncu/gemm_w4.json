@@ -1,0 +1,138 @@
+{
+  "label": "gemm_w4",
+  "kernels_profiled": 23,
+  "total_kernel_us": 12279.168,
+  "dram_GBps_over_kernel_time": 336.25078963004665,
+  "time_by_category": {
+    "gemm": {
+      "us": 11983.36,
+      "frac": 0.975909768479428
+    },
+    "other": {
+      "us": 295.808,
+      "frac": 0.02409023152057208
+    }
+  },
+  "kernels": [
+    {
+      "name": "void <unnamed>::gemm_w4g32_large_kernel<4, 2>",
+      "category": "gemm",
+      "launches": 6,
+      "time_us": 3881.824,
+      "time_frac": 0.3161308648924748,
+      "avg_us": 646.9706666666667,
+      "dram_pct": 24.775323,
+      "mem_pct": 51.476504166666665,
+      "dram_GBps": 461.9984893699457,
+      "sm_pct": 67.34837466666667,
+      "achieved_occ": 12.474902333333333,
+      "theoretical_occ": 12.5,
+      "regs": 254.0,
+      "l2_hit": 82.14515899999999,
+      "top_stalls": [
+        "wait",
+        "math_pipe_throttle"
+      ]
+    },
+    {
+      "name": "void <unnamed>::gemm_w4g32_kernel<4, 64, 256>",
+      "category": "gemm",
+      "launches": 8,
+      "time_us": 3040.288,
+      "time_frac": 0.2475972313433614,
+      "avg_us": 380.036,
+      "dram_pct": 13.764202375,
+      "mem_pct": 27.311234374999998,
+      "dram_GBps": 205.21445863023504,
+      "sm_pct": 65.21521925,
+      "achieved_occ": 12.4976325,
+      "theoretical_occ": 12.5,
+      "regs": 239.0,
+      "l2_hit": 83.82785625,
+      "top_stalls": [
+        "wait",
+        "math_pipe_throttle"
+      ]
+    },
+    {
+      "name": "void <unnamed>::gemm_w4g32_large_kernel<4, 1>",
+      "category": "gemm",
+      "launches": 5,
+      "time_us": 2781.152,
+      "time_frac": 0.22649352138516227,
+      "avg_us": 556.2304,
+      "dram_pct": 14.359170599999999,
+      "mem_pct": 46.160921200000004,
+      "dram_GBps": 174.87234354684676,
+      "sm_pct": 68.9324558,
+      "achieved_occ": 12.461444199999999,
+      "theoretical_occ": 12.5,
+      "regs": 254.0,
+      "l2_hit": 89.1503948,
+      "top_stalls": [
+        "wait",
+        "math_pipe_throttle"
+      ]
+    },
+    {
+      "name": "ampere_bf16_s16816gemm_bf16_256x128_ldg8_f2f_stages_64x3_tn",
+      "category": "gemm",
+      "launches": 1,
+      "time_us": 1515.4240000000002,
+      "time_frac": 0.12341422480741368,
+      "avg_us": 1515.4240000000002,
+      "dram_pct": 24.234647,
+      "mem_pct": 46.6291,
+      "dram_GBps": 376.8845102096838,
+      "sm_pct": 87.495539,
+      "achieved_occ": 12.491039,
+      "theoretical_occ": 12.5,
+      "regs": 238.0,
+      "l2_hit": 84.437804,
+      "top_stalls": [
+        "wait",
+        "math_pipe_throttle"
+      ]
+    },
+    {
+      "name": "ampere_bf16_s16816gemm_bf16_128x256_ldg8_f2f_stages_64x3_tn",
+      "category": "gemm",
+      "launches": 1,
+      "time_us": 764.672,
+      "time_frac": 0.06227392605101584,
+      "avg_us": 764.672,
+      "dram_pct": 25.41997,
+      "mem_pct": 46.235923,
+      "dram_GBps": 395.3170195848678,
+      "sm_pct": 86.698345,
+      "achieved_occ": 12.46449,
+      "theoretical_occ": 12.5,
+      "regs": 238.0,
+      "l2_hit": 82.674478,
+      "top_stalls": [
+        "wait",
+        "math_pipe_throttle"
+      ]
+    },
+    {
+      "name": "<unnamed>::dequantize_w4g32_kernel",
+      "category": "other",
+      "launches": 2,
+      "time_us": 295.808,
+      "time_frac": 0.02409023152057208,
+      "avg_us": 147.904,
+      "dram_pct": 76.455909,
+      "mem_pct": 76.455909,
+      "dram_GBps": 1189.277504327131,
+      "sm_pct": 24.282344000000002,
+      "achieved_occ": 91.55823849999999,
+      "theoretical_occ": 100.0,
+      "regs": 32.0,
+      "l2_hit": 83.0107385,
+      "top_stalls": [
+        "mio_throttle",
+        "long_scoreboard"
+      ]
+    }
+  ]
+}

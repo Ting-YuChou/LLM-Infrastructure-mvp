@@ -163,7 +163,9 @@ measured in that same run, and SGLang was not part of it.
 
 Engine:
 
-- Continuous batching, with chunked prefill mixed into decode steps (`scheduler.py`)
+- Continuous batching, with chunked prefill mixed into decode steps; each
+  step's prefill chunks fill its token budget, cutting the last prompt
+  (`scheduler.py`, `fill_prefill_budget`)
 - Paged KV cache sized from free GPU memory, plus a radix-tree prefix cache
   written in C++ with nanobind (`block_manager.py`, `csrc/radix_tree.cpp`)
 - The engine core runs in its own process with async scheduling: step N+1

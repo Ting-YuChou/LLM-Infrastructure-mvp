@@ -1,0 +1,908 @@
+[
+  {
+    "shape": "gdn in_proj",
+    "n": 12288,
+    "k": 4096,
+    "dense": 64,
+    "calls": 24,
+    "rows": 256,
+    "dequantize_us": 116.8207600005644,
+    "auto_tile": "64x256",
+    "marlin_max_diff_of_rms": 0.02187059260904789,
+    "marlin_same_bits": 0.9993915557861328,
+    "us": {
+      "nano": 187.42712000062056,
+      "nano 64x256 x1": 187.24007999935566,
+      "nano 64x256 x2": 203.48565999938728,
+      "nano 64x128 x1": 227.58113999998386,
+      "nano 64x128 x2": 239.62173999962033,
+      "nano 128x128 x1": 202.49683999963963,
+      "nano 128x128 x2": 215.1491199992961,
+      "dequantize + cublas": 231.46684000039386,
+      "cublas bf16": 123.34386000020459,
+      "marlin": 174.862659999917
+    },
+    "best_tile": "64x256 x1",
+    "nano_gb_per_s": 198.7824173997693,
+    "share_of_bandwidth": 0.1278343520255751
+  },
+  {
+    "shape": "gdn in_proj",
+    "n": 12288,
+    "k": 4096,
+    "dense": 64,
+    "calls": 24,
+    "rows": 512,
+    "dequantize_us": 116.8207600005644,
+    "auto_tile": "64x256",
+    "marlin_max_diff_of_rms": 0.0218962375074625,
+    "marlin_same_bits": 0.9997018575668335,
+    "us": {
+      "nano": 324.3150200000855,
+      "nano 64x256 x1": 323.949180000227,
+      "nano 64x256 x2": 329.26394000014625,
+      "nano 64x128 x1": 405.6182199997238,
+      "nano 64x128 x2": 401.69491999904494,
+      "nano 128x128 x1": 354.6487799997067,
+      "nano 128x128 x2": 356.20443999960116,
+      "dequantize + cublas": 345.0027400003819,
+      "cublas bf16": 242.4305399995319,
+      "marlin": 324.65303999970274
+    },
+    "best_tile": "64x256 x1",
+    "nano_gb_per_s": 140.84636598079223,
+    "share_of_bandwidth": 0.09057644114520401
+  },
+  {
+    "shape": "gdn in_proj",
+    "n": 12288,
+    "k": 4096,
+    "dense": 64,
+    "calls": 24,
+    "rows": 768,
+    "dequantize_us": 116.8207600005644,
+    "launches": [
+      384,
+      384
+    ],
+    "marlin_max_diff_of_rms": 0.02188948728144169,
+    "marlin_same_bits": 0.999643862247467,
+    "us": {
+      "nano": 408.17390000029263,
+      "dequantize + cublas": 411.65937999949165,
+      "cublas bf16": 310.86714000025495,
+      "marlin": 413.940039999261
+    }
+  },
+  {
+    "shape": "gdn in_proj",
+    "n": 12288,
+    "k": 4096,
+    "dense": 64,
+    "calls": 24,
+    "rows": 1024,
+    "dequantize_us": 116.8207600005644,
+    "launches": [
+      512,
+      512
+    ],
+    "marlin_max_diff_of_rms": 0.021894095465540886,
+    "marlin_same_bits": 0.9997385740280151,
+    "us": {
+      "nano": 549.035899999808,
+      "dequantize + cublas": 513.8884600000893,
+      "cublas bf16": 414.94231999990916,
+      "marlin": 552.3913600006836
+    }
+  },
+  {
+    "shape": "gdn in_proj",
+    "n": 12288,
+    "k": 4096,
+    "dense": 64,
+    "calls": 24,
+    "rows": 1536,
+    "dequantize_us": 116.8207600005644,
+    "launches": [
+      512,
+      512,
+      512
+    ],
+    "marlin_max_diff_of_rms": 0.02186959981918335,
+    "marlin_same_bits": 0.9997321367263794,
+    "us": {
+      "nano": 819.1249200001494,
+      "dequantize + cublas": 716.5321200000108,
+      "cublas bf16": 631.1078999999609,
+      "marlin": 836.7196400001831
+    }
+  },
+  {
+    "shape": "gdn in_proj",
+    "n": 12288,
+    "k": 4096,
+    "dense": 64,
+    "calls": 24,
+    "rows": 2048,
+    "dequantize_us": 116.8207600005644,
+    "launches": [
+      512,
+      512,
+      512,
+      512
+    ],
+    "marlin_max_diff_of_rms": 0.021891720592975616,
+    "marlin_same_bits": 0.9997347593307495,
+    "us": {
+      "nano": 1079.2736999997032,
+      "dequantize + cublas": 919.2300200004411,
+      "cublas bf16": 839.8425800010045,
+      "marlin": 1100.3838599992832
+    }
+  },
+  {
+    "shape": "gdn out_proj",
+    "n": 4096,
+    "k": 4096,
+    "dense": 0,
+    "calls": 24,
+    "rows": 256,
+    "dequantize_us": 37.45330000015201,
+    "auto_tile": "64x256",
+    "marlin_max_diff_of_rms": 0.010969561524689198,
+    "marlin_same_bits": 0.9996433258056641,
+    "us": {
+      "nano": 55.864600000177234,
+      "nano 64x256 x1": 56.07499999996435,
+      "nano 64x256 x2": 80.4472600009376,
+      "nano 64x128 x1": 63.81111999985478,
+      "nano 64x128 x2": 73.92419999973754,
+      "nano 128x128 x1": 58.52738000044155,
+      "nano 128x128 x2": 69.13263999990704,
+      "dequantize + cublas": 80.88830000019698,
+      "cublas bf16": 55.45191999999588,
+      "marlin": 56.05983999998898
+    },
+    "best_tile": "64x256 x1",
+    "nano_gb_per_s": 244.00940846183008,
+    "share_of_bandwidth": 0.1569192337375113
+  },
+  {
+    "shape": "gdn out_proj",
+    "n": 4096,
+    "k": 4096,
+    "dense": 0,
+    "calls": 24,
+    "rows": 512,
+    "dequantize_us": 37.45330000015201,
+    "auto_tile": "64x256",
+    "marlin_max_diff_of_rms": 0.010955371893942356,
+    "marlin_same_bits": 0.9992775917053223,
+    "us": {
+      "nano": 97.12093999951321,
+      "nano 64x256 x1": 97.06205999918893,
+      "nano 64x256 x2": 109.12226000073133,
+      "nano 64x128 x1": 118.93434000057823,
+      "nano 64x128 x2": 124.51951999992161,
+      "nano 128x128 x1": 105.56801999996424,
+      "nano 128x128 x2": 114.57574000019122,
+      "dequantize + cublas": 114.79221999934452,
+      "cublas bf16": 90.63894000064465,
+      "marlin": 99.94070000061583
+    },
+    "best_tile": "64x256 x1",
+    "nano_gb_per_s": 183.54221036255774,
+    "share_of_bandwidth": 0.11803357579585706
+  },
+  {
+    "shape": "gdn out_proj",
+    "n": 4096,
+    "k": 4096,
+    "dense": 0,
+    "calls": 24,
+    "rows": 768,
+    "dequantize_us": 37.45330000015201,
+    "launches": [
+      384,
+      384
+    ],
+    "marlin_max_diff_of_rms": 0.02194243296980858,
+    "marlin_same_bits": 0.9992332458496094,
+    "us": {
+      "nano": 151.69531999958963,
+      "dequantize + cublas": 130.42836000067837,
+      "cublas bf16": 104.4450599999891,
+      "marlin": 140.88020000031065
+    }
+  },
+  {
+    "shape": "gdn out_proj",
+    "n": 4096,
+    "k": 4096,
+    "dense": 0,
+    "calls": 24,
+    "rows": 1024,
+    "dequantize_us": 37.45330000015201,
+    "launches": [
+      512,
+      512
+    ],
+    "marlin_max_diff_of_rms": 0.021921074017882347,
+    "marlin_same_bits": 0.9993882179260254,
+    "us": {
+      "nano": 195.83526000019447,
+      "dequantize + cublas": 231.81253999950968,
+      "cublas bf16": 204.76383999948666,
+      "marlin": 186.2029199992321
+    }
+  },
+  {
+    "shape": "gdn out_proj",
+    "n": 4096,
+    "k": 4096,
+    "dense": 0,
+    "calls": 24,
+    "rows": 1536,
+    "dequantize_us": 37.45330000015201,
+    "launches": [
+      512,
+      512,
+      512
+    ],
+    "marlin_max_diff_of_rms": 0.021919043734669685,
+    "marlin_same_bits": 0.9994093775749207,
+    "us": {
+      "nano": 293.4150199996566,
+      "dequantize + cublas": 231.78219999977046,
+      "cublas bf16": 206.23185999966154,
+      "marlin": 266.8663800000104
+    }
+  },
+  {
+    "shape": "gdn out_proj",
+    "n": 4096,
+    "k": 4096,
+    "dense": 0,
+    "calls": 24,
+    "rows": 2048,
+    "dequantize_us": 37.45330000015201,
+    "launches": [
+      512,
+      512,
+      512,
+      512
+    ],
+    "marlin_max_diff_of_rms": 0.021919986233115196,
+    "marlin_same_bits": 0.9994045495986938,
+    "us": {
+      "nano": 391.6278199994849,
+      "dequantize + cublas": 330.1784400002816,
+      "cublas bf16": 306.5895800000362,
+      "marlin": 349.6269200002189
+    }
+  },
+  {
+    "shape": "attention in_proj",
+    "n": 10240,
+    "k": 4096,
+    "dense": 0,
+    "calls": 8,
+    "rows": 256,
+    "dequantize_us": 91.2488200003736,
+    "auto_tile": "64x256",
+    "marlin_max_diff_of_rms": 0.01095966249704361,
+    "marlin_same_bits": 0.9994255304336548,
+    "us": {
+      "nano": 115.37803999999596,
+      "nano 64x256 x1": 115.42341999984274,
+      "nano 64x256 x2": 124.19523999938065,
+      "nano 64x128 x1": 140.2716600000531,
+      "nano 64x128 x2": 150.58014000032927,
+      "nano 128x128 x1": 123.34416000044256,
+      "nano 128x128 x2": 125.23244000021806,
+      "dequantize + cublas": 189.51764000007643,
+      "cublas bf16": 105.24676000045474,
+      "marlin": 123.1763399994179
+    },
+    "best_tile": "64x256 x1",
+    "nano_gb_per_s": 268.10120886089834,
+    "share_of_bandwidth": 0.17241235296520793
+  },
+  {
+    "shape": "attention in_proj",
+    "n": 10240,
+    "k": 4096,
+    "dense": 0,
+    "calls": 8,
+    "rows": 512,
+    "dequantize_us": 91.2488200003736,
+    "auto_tile": "64x256",
+    "marlin_max_diff_of_rms": 0.021915797144174576,
+    "marlin_same_bits": 0.9996134042739868,
+    "us": {
+      "nano": 219.90729999970426,
+      "nano 64x256 x1": 219.4959199994173,
+      "nano 64x256 x2": 227.47997999999825,
+      "nano 64x128 x1": 278.0808199997864,
+      "nano 64x128 x2": 278.60990000021957,
+      "nano 128x128 x1": 244.4754800001192,
+      "nano 128x128 x2": 245.0366599998688,
+      "dequantize + cublas": 285.03602000000683,
+      "cublas bf16": 205.54188000005524,
+      "marlin": 225.01578000060363
+    },
+    "best_tile": "64x256 x1",
+    "nano_gb_per_s": 174.04162572161758,
+    "share_of_bandwidth": 0.11192387506213348
+  },
+  {
+    "shape": "attention in_proj",
+    "n": 10240,
+    "k": 4096,
+    "dense": 0,
+    "calls": 8,
+    "rows": 768,
+    "dequantize_us": 91.2488200003736,
+    "launches": [
+      384,
+      384
+    ],
+    "marlin_max_diff_of_rms": 0.021894458681344986,
+    "marlin_same_bits": 0.999626874923706,
+    "us": {
+      "nano": 334.24259999947026,
+      "dequantize + cublas": 384.5426599991697,
+      "cublas bf16": 307.2588400004861,
+      "marlin": 334.94520000090233
+    }
+  },
+  {
+    "shape": "attention in_proj",
+    "n": 10240,
+    "k": 4096,
+    "dense": 0,
+    "calls": 8,
+    "rows": 1024,
+    "dequantize_us": 91.2488200003736,
+    "launches": [
+      512,
+      512
+    ],
+    "marlin_max_diff_of_rms": 0.02190098538994789,
+    "marlin_same_bits": 0.9996913075447083,
+    "us": {
+      "nano": 445.9329600001638,
+      "dequantize + cublas": 390.4061399998682,
+      "cublas bf16": 312.9434200002379,
+      "marlin": 448.62018000003445
+    }
+  },
+  {
+    "shape": "attention in_proj",
+    "n": 10240,
+    "k": 4096,
+    "dense": 0,
+    "calls": 8,
+    "rows": 1536,
+    "dequantize_us": 91.2488200003736,
+    "launches": [
+      512,
+      512,
+      512
+    ],
+    "marlin_max_diff_of_rms": 0.021903127431869507,
+    "marlin_same_bits": 0.999663233757019,
+    "us": {
+      "nano": 675.825559999339,
+      "dequantize + cublas": 596.0090399992168,
+      "cublas bf16": 523.3904400006395,
+      "marlin": 678.5799399995085
+    }
+  },
+  {
+    "shape": "attention in_proj",
+    "n": 10240,
+    "k": 4096,
+    "dense": 0,
+    "calls": 8,
+    "rows": 2048,
+    "dequantize_us": 91.2488200003736,
+    "launches": [
+      512,
+      512,
+      512,
+      512
+    ],
+    "marlin_max_diff_of_rms": 0.021882832050323486,
+    "marlin_same_bits": 0.9996851086616516,
+    "us": {
+      "nano": 893.5291199998119,
+      "dequantize + cublas": 711.5612199993393,
+      "cublas bf16": 654.2821200002891,
+      "marlin": 917.9509000000508
+    }
+  },
+  {
+    "shape": "attention o_proj",
+    "n": 4096,
+    "k": 4096,
+    "dense": 0,
+    "calls": 8,
+    "rows": 256,
+    "dequantize_us": 37.28085999910036,
+    "auto_tile": "64x256",
+    "marlin_max_diff_of_rms": 0.010969561524689198,
+    "marlin_same_bits": 0.9996433258056641,
+    "us": {
+      "nano": 56.12985999960074,
+      "nano 64x256 x1": 55.80400000098962,
+      "nano 64x256 x2": 80.85257999937312,
+      "nano 64x128 x1": 63.75602000048275,
+      "nano 64x128 x2": 73.94478000037452,
+      "nano 128x128 x1": 58.54074000012588,
+      "nano 128x128 x2": 69.13451999935205,
+      "dequantize + cublas": 81.36174000014762,
+      "cublas bf16": 55.42753999975503,
+      "marlin": 56.07311999938247
+    },
+    "best_tile": "64x256 x1",
+    "nano_gb_per_s": 242.85626224788308,
+    "share_of_bandwidth": 0.1561776606095711
+  },
+  {
+    "shape": "attention o_proj",
+    "n": 4096,
+    "k": 4096,
+    "dense": 0,
+    "calls": 8,
+    "rows": 512,
+    "dequantize_us": 37.28085999910036,
+    "auto_tile": "64x256",
+    "marlin_max_diff_of_rms": 0.010955371893942356,
+    "marlin_same_bits": 0.9992775917053223,
+    "us": {
+      "nano": 97.16725999965092,
+      "nano 64x256 x1": 97.04413999997996,
+      "nano 64x256 x2": 108.98598000039783,
+      "nano 64x128 x1": 118.93677999978536,
+      "nano 64x128 x2": 124.90742000068167,
+      "nano 128x128 x1": 105.58571999922606,
+      "nano 128x128 x2": 114.55187999899863,
+      "dequantize + cublas": 114.77979999995114,
+      "cublas bf16": 90.76636000031613,
+      "marlin": 99.92204000013771
+    },
+    "best_tile": "64x256 x1",
+    "nano_gb_per_s": 183.45471509708148,
+    "share_of_bandwidth": 0.11797730874410384
+  },
+  {
+    "shape": "attention o_proj",
+    "n": 4096,
+    "k": 4096,
+    "dense": 0,
+    "calls": 8,
+    "rows": 768,
+    "dequantize_us": 37.28085999910036,
+    "launches": [
+      384,
+      384
+    ],
+    "marlin_max_diff_of_rms": 0.02194243296980858,
+    "marlin_same_bits": 0.9992332458496094,
+    "us": {
+      "nano": 151.66421999992963,
+      "dequantize + cublas": 130.49045999991904,
+      "cublas bf16": 104.47055999975419,
+      "marlin": 140.90986000041994
+    }
+  },
+  {
+    "shape": "attention o_proj",
+    "n": 4096,
+    "k": 4096,
+    "dense": 0,
+    "calls": 8,
+    "rows": 1024,
+    "dequantize_us": 37.28085999910036,
+    "launches": [
+      512,
+      512
+    ],
+    "marlin_max_diff_of_rms": 0.021921074017882347,
+    "marlin_same_bits": 0.9993882179260254,
+    "us": {
+      "nano": 196.81092000041644,
+      "dequantize + cublas": 230.79789999997047,
+      "cublas bf16": 205.38173999966602,
+      "marlin": 185.80848000055994
+    }
+  },
+  {
+    "shape": "attention o_proj",
+    "n": 4096,
+    "k": 4096,
+    "dense": 0,
+    "calls": 8,
+    "rows": 1536,
+    "dequantize_us": 37.28085999910036,
+    "launches": [
+      512,
+      512,
+      512
+    ],
+    "marlin_max_diff_of_rms": 0.021919043734669685,
+    "marlin_same_bits": 0.9994093775749207,
+    "us": {
+      "nano": 293.3961399992313,
+      "dequantize + cublas": 231.6220800003066,
+      "cublas bf16": 206.07374000064738,
+      "marlin": 271.549840000489
+    }
+  },
+  {
+    "shape": "attention o_proj",
+    "n": 4096,
+    "k": 4096,
+    "dense": 0,
+    "calls": 8,
+    "rows": 2048,
+    "dequantize_us": 37.28085999910036,
+    "launches": [
+      512,
+      512,
+      512,
+      512
+    ],
+    "marlin_max_diff_of_rms": 0.021919986233115196,
+    "marlin_same_bits": 0.9994045495986938,
+    "us": {
+      "nano": 395.40986000019984,
+      "dequantize + cublas": 330.46968000007837,
+      "cublas bf16": 306.42788000022847,
+      "marlin": 349.138279999579
+    }
+  },
+  {
+    "shape": "gate_up",
+    "n": 24576,
+    "k": 4096,
+    "dense": 0,
+    "calls": 32,
+    "rows": 256,
+    "dequantize_us": 214.59388000039326,
+    "auto_tile": "64x256",
+    "marlin_max_diff_of_rms": 0.02188812382519245,
+    "marlin_same_bits": 0.9997178912162781,
+    "us": {
+      "nano": 252.86169999958472,
+      "nano 64x256 x1": 252.91752000043743,
+      "nano 64x256 x2": 268.22002000017164,
+      "nano 64x128 x1": 318.1703600000674,
+      "nano 64x128 x2": 330.17235999977856,
+      "nano 128x128 x1": 276.6893800003345,
+      "nano 128x128 x2": 291.97351999982857,
+      "dequantize + cublas": 425.6248800004414,
+      "cublas bf16": 215.54047999984505,
+      "marlin": 268.6209599994527
+    },
+    "best_tile": "64x256 x1",
+    "nano_gb_per_s": 281.9848478441658,
+    "share_of_bandwidth": 0.18134073816345067
+  },
+  {
+    "shape": "gate_up",
+    "n": 24576,
+    "k": 4096,
+    "dense": 0,
+    "calls": 32,
+    "rows": 512,
+    "dequantize_us": 214.59388000039326,
+    "auto_tile": "64x256",
+    "marlin_max_diff_of_rms": 0.021922310814261436,
+    "marlin_same_bits": 0.9998218417167664,
+    "us": {
+      "nano": 513.3693599998423,
+      "nano 64x256 x1": 508.84509999946204,
+      "nano 64x256 x2": 507.3468000000502,
+      "nano 64x128 x1": 656.7961000007472,
+      "nano 64x128 x2": 639.9935199999618,
+      "nano 128x128 x1": 570.2778399995623,
+      "nano 128x128 x2": 557.206360000464,
+      "dequantize + cublas": 615.1668999996218,
+      "cublas bf16": 420.98022000004676,
+      "marlin": 545.1696399995853
+    },
+    "best_tile": "64x256 x2",
+    "nano_gb_per_s": 167.48804798172296,
+    "share_of_bandwidth": 0.10770935561525592
+  },
+  {
+    "shape": "gate_up",
+    "n": 24576,
+    "k": 4096,
+    "dense": 0,
+    "calls": 32,
+    "rows": 768,
+    "dequantize_us": 214.59388000039326,
+    "launches": [
+      384,
+      384
+    ],
+    "marlin_max_diff_of_rms": 0.021891064941883087,
+    "marlin_same_bits": 0.9998139142990112,
+    "us": {
+      "nano": 754.6689800005879,
+      "dequantize + cublas": 831.6374399998949,
+      "cublas bf16": 653.7970600004428,
+      "marlin": 819.7073400003774
+    }
+  },
+  {
+    "shape": "gate_up",
+    "n": 24576,
+    "k": 4096,
+    "dense": 0,
+    "calls": 32,
+    "rows": 1024,
+    "dequantize_us": 214.59388000039326,
+    "launches": [
+      512,
+      512
+    ],
+    "marlin_max_diff_of_rms": 0.010942739434540272,
+    "marlin_same_bits": 0.9998671412467957,
+    "us": {
+      "nano": 1023.159259999602,
+      "dequantize + cublas": 1032.15213999988,
+      "cublas bf16": 845.5261399990377,
+      "marlin": 1090.3526200002034
+    }
+  },
+  {
+    "shape": "gate_up",
+    "n": 24576,
+    "k": 4096,
+    "dense": 0,
+    "calls": 32,
+    "rows": 1536,
+    "dequantize_us": 214.59388000039326,
+    "launches": [
+      512,
+      512,
+      512
+    ],
+    "marlin_max_diff_of_rms": 0.02187044359743595,
+    "marlin_same_bits": 0.9998501539230347,
+    "us": {
+      "nano": 1537.2667399992679,
+      "dequantize + cublas": 1379.2670800000906,
+      "cublas bf16": 1202.2182399994108,
+      "marlin": 1666.2484000005406
+    }
+  },
+  {
+    "shape": "gate_up",
+    "n": 24576,
+    "k": 4096,
+    "dense": 0,
+    "calls": 32,
+    "rows": 2048,
+    "dequantize_us": 214.59388000039326,
+    "launches": [
+      512,
+      512,
+      512,
+      512
+    ],
+    "marlin_max_diff_of_rms": 0.021885400637984276,
+    "marlin_same_bits": 0.9998669624328613,
+    "us": {
+      "nano": 2058.0169200002274,
+      "dequantize + cublas": 1774.8564200007877,
+      "cublas bf16": 1624.5252199996685,
+      "marlin": 2179.291379999313
+    }
+  },
+  {
+    "shape": "down",
+    "n": 4096,
+    "k": 12288,
+    "dense": 0,
+    "calls": 32,
+    "rows": 256,
+    "dequantize_us": 108.19080000032955,
+    "auto_tile": "64x256",
+    "marlin_max_diff_of_rms": 0.010942465625703335,
+    "marlin_same_bits": 0.9988689422607422,
+    "us": {
+      "nano": 132.01571999957196,
+      "nano 64x256 x1": 132.091059999766,
+      "nano 64x256 x2": 159.94296000030772,
+      "nano 64x128 x1": 159.10905999930947,
+      "nano 64x128 x2": 171.14475999960632,
+      "nano 128x128 x1": 136.07200000024022,
+      "nano 128x128 x2": 149.21552000032534,
+      "dequantize + cublas": 223.92940000031558,
+      "cublas bf16": 119.95665999961602,
+      "marlin": 135.63349999913044
+    },
+    "best_tile": "64x256 x1",
+    "nano_gb_per_s": 277.99840806927386,
+    "share_of_bandwidth": 0.1787771112985684
+  },
+  {
+    "shape": "down",
+    "n": 4096,
+    "k": 12288,
+    "dense": 0,
+    "calls": 32,
+    "rows": 512,
+    "dequantize_us": 108.19080000032955,
+    "auto_tile": "64x256",
+    "marlin_max_diff_of_rms": 0.02188766933977604,
+    "marlin_same_bits": 0.9976539611816406,
+    "us": {
+      "nano": 255.20303999996938,
+      "nano 64x256 x1": 254.92677999977786,
+      "nano 64x256 x2": 261.4682599994467,
+      "nano 64x128 x1": 316.83150000048954,
+      "nano 64x128 x2": 316.0889200000838,
+      "nano 128x128 x1": 267.14534000007006,
+      "nano 128x128 x2": 271.4870600004815,
+      "dequantize + cublas": 316.15551999948366,
+      "cublas bf16": 217.55327999926521,
+      "marlin": 261.7061599994486
+    },
+    "best_tile": "64x256 x1",
+    "nano_gb_per_s": 176.67802076341022,
+    "share_of_bandwidth": 0.113619305957177
+  },
+  {
+    "shape": "down",
+    "n": 4096,
+    "k": 12288,
+    "dense": 0,
+    "calls": 32,
+    "rows": 768,
+    "dequantize_us": 108.19080000032955,
+    "launches": [
+      384,
+      384
+    ],
+    "marlin_max_diff_of_rms": 0.021882247179746628,
+    "marlin_same_bits": 0.9976081848144531,
+    "us": {
+      "nano": 380.91721999990114,
+      "dequantize + cublas": 393.9203400000224,
+      "cublas bf16": 298.1819399997221,
+      "marlin": 385.6290800001716
+    }
+  },
+  {
+    "shape": "down",
+    "n": 4096,
+    "k": 12288,
+    "dense": 0,
+    "calls": 32,
+    "rows": 1024,
+    "dequantize_us": 108.19080000032955,
+    "launches": [
+      512,
+      512
+    ],
+    "marlin_max_diff_of_rms": 0.0218962375074625,
+    "marlin_same_bits": 0.9980831146240234,
+    "us": {
+      "nano": 513.9034399996945,
+      "dequantize + cublas": 507.7405600002294,
+      "cublas bf16": 414.70632000027763,
+      "marlin": 527.262419999488
+    }
+  },
+  {
+    "shape": "down",
+    "n": 4096,
+    "k": 12288,
+    "dense": 0,
+    "calls": 32,
+    "rows": 1536,
+    "dequantize_us": 108.19080000032955,
+    "launches": [
+      512,
+      512,
+      512
+    ],
+    "marlin_max_diff_of_rms": 0.021890152245759964,
+    "marlin_same_bits": 0.9981257319450378,
+    "us": {
+      "nano": 769.9433999994199,
+      "dequantize + cublas": 688.0672399995547,
+      "cublas bf16": 607.0525999996335,
+      "marlin": 784.7032200004378
+    }
+  },
+  {
+    "shape": "down",
+    "n": 4096,
+    "k": 12288,
+    "dense": 0,
+    "calls": 32,
+    "rows": 2048,
+    "dequantize_us": 108.19080000032955,
+    "launches": [
+      512,
+      512,
+      512,
+      512
+    ],
+    "marlin_max_diff_of_rms": 0.021882275119423866,
+    "marlin_same_bits": 0.9981343746185303,
+    "us": {
+      "nano": 1028.639019999673,
+      "dequantize + cublas": 884.0719600004832,
+      "cublas bf16": 813.7330399995335,
+      "marlin": 1034.459740000102
+    }
+  },
+  {
+    "rows": 256,
+    "step_ms": {
+      "nano": 19.527141919988935,
+      "best tile": 19.52965583999685,
+      "dequantize + cublas": 30.449295360040196,
+      "marlin": 19.912278399942807,
+      "cublas bf16": 16.312401599989244
+    }
+  },
+  {
+    "rows": 512,
+    "step_ms": {
+      "nano": 37.24537631997919,
+      "best tile": 37.02934479997566,
+      "dequantize + cublas": 44.03592303996447,
+      "marlin": 38.60977791998266,
+      "cublas bf16": 30.79720543998519
+    }
+  },
+  {
+    "rows": 768,
+    "step_ms": {
+      "nano": 53.66287424000802,
+      "best tile": 53.66287424000802,
+      "dequantize + cublas": 56.348219679994145,
+      "marlin": 55.693291680017865,
+      "cublas bf16": 43.724656000013056
+    }
+  },
+  {
+    "rows": 1024,
+    "step_ms": {
+      "nano": 72.20486527998219,
+      "best tile": 72.20486527998219,
+      "dequantize + cublas": 72.14302271999259,
+      "marlin": 74.56537327999285,
+      "cublas bf16": 59.34698783996282
+    }
+  },
+  {
+    "rows": 1536,
+    "step_ms": {
+      "nano": 108.28545663994191,
+      "best tile": 108.28545663994191,
+      "dequantize + cublas": 95.53529087997958,
+      "marlin": 112.51755456003593,
+      "cublas bf16": 83.82853455997065
+    }
+  },
+  {
+    "rows": 2048,
+    "step_ms": {
+      "nano": 144.38613839997743,
+      "best tile": 144.38613839997743,
+      "dequantize + cublas": 123.40775840005335,
+      "marlin": 147.7770079999664,
+      "cublas bf16": 113.22431616000358
+    }
+  }
+]

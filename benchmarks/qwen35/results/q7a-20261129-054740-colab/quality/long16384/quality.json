@@ -1,0 +1,72 @@
+[
+  {
+    "label": "nano_w4a",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "ppl": 8.267281469354389,
+    "tokens": 65532,
+    "load_s": 0.0,
+    "eval_s": 46.6,
+    "ppl_by_position": [
+      {
+        "from": 0,
+        "to": 2048,
+        "positions": 2048,
+        "ppl": 9.445850370367461
+      },
+      {
+        "from": 2048,
+        "to": 4096,
+        "positions": 2048,
+        "ppl": 9.254996013722513
+      },
+      {
+        "from": 4096,
+        "to": 8192,
+        "positions": 4096,
+        "ppl": 9.807070121799876
+      },
+      {
+        "from": 8192,
+        "to": 16384,
+        "positions": 8191,
+        "ppl": 7.137460088530645
+      }
+    ]
+  },
+  {
+    "label": "vllm_w4a",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "ppl": 8.276508393039359,
+    "tokens": 65532,
+    "load_s": 50.7,
+    "eval_s": 7.3,
+    "ppl_by_position": [
+      {
+        "from": 0,
+        "to": 2048,
+        "positions": 2048,
+        "ppl": 9.444300303673089
+      },
+      {
+        "from": 2048,
+        "to": 4096,
+        "positions": 2048,
+        "ppl": 9.257315186387602
+      },
+      {
+        "from": 4096,
+        "to": 8192,
+        "positions": 4096,
+        "ppl": 9.83049865043596
+      },
+      {
+        "from": 8192,
+        "to": 16384,
+        "positions": 8191,
+        "ppl": 7.144717150258019
+      }
+    ],
+    "top1_agreement_vs": "nano_w4a",
+    "top1_agreement": 0.9879143238067627
+  }
+]

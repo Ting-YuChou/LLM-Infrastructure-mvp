@@ -58,6 +58,9 @@ class Sequence:
     # radix tree, on the path to radix_node that this sequence has locked.
     num_shared_blocks: int = 0
     radix_node: Optional[object] = field(default=None, repr=False)
+    # Hybrid models only: the slot of its recurrent states while it holds
+    # blocks (state_pool.py), -1 otherwise.
+    state_slot: int = -1
     finish_reason: Optional[str] = None
     token_ids: list[int] = field(init=False)
     events: Optional[asyncio.Queue[GenerationEvent]] = None

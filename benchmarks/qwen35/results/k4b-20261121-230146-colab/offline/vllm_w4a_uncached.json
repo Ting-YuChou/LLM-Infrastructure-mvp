@@ -1,0 +1,68 @@
+[
+  {
+    "engine": "vllm",
+    "vllm": "0.34.0",
+    "label": "vllm_w4a_uncached",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "quantization": "compressed-tensors",
+    "cuda_graphs": true,
+    "text_only": {
+      "language_model_only": true
+    },
+    "load_s": 183.9,
+    "batch": 1,
+    "input_len": 1024,
+    "output_len": 16,
+    "method": "engine_step",
+    "prefill_steps": 2,
+    "prefill_s": 0.10220910199973332,
+    "decode_steps": 14,
+    "decode_ms_per_step": 6.332836999961598,
+    "decode_ms_p50": 6.40297399991141,
+    "decode_tok_per_s": 157.90711177408542
+  },
+  {
+    "engine": "vllm",
+    "vllm": "0.34.0",
+    "label": "vllm_w4a_uncached",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "quantization": "compressed-tensors",
+    "cuda_graphs": true,
+    "text_only": {
+      "language_model_only": true
+    },
+    "load_s": 183.9,
+    "batch": 16,
+    "input_len": 1024,
+    "output_len": 16,
+    "method": "engine_step",
+    "prefill_steps": 4,
+    "prefill_s": 1.3338590309999745,
+    "decode_steps": 14,
+    "decode_ms_per_step": 8.302842499964365,
+    "decode_ms_p50": 8.454141999891363,
+    "decode_tok_per_s": 1927.0508864968438
+  },
+  {
+    "engine": "vllm",
+    "vllm": "0.34.0",
+    "label": "vllm_w4a_uncached",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "quantization": "compressed-tensors",
+    "cuda_graphs": true,
+    "text_only": {
+      "language_model_only": true
+    },
+    "load_s": 183.9,
+    "batch": 64,
+    "input_len": 1024,
+    "output_len": 16,
+    "method": "engine_step",
+    "prefill_steps": 10,
+    "prefill_s": 5.37857171800033,
+    "decode_steps": 14,
+    "decode_ms_per_step": 13.693567571408494,
+    "decode_ms_p50": 14.882082999974955,
+    "decode_tok_per_s": 4673.727256703279
+  }
+]

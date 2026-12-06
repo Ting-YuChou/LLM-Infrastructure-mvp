@@ -1,0 +1,4 @@
+INFO:src.serving.nano_vllm.core:nano-vLLM: prefix cache off (hybrid model: cached KV has no state)
+INFO:src.serving.nano_vllm.core:nano-vLLM state pool: 64 slots, 3.12 GiB
+INFO:src.serving.nano_vllm.core:nano-vLLM KV cache: 28398 blocks (454368 tokens, 13.87 GiB); 17.54 GiB already on the GPU of 39.49 GiB (PyTorch reserved 16.75, allocated 16.69), activation peak 0.52 GiB for 2048 tokens (allocated before: 16.68 GiB)
+INFO:src.serving.nano_vllm.core:nano-vLLM: hybrid models run eagerly for now (no CUDA graphs)

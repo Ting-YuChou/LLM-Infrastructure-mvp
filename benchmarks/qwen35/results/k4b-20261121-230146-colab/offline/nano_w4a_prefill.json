@@ -1,0 +1,682 @@
+[
+  {
+    "label": "nano_w4a_triton_cuda",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "batch": 1,
+    "input_len": "1024",
+    "tokens": 1024,
+    "max_num_batched_tokens": 2048,
+    "variant": "kernel",
+    "build": [
+      8,
+      1
+    ],
+    "prefill_s": 0.1148431569999957,
+    "tokens_per_s": 8916.508625760247,
+    "steps": 1,
+    "kv_blocks": 53152,
+    "gpu_gib": 33.52,
+    "staged_s": 0.1554623750000701,
+    "stages": {
+      "forward": {
+        "ms": 153.37,
+        "calls": 1
+      },
+      "forward/add_norm": {
+        "ms": 7.72,
+        "calls": 64
+      },
+      "forward/attention": {
+        "ms": 19.99,
+        "calls": 8
+      },
+      "forward/attention/linear": {
+        "ms": 6.95,
+        "calls": 16
+      },
+      "forward/attention/linear/dequantize": {
+        "ms": 1.64,
+        "calls": 16
+      },
+      "forward/attention/norm": {
+        "ms": 1.68,
+        "calls": 16
+      },
+      "forward/gdn": {
+        "ms": 59.98,
+        "calls": 24
+      },
+      "forward/gdn/kernel_inputs": {
+        "ms": 4.72,
+        "calls": 24
+      },
+      "forward/gdn/kernel_rule": {
+        "ms": 27.8,
+        "calls": 24
+      },
+      "forward/gdn/linear": {
+        "ms": 23.75,
+        "calls": 48
+      },
+      "forward/gdn/linear/dequantize": {
+        "ms": 5.36,
+        "calls": 48
+      },
+      "forward/linear": {
+        "ms": 1.43,
+        "calls": 1
+      },
+      "forward/mlp": {
+        "ms": 61.61,
+        "calls": 32
+      },
+      "forward/mlp/linear": {
+        "ms": 56.34,
+        "calls": 64
+      },
+      "forward/mlp/linear/dequantize": {
+        "ms": 12.36,
+        "calls": 64
+      },
+      "forward/norm": {
+        "ms": 0.15,
+        "calls": 1
+      }
+    }
+  },
+  {
+    "label": "nano_w4a_triton_cuda",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "batch": 1,
+    "input_len": "1024",
+    "tokens": 1024,
+    "max_num_batched_tokens": 8192,
+    "variant": "kernel",
+    "build": [
+      8,
+      1
+    ],
+    "prefill_s": 0.11501811799985262,
+    "tokens_per_s": 8902.945186438472,
+    "steps": 1,
+    "kv_blocks": 52799,
+    "gpu_gib": 33.34,
+    "staged_s": 0.15380917200013755,
+    "stages": {
+      "forward": {
+        "ms": 151.7,
+        "calls": 1
+      },
+      "forward/add_norm": {
+        "ms": 7.47,
+        "calls": 64
+      },
+      "forward/attention": {
+        "ms": 19.62,
+        "calls": 8
+      },
+      "forward/attention/linear": {
+        "ms": 6.9,
+        "calls": 16
+      },
+      "forward/attention/linear/dequantize": {
+        "ms": 1.6,
+        "calls": 16
+      },
+      "forward/attention/norm": {
+        "ms": 1.66,
+        "calls": 16
+      },
+      "forward/gdn": {
+        "ms": 59.35,
+        "calls": 24
+      },
+      "forward/gdn/kernel_inputs": {
+        "ms": 4.54,
+        "calls": 24
+      },
+      "forward/gdn/kernel_rule": {
+        "ms": 27.73,
+        "calls": 24
+      },
+      "forward/gdn/linear": {
+        "ms": 23.53,
+        "calls": 48
+      },
+      "forward/gdn/linear/dequantize": {
+        "ms": 5.27,
+        "calls": 48
+      },
+      "forward/linear": {
+        "ms": 1.43,
+        "calls": 1
+      },
+      "forward/mlp": {
+        "ms": 61.15,
+        "calls": 32
+      },
+      "forward/mlp/linear": {
+        "ms": 56.06,
+        "calls": 64
+      },
+      "forward/mlp/linear/dequantize": {
+        "ms": 12.31,
+        "calls": 64
+      },
+      "forward/norm": {
+        "ms": 0.18,
+        "calls": 1
+      }
+    }
+  },
+  {
+    "label": "nano_w4a_triton_cuda",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "batch": 16,
+    "input_len": "1024",
+    "tokens": 16384,
+    "max_num_batched_tokens": 2048,
+    "variant": "kernel",
+    "build": [
+      8,
+      1
+    ],
+    "prefill_s": 1.4656121910002184,
+    "tokens_per_s": 11178.946313771185,
+    "steps": 8,
+    "kv_blocks": 51636,
+    "gpu_gib": 33.49,
+    "staged_s": 1.7785963799999536,
+    "stages": {
+      "forward": {
+        "ms": 1753.83,
+        "calls": 8
+      },
+      "forward/add_norm": {
+        "ms": 72.73,
+        "calls": 512
+      },
+      "forward/attention": {
+        "ms": 224.64,
+        "calls": 64
+      },
+      "forward/attention/linear": {
+        "ms": 81.91,
+        "calls": 128
+      },
+      "forward/attention/linear/dequantize": {
+        "ms": 12.87,
+        "calls": 128
+      },
+      "forward/attention/norm": {
+        "ms": 14.75,
+        "calls": 128
+      },
+      "forward/gdn": {
+        "ms": 643.71,
+        "calls": 192
+      },
+      "forward/gdn/kernel_inputs": {
+        "ms": 50.53,
+        "calls": 192
+      },
+      "forward/gdn/kernel_rule": {
+        "ms": 277.4,
+        "calls": 192
+      },
+      "forward/gdn/linear": {
+        "ms": 285.64,
+        "calls": 384
+      },
+      "forward/gdn/linear/dequantize": {
+        "ms": 42.37,
+        "calls": 384
+      },
+      "forward/linear": {
+        "ms": 11.6,
+        "calls": 8
+      },
+      "forward/mlp": {
+        "ms": 778.92,
+        "calls": 256
+      },
+      "forward/mlp/linear": {
+        "ms": 722.59,
+        "calls": 512
+      },
+      "forward/mlp/linear/dequantize": {
+        "ms": 99.37,
+        "calls": 512
+      },
+      "forward/norm": {
+        "ms": 1.0,
+        "calls": 8
+      }
+    }
+  },
+  {
+    "label": "nano_w4a_triton_cuda",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "batch": 16,
+    "input_len": "1024",
+    "tokens": 16384,
+    "max_num_batched_tokens": 8192,
+    "variant": "kernel",
+    "build": [
+      8,
+      1
+    ],
+    "prefill_s": 1.2544441679999636,
+    "tokens_per_s": 13060.764614276939,
+    "steps": 2,
+    "kv_blocks": 51204,
+    "gpu_gib": 33.28,
+    "staged_s": 1.325768657000026,
+    "stages": {
+      "forward": {
+        "ms": 1306.13,
+        "calls": 2
+      },
+      "forward/add_norm": {
+        "ms": 36.99,
+        "calls": 128
+      },
+      "forward/attention": {
+        "ms": 162.07,
+        "calls": 16
+      },
+      "forward/attention/linear": {
+        "ms": 62.51,
+        "calls": 32
+      },
+      "forward/attention/linear/dequantize": {
+        "ms": 3.25,
+        "calls": 32
+      },
+      "forward/attention/norm": {
+        "ms": 5.46,
+        "calls": 32
+      },
+      "forward/gdn": {
+        "ms": 456.23,
+        "calls": 48
+      },
+      "forward/gdn/kernel_inputs": {
+        "ms": 34.21,
+        "calls": 48
+      },
+      "forward/gdn/kernel_rule": {
+        "ms": 201.34,
+        "calls": 48
+      },
+      "forward/gdn/linear": {
+        "ms": 212.65,
+        "calls": 96
+      },
+      "forward/gdn/linear/dequantize": {
+        "ms": 10.69,
+        "calls": 96
+      },
+      "forward/linear": {
+        "ms": 3.02,
+        "calls": 2
+      },
+      "forward/mlp": {
+        "ms": 641.7,
+        "calls": 64
+      },
+      "forward/mlp/linear": {
+        "ms": 606.07,
+        "calls": 128
+      },
+      "forward/mlp/linear/dequantize": {
+        "ms": 25.06,
+        "calls": 128
+      },
+      "forward/norm": {
+        "ms": 0.46,
+        "calls": 2
+      }
+    }
+  },
+  {
+    "label": "nano_w4a_triton_cuda",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "batch": 64,
+    "input_len": "1024",
+    "tokens": 65536,
+    "max_num_batched_tokens": 2048,
+    "variant": "kernel",
+    "build": [
+      8,
+      1
+    ],
+    "prefill_s": 5.8907408829991255,
+    "tokens_per_s": 11125.255940070132,
+    "steps": 32,
+    "kv_blocks": 46914,
+    "gpu_gib": 33.49,
+    "staged_s": 7.10471616399991,
+    "stages": {
+      "forward": {
+        "ms": 7005.32,
+        "calls": 32
+      },
+      "forward/add_norm": {
+        "ms": 289.51,
+        "calls": 2048
+      },
+      "forward/attention": {
+        "ms": 893.65,
+        "calls": 256
+      },
+      "forward/attention/linear": {
+        "ms": 327.02,
+        "calls": 512
+      },
+      "forward/attention/linear/dequantize": {
+        "ms": 51.58,
+        "calls": 512
+      },
+      "forward/attention/norm": {
+        "ms": 58.49,
+        "calls": 512
+      },
+      "forward/gdn": {
+        "ms": 2574.98,
+        "calls": 768
+      },
+      "forward/gdn/kernel_inputs": {
+        "ms": 202.5,
+        "calls": 768
+      },
+      "forward/gdn/kernel_rule": {
+        "ms": 1110.44,
+        "calls": 768
+      },
+      "forward/gdn/linear": {
+        "ms": 1142.14,
+        "calls": 1536
+      },
+      "forward/gdn/linear/dequantize": {
+        "ms": 169.25,
+        "calls": 1536
+      },
+      "forward/linear": {
+        "ms": 46.47,
+        "calls": 32
+      },
+      "forward/mlp": {
+        "ms": 3112.88,
+        "calls": 1024
+      },
+      "forward/mlp/linear": {
+        "ms": 2887.95,
+        "calls": 2048
+      },
+      "forward/mlp/linear/dequantize": {
+        "ms": 397.11,
+        "calls": 2048
+      },
+      "forward/norm": {
+        "ms": 4.07,
+        "calls": 32
+      }
+    }
+  },
+  {
+    "label": "nano_w4a_triton_cuda",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "batch": 64,
+    "input_len": "1024",
+    "tokens": 65536,
+    "max_num_batched_tokens": 8192,
+    "variant": "kernel",
+    "build": [
+      8,
+      1
+    ],
+    "prefill_s": 5.067764320000379,
+    "tokens_per_s": 12931.935240428684,
+    "steps": 8,
+    "kv_blocks": 46478,
+    "gpu_gib": 33.27,
+    "staged_s": 5.325073485000075,
+    "stages": {
+      "forward": {
+        "ms": 5243.06,
+        "calls": 8
+      },
+      "forward/add_norm": {
+        "ms": 147.83,
+        "calls": 512
+      },
+      "forward/attention": {
+        "ms": 651.8,
+        "calls": 64
+      },
+      "forward/attention/linear": {
+        "ms": 251.74,
+        "calls": 128
+      },
+      "forward/attention/linear/dequantize": {
+        "ms": 13.13,
+        "calls": 128
+      },
+      "forward/attention/norm": {
+        "ms": 21.89,
+        "calls": 128
+      },
+      "forward/gdn": {
+        "ms": 1830.23,
+        "calls": 192
+      },
+      "forward/gdn/kernel_inputs": {
+        "ms": 137.23,
+        "calls": 192
+      },
+      "forward/gdn/kernel_rule": {
+        "ms": 807.65,
+        "calls": 192
+      },
+      "forward/gdn/linear": {
+        "ms": 852.78,
+        "calls": 384
+      },
+      "forward/gdn/linear/dequantize": {
+        "ms": 42.9,
+        "calls": 384
+      },
+      "forward/linear": {
+        "ms": 12.04,
+        "calls": 8
+      },
+      "forward/mlp": {
+        "ms": 2576.75,
+        "calls": 256
+      },
+      "forward/mlp/linear": {
+        "ms": 2433.88,
+        "calls": 512
+      },
+      "forward/mlp/linear/dequantize": {
+        "ms": 100.61,
+        "calls": 512
+      },
+      "forward/norm": {
+        "ms": 1.7,
+        "calls": 8
+      }
+    }
+  },
+  {
+    "label": "nano_w4a_triton_cuda",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "batch": 64,
+    "input_len": "256-1024",
+    "tokens": 38519,
+    "max_num_batched_tokens": 2048,
+    "variant": "kernel",
+    "build": [
+      8,
+      1
+    ],
+    "prefill_s": 3.518270125000754,
+    "tokens_per_s": 10948.278168377348,
+    "steps": 19,
+    "kv_blocks": 46914,
+    "gpu_gib": 33.49,
+    "staged_s": 4.199074124999925,
+    "stages": {
+      "forward": {
+        "ms": 4139.94,
+        "calls": 19
+      },
+      "forward/add_norm": {
+        "ms": 166.1,
+        "calls": 1216
+      },
+      "forward/attention": {
+        "ms": 503.34,
+        "calls": 152
+      },
+      "forward/attention/linear": {
+        "ms": 190.76,
+        "calls": 304
+      },
+      "forward/attention/linear/dequantize": {
+        "ms": 29.93,
+        "calls": 304
+      },
+      "forward/attention/norm": {
+        "ms": 32.92,
+        "calls": 304
+      },
+      "forward/gdn": {
+        "ms": 1567.29,
+        "calls": 456
+      },
+      "forward/gdn/kernel_inputs": {
+        "ms": 117.92,
+        "calls": 456
+      },
+      "forward/gdn/kernel_rule": {
+        "ms": 714.78,
+        "calls": 456
+      },
+      "forward/gdn/linear": {
+        "ms": 666.28,
+        "calls": 912
+      },
+      "forward/gdn/linear/dequantize": {
+        "ms": 98.81,
+        "calls": 912
+      },
+      "forward/linear": {
+        "ms": 28.3,
+        "calls": 19
+      },
+      "forward/mlp": {
+        "ms": 1823.74,
+        "calls": 608
+      },
+      "forward/mlp/linear": {
+        "ms": 1694.11,
+        "calls": 1216
+      },
+      "forward/mlp/linear/dequantize": {
+        "ms": 234.3,
+        "calls": 1216
+      },
+      "forward/norm": {
+        "ms": 2.44,
+        "calls": 19
+      }
+    }
+  },
+  {
+    "label": "nano_w4a_triton_cuda",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "batch": 64,
+    "input_len": "256-1024",
+    "tokens": 38519,
+    "max_num_batched_tokens": 8192,
+    "variant": "kernel",
+    "build": [
+      8,
+      1
+    ],
+    "prefill_s": 3.044436221999831,
+    "tokens_per_s": 12652.260448634925,
+    "steps": 5,
+    "kv_blocks": 46478,
+    "gpu_gib": 33.28,
+    "staged_s": 3.2115267030001178,
+    "stages": {
+      "forward": {
+        "ms": 3163.73,
+        "calls": 5
+      },
+      "forward/add_norm": {
+        "ms": 88.09,
+        "calls": 320
+      },
+      "forward/attention": {
+        "ms": 367.19,
+        "calls": 40
+      },
+      "forward/attention/linear": {
+        "ms": 149.17,
+        "calls": 80
+      },
+      "forward/attention/linear/dequantize": {
+        "ms": 8.12,
+        "calls": 80
+      },
+      "forward/attention/norm": {
+        "ms": 13.2,
+        "calls": 80
+      },
+      "forward/gdn": {
+        "ms": 1165.8,
+        "calls": 120
+      },
+      "forward/gdn/kernel_inputs": {
+        "ms": 81.24,
+        "calls": 120
+      },
+      "forward/gdn/kernel_rule": {
+        "ms": 560.75,
+        "calls": 120
+      },
+      "forward/gdn/linear": {
+        "ms": 504.62,
+        "calls": 240
+      },
+      "forward/gdn/linear/dequantize": {
+        "ms": 26.59,
+        "calls": 240
+      },
+      "forward/linear": {
+        "ms": 7.6,
+        "calls": 5
+      },
+      "forward/mlp": {
+        "ms": 1519.91,
+        "calls": 160
+      },
+      "forward/mlp/linear": {
+        "ms": 1435.97,
+        "calls": 320
+      },
+      "forward/mlp/linear/dequantize": {
+        "ms": 62.5,
+        "calls": 320
+      },
+      "forward/norm": {
+        "ms": 1.02,
+        "calls": 5
+      }
+    }
+  }
+]

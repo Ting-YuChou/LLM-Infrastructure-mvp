@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="5" tests="92" time="434.641" timestamp="2026-11-25T00:24:55.738840+00:00" hostname="e7a2e6849bc1"><testcase classname="tests.gpu.test_nano_vllm_qwen35_spec_gpu" name="test_verify_kernels_match_the_references_at_the_9b_sizes[dtype0]" time="8.769" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_spec_gpu" name="test_verify_kernels_match_the_references_at_the_9b_sizes[dtype1]" time="5.649" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_spec_gpu" name="test_engine_with_a_drafter_generates_the_static_paths_tokens[fixed-False]" time="187.594" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_spec_gpu" name="test_engine_with_a_drafter_generates_the_static_paths_tokens[fixed-True]" time="1.091" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_spec_gpu" name="test_engine_with_a_drafter_generates_the_static_paths_tokens[adaptive-False]" time="30.110" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_spec_gpu" name="test_engine_with_a_drafter_generates_the_static_paths_tokens[adaptive-True]" time="2.052" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_spec_gpu" name="test_quantized_draft_products_at_the_9b_sizes[w4a16-q]" time="124.638" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_spec_gpu" name="test_quantized_draft_products_at_the_9b_sizes[w4a16-kv]" time="0.093" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_spec_gpu" name="test_quantized_draft_products_at_the_9b_sizes[w4a16-gate_up]" time="0.131"><failure message="AssertionError: (1, nan)&#10;assert nan &lt;= ((0.02 * nan) + 0.01)&#10; +  where nan = &lt;built-in method item of Tensor object at 0x7f234633a170&gt;()&#10; +    where &lt;built-in method item of Tensor object at 0x7f234633a170&gt; = tensor(nan, device='cuda:0').item&#10; +      where tensor(nan, device='cuda:0') = &lt;built-in method max of Tensor object at 0x7f2346339d10&gt;()&#10;[+3 more lines; full report in element text]">name = 'gate_up', mode = 'w4a16'
+
+    @pytest.mark.parametrize("name", list(DRAFT_SHAPES))
+    @pytest.mark.parametrize("mode", ["w4a16", "w8a16"])
+    def test_quantized_draft_products_at_the_9b_sizes(name, mode):
+        """dflash.quantize_rows' weights through kernels.linear, as the drafter
+        calls them, for the rows a quantized copy serves: the product of x and
+        the weight rounded back, in bf16. The head is quantized in chunks."""
+        from serving.nano_vllm.dflash import quantize_rows
+        from serving.nano_vllm.kernels import dequantize_w4a16, dequantize_w8a16, linear
+    
+        if mode == "w8a16" and name != "head":
+            pytest.skip("only the head has an 8-bit copy")
+        n, k = DRAFT_SHAPES[name]
+        generator = torch.Generator(device="cuda").manual_seed(0)
+        weight = (torch.randn(n, k, generator=generator, device="cuda") * k**-0.5).to(torch.bfloat16)
+        quantized = quantize_rows(weight, mode)
+        del weight
+        dense = (dequantize_w4a16 if mode == "w4a16" else dequantize_w8a16)(quantized, torch.bfloat16).float()
+        if mode == "w4a16":
+            from serving.nano_vllm.kernels.w4a16 import w4a16_workspace
+    
+            w4a16_workspace(torch.device("cuda"), n)
+        for rows in (1, 4, 15, 16, 32, 60, 64):
+            x = torch.randn(rows, k, generator=generator, device="cuda").to(torch.bfloat16)
+            got = linear(x, quantized, backend="triton").float()
+            want = x.float() @ dense.T
+            error = (got - want).abs().max().item()
+&gt;           assert error &lt;= 2e-2 * want.abs().max().item() + 1e-2, (rows, error)
+E           AssertionError: (1, nan)
+E           assert nan &lt;= ((0.02 * nan) + 0.01)
+E            +  where nan = &lt;built-in method item of Tensor object at 0x7f234633a170&gt;()
+E            +    where &lt;built-in method item of Tensor object at 0x7f234633a170&gt; = tensor(nan, device='cuda:0').item
+E            +      where tensor(nan, device='cuda:0') = &lt;built-in method max of Tensor object at 0x7f2346339d10&gt;()
+E            +        where &lt;built-in method max of Tensor object at 0x7f2346339d10&gt; = tensor([[   nan,    nan,    nan,  ..., 0.4880, 1.1750, 0.2466]],\n       device='cuda:0').max
+E            +          where tensor([[   nan,    nan,    nan,  ..., 0.4880, 1.1750, 0.2466]],\n       device='cuda:0') = &lt;built-in method abs of Tensor object at 0x7f234633b070&gt;()
+E            +            where &lt;built-in method abs of Tensor object at 0x7f234633b070&gt; = tensor([[    nan,     nan,     nan,  ..., -0.4880,  1.1750,  0.2466]],\n       device='cuda:0').abs
+
+tests/gpu/test_nano_vllm_qwen35_spec_gpu.py:169: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_spec_gpu" name="test_quantized_draft_products_at_the_9b_sizes[w4a16-down]" time="0.095" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_spec_gpu" name="test_quantized_draft_products_at_the_9b_sizes[w4a16-fc]" time="0.108"><failure message="AssertionError: (1, nan)&#10;assert nan &lt;= ((0.02 * nan) + 0.01)&#10; +  where nan = &lt;built-in method item of Tensor object at 0x7f23808f4af0&gt;()&#10; +    where &lt;built-in method item of Tensor object at 0x7f23808f4af0&gt; = tensor(nan, device='cuda:0').item&#10; +      where tensor(nan, device='cuda:0') = &lt;built-in method max of Tensor object at 0x7f23808f6850&gt;()&#10; +        where &lt;built-in method max of Tensor object at 0x7f23808f6850&gt; = tensor([[nan, nan, nan,  ..., nan, nan, nan]], device='cuda:0').max&#10;[+2 more lines; full report in element text]">name = 'fc', mode = 'w4a16'
+
+    @pytest.mark.parametrize("name", list(DRAFT_SHAPES))
+    @pytest.mark.parametrize("mode", ["w4a16", "w8a16"])
+    def test_quantized_draft_products_at_the_9b_sizes(name, mode):
+        """dflash.quantize_rows' weights through kernels.linear, as the drafter
+        calls them, for the rows a quantized copy serves: the product of x and
+        the weight rounded back, in bf16. The head is quantized in chunks."""
+        from serving.nano_vllm.dflash import quantize_rows
+        from serving.nano_vllm.kernels import dequantize_w4a16, dequantize_w8a16, linear
+    
+        if mode == "w8a16" and name != "head":
+            pytest.skip("only the head has an 8-bit copy")
+        n, k = DRAFT_SHAPES[name]
+        generator = torch.Generator(device="cuda").manual_seed(0)
+        weight = (torch.randn(n, k, generator=generator, device="cuda") * k**-0.5).to(torch.bfloat16)
+        quantized = quantize_rows(weight, mode)
+        del weight
+        dense = (dequantize_w4a16 if mode == "w4a16" else dequantize_w8a16)(quantized, torch.bfloat16).float()
+        if mode == "w4a16":
+            from serving.nano_vllm.kernels.w4a16 import w4a16_workspace
+    
+            w4a16_workspace(torch.device("cuda"), n)
+        for rows in (1, 4, 15, 16, 32, 60, 64):
+            x = torch.randn(rows, k, generator=generator, device="cuda").to(torch.bfloat16)
+            got = linear(x, quantized, backend="triton").float()
+            want = x.float() @ dense.T
+            error = (got - want).abs().max().item()
+&gt;           assert error &lt;= 2e-2 * want.abs().max().item() + 1e-2, (rows, error)
+E           AssertionError: (1, nan)
+E           assert nan &lt;= ((0.02 * nan) + 0.01)
+E            +  where nan = &lt;built-in method item of Tensor object at 0x7f23808f4af0&gt;()
+E            +    where &lt;built-in method item of Tensor object at 0x7f23808f4af0&gt; = tensor(nan, device='cuda:0').item
+E            +      where tensor(nan, device='cuda:0') = &lt;built-in method max of Tensor object at 0x7f23808f6850&gt;()
+E            +        where &lt;built-in method max of Tensor object at 0x7f23808f6850&gt; = tensor([[nan, nan, nan,  ..., nan, nan, nan]], device='cuda:0').max
+E            +          where tensor([[nan, nan, nan,  ..., nan, nan, nan]], device='cuda:0') = &lt;built-in method abs of Tensor object at 0x7f23808f6760&gt;()
+E            +            where &lt;built-in method abs of Tensor object at 0x7f23808f6760&gt; = tensor([[nan, nan, nan,  ..., nan, nan, nan]], device='cuda:0').abs
+
+tests/gpu/test_nano_vllm_qwen35_spec_gpu.py:169: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_spec_gpu" name="test_quantized_draft_products_at_the_9b_sizes[w4a16-head]" time="0.185"><failure message="AssertionError: (1, nan)&#10;assert nan &lt;= ((0.02 * nan) + 0.01)&#10; +  where nan = &lt;built-in method item of Tensor object at 0x7f23808b8780&gt;()&#10; +    where &lt;built-in method item of Tensor object at 0x7f23808b8780&gt; = tensor(nan, device='cuda:0').item&#10; +      where tensor(nan, device='cuda:0') = &lt;built-in method max of Tensor object at 0x7f2346339a90&gt;()&#10;[+3 more lines; full report in element text]">name = 'head', mode = 'w4a16'
+
+    @pytest.mark.parametrize("name", list(DRAFT_SHAPES))
+    @pytest.mark.parametrize("mode", ["w4a16", "w8a16"])
+    def test_quantized_draft_products_at_the_9b_sizes(name, mode):
+        """dflash.quantize_rows' weights through kernels.linear, as the drafter
+        calls them, for the rows a quantized copy serves: the product of x and
+        the weight rounded back, in bf16. The head is quantized in chunks."""
+        from serving.nano_vllm.dflash import quantize_rows
+        from serving.nano_vllm.kernels import dequantize_w4a16, dequantize_w8a16, linear
+    
+        if mode == "w8a16" and name != "head":
+            pytest.skip("only the head has an 8-bit copy")
+        n, k = DRAFT_SHAPES[name]
+        generator = torch.Generator(device="cuda").manual_seed(0)
+        weight = (torch.randn(n, k, generator=generator, device="cuda") * k**-0.5).to(torch.bfloat16)
+        quantized = quantize_rows(weight, mode)
+        del weight
+        dense = (dequantize_w4a16 if mode == "w4a16" else dequantize_w8a16)(quantized, torch.bfloat16).float()
+        if mode == "w4a16":
+            from serving.nano_vllm.kernels.w4a16 import w4a16_workspace
+    
+            w4a16_workspace(torch.device("cuda"), n)
+        for rows in (1, 4, 15, 16, 32, 60, 64):
+            x = torch.randn(rows, k, generator=generator, device="cuda").to(torch.bfloat16)
+            got = linear(x, quantized, backend="triton").float()
+            want = x.float() @ dense.T
+            error = (got - want).abs().max().item()
+&gt;           assert error &lt;= 2e-2 * want.abs().max().item() + 1e-2, (rows, error)
+E           AssertionError: (1, nan)
+E           assert nan &lt;= ((0.02 * nan) + 0.01)
+E            +  where nan = &lt;built-in method item of Tensor object at 0x7f23808b8780&gt;()
+E            +    where &lt;built-in method item of Tensor object at 0x7f23808b8780&gt; = tensor(nan, device='cuda:0').item
+E            +      where tensor(nan, device='cuda:0') = &lt;built-in method max of Tensor object at 0x7f2346339a90&gt;()
+E            +        where &lt;built-in method max of Tensor object at 0x7f2346339a90&gt; = tensor([[   nan,    nan,    nan,  ..., 0.6209, 1.0331, 0.0754]],\n       device='cuda:0').max
+E            +          where tensor([[   nan,    nan,    nan,  ..., 0.6209, 1.0331, 0.0754]],\n       device='cuda:0') = &lt;built-in method abs of Tensor object at 0x7f234633b520&gt;()
+E            +            where &lt;built-in method abs of Tensor object at 0x7f234633b520&gt; = tensor([[   nan,    nan,    nan,  ..., 0.6209, 1.0331, 0.0754]],\n       device='cuda:0').abs
+
+tests/gpu/test_nano_vllm_qwen35_spec_gpu.py:169: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_spec_gpu" name="test_quantized_draft_products_at_the_9b_sizes[w8a16-q]" time="0.085"><skipped type="pytest.skip" message="only the head has an 8-bit copy">/content/p0repo/tests/gpu/test_nano_vllm_qwen35_spec_gpu.py:153: only the head has an 8-bit copy</skipped></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_spec_gpu" name="test_quantized_draft_products_at_the_9b_sizes[w8a16-kv]" time="0.077"><skipped type="pytest.skip" message="only the head has an 8-bit copy">/content/p0repo/tests/gpu/test_nano_vllm_qwen35_spec_gpu.py:153: only the head has an 8-bit copy</skipped></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_spec_gpu" name="test_quantized_draft_products_at_the_9b_sizes[w8a16-gate_up]" time="0.069"><skipped type="pytest.skip" message="only the head has an 8-bit copy">/content/p0repo/tests/gpu/test_nano_vllm_qwen35_spec_gpu.py:153: only the head has an 8-bit copy</skipped></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_spec_gpu" name="test_quantized_draft_products_at_the_9b_sizes[w8a16-down]" time="0.067"><skipped type="pytest.skip" message="only the head has an 8-bit copy">/content/p0repo/tests/gpu/test_nano_vllm_qwen35_spec_gpu.py:153: only the head has an 8-bit copy</skipped></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_spec_gpu" name="test_quantized_draft_products_at_the_9b_sizes[w8a16-fc]" time="0.070"><skipped type="pytest.skip" message="only the head has an 8-bit copy">/content/p0repo/tests/gpu/test_nano_vllm_qwen35_spec_gpu.py:153: only the head has an 8-bit copy</skipped></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_spec_gpu" name="test_quantized_draft_products_at_the_9b_sizes[w8a16-head]" time="0.527"><failure message="AssertionError: (1, nan)&#10;assert nan &lt;= ((0.02 * nan) + 0.01)&#10; +  where nan = &lt;built-in method item of Tensor object at 0x7f23808b9cc0&gt;()&#10; +    where &lt;built-in method item of Tensor object at 0x7f23808b9cc0&gt; = tensor(nan, device='cuda:0').item&#10; +      where tensor(nan, device='cuda:0') = &lt;built-in method max of Tensor object at 0x7f234635ef30&gt;()&#10;[+3 more lines; full report in element text]">name = 'head', mode = 'w8a16'
+
+    @pytest.mark.parametrize("name", list(DRAFT_SHAPES))
+    @pytest.mark.parametrize("mode", ["w4a16", "w8a16"])
+    def test_quantized_draft_products_at_the_9b_sizes(name, mode):
+        """dflash.quantize_rows' weights through kernels.linear, as the drafter
+        calls them, for the rows a quantized copy serves: the product of x and
+        the weight rounded back, in bf16. The head is quantized in chunks."""
+        from serving.nano_vllm.dflash import quantize_rows
+        from serving.nano_vllm.kernels import dequantize_w4a16, dequantize_w8a16, linear
+    
+        if mode == "w8a16" and name != "head":
+            pytest.skip("only the head has an 8-bit copy")
+        n, k = DRAFT_SHAPES[name]
+        generator = torch.Generator(device="cuda").manual_seed(0)
+        weight = (torch.randn(n, k, generator=generator, device="cuda") * k**-0.5).to(torch.bfloat16)
+        quantized = quantize_rows(weight, mode)
+        del weight
+        dense = (dequantize_w4a16 if mode == "w4a16" else dequantize_w8a16)(quantized, torch.bfloat16).float()
+        if mode == "w4a16":
+            from serving.nano_vllm.kernels.w4a16 import w4a16_workspace
+    
+            w4a16_workspace(torch.device("cuda"), n)
+        for rows in (1, 4, 15, 16, 32, 60, 64):
+            x = torch.randn(rows, k, generator=generator, device="cuda").to(torch.bfloat16)
+            got = linear(x, quantized, backend="triton").float()
+            want = x.float() @ dense.T
+            error = (got - want).abs().max().item()
+&gt;           assert error &lt;= 2e-2 * want.abs().max().item() + 1e-2, (rows, error)
+E           AssertionError: (1, nan)
+E           assert nan &lt;= ((0.02 * nan) + 0.01)
+E            +  where nan = &lt;built-in method item of Tensor object at 0x7f23808b9cc0&gt;()
+E            +    where &lt;built-in method item of Tensor object at 0x7f23808b9cc0&gt; = tensor(nan, device='cuda:0').item
+E            +      where tensor(nan, device='cuda:0') = &lt;built-in method max of Tensor object at 0x7f234635ef30&gt;()
+E            +        where &lt;built-in method max of Tensor object at 0x7f234635ef30&gt; = tensor([[   nan,    nan,    nan,  ..., 0.7348, 1.0856, 0.1064]],\n       device='cuda:0').max
+E            +          where tensor([[   nan,    nan,    nan,  ..., 0.7348, 1.0856, 0.1064]],\n       device='cuda:0') = &lt;built-in method abs of Tensor object at 0x7f234635dfe0&gt;()
+E            +            where &lt;built-in method abs of Tensor object at 0x7f234635dfe0&gt; = tensor([[   nan,    nan,    nan,  ..., 0.7348, 1.0856, 0.1064]],\n       device='cuda:0').abs
+
+tests/gpu/test_nano_vllm_qwen35_spec_gpu.py:169: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_spec_gpu" name="test_engine_with_a_quantized_drafter_generates_the_static_paths_tokens[w8a16]" time="0.134"><failure message="RuntimeError: w4a16 tiled: bf16 or fp16 scales expected">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_spec_gpu0/toy')
+drafter = '/tmp/pytest-of-root/pytest-0/qwen35_spec_gpu_drafter0/drafter'
+head_quant = 'w8a16'
+
+    @pytest.mark.parametrize("head_quant", ["w8a16", "w4a16"])
+    def test_engine_with_a_quantized_drafter_generates_the_static_paths_tokens(checkpoint, drafter, head_quant):
+        """The drafter in 4 bits up to 8 rows (dense past them) with a quantized
+        head, cycles captured as CUDA graphs, async scheduling: the static
+        path's greedy tokens."""
+        from serving.nano_vllm.dflash import SizedWeight
+    
+        config = _config(
+            checkpoint, speculative_model=drafter, num_speculative_tokens=7, speculative_verify_lens=(1, 2, 4),
+            speculative_weight_quant="w4a16", speculative_quant_max_rows=8, speculative_head_quant=head_quant,
+        )
+        core = EngineCore(config, load_model(config))
+&gt;       core.capture_graphs()
+
+tests/gpu/test_nano_vllm_qwen35_spec_gpu.py:184: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/serving/nano_vllm/core.py:248: in capture_graphs
+    self.model_runner.warm_up_eager(self.config.max_num_seqs, self.config.max_step_tokens)
+src/serving/nano_vllm/model_runner.py:762: in warm_up_eager
+    self._forward_prepared(
+src/serving/nano_vllm/model_runner.py:626: in _forward_prepared
+    self.proposer.observe(taps, positions, metadata.slot_mapping)
+src/serving/nano_vllm/spec.py:124: in observe
+    self.drafter.write_context(taps, positions, self.cache, slot_mapping)
+../p0/q35/venvs/vllm/lib/python3.12/site-packages/torch/utils/_contextlib.py:124: in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+src/serving/nano_vllm/dflash.py:418: in write_context
+    self._linear(taps, self.fc), self.hidden_norm,
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/serving/nano_vllm/dflash.py:510: in _linear
+    return linear(x, weight, backend=self.linear_backend)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/serving/nano_vllm/kernels/linear.py:184: in linear
+    return w4a16_linear(x, weight, bias, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/serving/nano_vllm/kernels/w4a16.py:417: in w4a16_linear
+    return _tiled_linear(x, weight, bias, rows, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/serving/nano_vllm/kernels/w4a16.py:476: in _tiled_linear
+    return F.linear(x, dequantize_w4a16(weight, x.dtype), bias)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+weight = W4A16Weight(qweight=tensor([[[[ 1318741605, -2075425891, -1586132341,  1922553464],
+          [ 2020980580, -208493228...134744072],
+          [134744072, 134744072],
+          [134744072, 134744072]]]], device='cuda:0', dtype=torch.int32))
+dtype = torch.float32
+
+    def dequantize_w4a16(weight: W4A16Weight, dtype: Optional[torch.dtype] = None) -&gt; torch.Tensor:
+        """(q - z) * s in fp32, rounded once to ``dtype`` (default: the scales' dtype)."""
+        dtype = dtype or weight.dtype
+        if weight.qweight.is_cuda and dtype == weight.dtype:
+            extension = load_cuda_extension("w4a16")
+            if extension is not None:  # pragma: no cover - depends on CUDA
+                if weight.layout == "tiled":
+&gt;                   return extension.dequantize_w4a16_tiled(weight.qweight, weight.scales, weight.zeros)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   RuntimeError: w4a16 tiled: bf16 or fp16 scales expected
+
+src/serving/nano_vllm/kernels/w4a16.py:387: RuntimeError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_spec_gpu" name="test_engine_with_a_quantized_drafter_generates_the_static_paths_tokens[w4a16]" time="0.128"><failure message="RuntimeError: w4a16 tiled: bf16 or fp16 scales expected">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_spec_gpu0/toy')
+drafter = '/tmp/pytest-of-root/pytest-0/qwen35_spec_gpu_drafter0/drafter'
+head_quant = 'w4a16'
+
+    @pytest.mark.parametrize("head_quant", ["w8a16", "w4a16"])
+    def test_engine_with_a_quantized_drafter_generates_the_static_paths_tokens(checkpoint, drafter, head_quant):
+        """The drafter in 4 bits up to 8 rows (dense past them) with a quantized
+        head, cycles captured as CUDA graphs, async scheduling: the static
+        path's greedy tokens."""
+        from serving.nano_vllm.dflash import SizedWeight
+    
+        config = _config(
+            checkpoint, speculative_model=drafter, num_speculative_tokens=7, speculative_verify_lens=(1, 2, 4),
+            speculative_weight_quant="w4a16", speculative_quant_max_rows=8, speculative_head_quant=head_quant,
+        )
+        core = EngineCore(config, load_model(config))
+&gt;       core.capture_graphs()
+
+tests/gpu/test_nano_vllm_qwen35_spec_gpu.py:184: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/serving/nano_vllm/core.py:248: in capture_graphs
+    self.model_runner.warm_up_eager(self.config.max_num_seqs, self.config.max_step_tokens)
+src/serving/nano_vllm/model_runner.py:762: in warm_up_eager
+    self._forward_prepared(
+src/serving/nano_vllm/model_runner.py:626: in _forward_prepared
+    self.proposer.observe(taps, positions, metadata.slot_mapping)
+src/serving/nano_vllm/spec.py:124: in observe
+    self.drafter.write_context(taps, positions, self.cache, slot_mapping)
+../p0/q35/venvs/vllm/lib/python3.12/site-packages/torch/utils/_contextlib.py:124: in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+src/serving/nano_vllm/dflash.py:418: in write_context
+    self._linear(taps, self.fc), self.hidden_norm,
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/serving/nano_vllm/dflash.py:510: in _linear
+    return linear(x, weight, backend=self.linear_backend)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/serving/nano_vllm/kernels/linear.py:184: in linear
+    return w4a16_linear(x, weight, bias, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/serving/nano_vllm/kernels/w4a16.py:417: in w4a16_linear
+    return _tiled_linear(x, weight, bias, rows, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/serving/nano_vllm/kernels/w4a16.py:476: in _tiled_linear
+    return F.linear(x, dequantize_w4a16(weight, x.dtype), bias)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+weight = W4A16Weight(qweight=tensor([[[[ 1318741605, -2075425891, -1586132341,  1922553464],
+          [ 2020980580, -208493228...134744072],
+          [134744072, 134744072],
+          [134744072, 134744072]]]], device='cuda:0', dtype=torch.int32))
+dtype = torch.float32
+
+    def dequantize_w4a16(weight: W4A16Weight, dtype: Optional[torch.dtype] = None) -&gt; torch.Tensor:
+        """(q - z) * s in fp32, rounded once to ``dtype`` (default: the scales' dtype)."""
+        dtype = dtype or weight.dtype
+        if weight.qweight.is_cuda and dtype == weight.dtype:
+            extension = load_cuda_extension("w4a16")
+            if extension is not None:  # pragma: no cover - depends on CUDA
+                if weight.layout == "tiled":
+&gt;                   return extension.dequantize_w4a16_tiled(weight.qweight, weight.scales, weight.zeros)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   RuntimeError: w4a16 tiled: bf16 or fp16 scales expected
+
+src/serving/nano_vllm/kernels/w4a16.py:387: RuntimeError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_spec_gpu" name="test_accepted_drafts_inside_the_cycle_graphs[False]" time="2.501" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_spec_gpu" name="test_accepted_drafts_inside_the_cycle_graphs[True]" time="0.594" /><testcase classname="tests.gpu.test_nano_vllm_spec_gpu" name="test_graph_cycle_matches_the_eager_cycle[1-4-none-auto-none-blocks0]" time="7.844" /><testcase classname="tests.gpu.test_nano_vllm_spec_gpu" name="test_graph_cycle_matches_the_eager_cycle[3-4-none-auto-none-blocks1]" time="0.427" /><testcase classname="tests.gpu.test_nano_vllm_spec_gpu" name="test_graph_cycle_matches_the_eager_cycle[4-4-none-auto-none-blocks2]" time="1.492" /><testcase classname="tests.gpu.test_nano_vllm_spec_gpu" name="test_graph_cycle_matches_the_eager_cycle[5-5-none-auto-none-blocks3]" time="0.439" /><testcase classname="tests.gpu.test_nano_vllm_spec_gpu" name="test_graph_cycle_matches_the_eager_cycle[3-4-awq_int8head-auto-none-blocks4]" time="1.789" /><testcase classname="tests.gpu.test_nano_vllm_spec_gpu" name="test_graph_cycle_matches_the_eager_cycle[3-4-w4a16-auto-w4a16-blocks5]" time="0.430" /><testcase classname="tests.gpu.test_nano_vllm_spec_gpu" name="test_graph_cycle_matches_the_eager_cycle[3-4-none-fp8-none-blocks6]" time="7.421" /><testcase classname="tests.gpu.test_nano_vllm_spec_gpu" name="test_graph_cycle_matches_the_eager_cycle[3-4-none-auto-w4a16-blocks7]" time="0.443" /><testcase classname="tests.gpu.test_nano_vllm_spec_gpu" name="test_graph_cycle_matches_the_eager_cycle[3-4-none-auto-none-blocks8]" time="3.600" /><testcase classname="tests.gpu.test_nano_vllm_spec_gpu" name="test_graph_cycle_matches_the_eager_cycle[4-4-none-auto-none-blocks9]" time="4.589" /><testcase classname="tests.gpu.test_nano_vllm_spec_gpu" name="test_graph_cycle_matches_the_eager_cycle[3-4-none-auto-none-blocks10]" time="3.927" /><testcase classname="tests.gpu.test_nano_vllm_spec_gpu" name="test_graph_cycle_matches_the_eager_cycle[3-4-awq_int8head-fp8-w4a16-blocks11]" time="13.083" /><testcase classname="tests.gpu.test_nano_vllm_spec_gpu" name="test_a_decode_graph_writes_the_drafter_context" time="1.925" /><testcase classname="tests.gpu.test_nano_vllm_spec_gpu" name="test_every_graph_gets_a_step_time" time="1.095" /><testcase classname="tests.gpu.test_nano_vllm_spec_gpu" name="test_a_graph_cycle_launches_without_waiting_for_the_gpu" time="0.341" /><testcase classname="tests.gpu.test_nano_vllm_spec_gpu" name="test_sampled_rows_in_a_graph_cycle_follow_their_settings" time="0.335" /><testcase classname="tests.gpu.test_nano_vllm_spec_gpu" name="test_a_draft_row_and_the_verify_row_of_its_position_draw_alike[eager]" time="0.348" /><testcase classname="tests.gpu.test_nano_vllm_spec_gpu" name="test_a_draft_row_and_the_verify_row_of_its_position_draw_alike[graph]" time="0.342" /><testcase classname="tests.gpu.test_nano_vllm_spec_gpu" name="test_a_cycle_behind_one_in_flight_is_the_cycle_launched_after_it_landed[none-auto-none-blocks0]" time="0.387" /><testcase classname="tests.gpu.test_nano_vllm_spec_gpu" name="test_a_cycle_behind_one_in_flight_is_the_cycle_launched_after_it_landed[none-auto-none-blocks1]" time="0.511" /><testcase classname="tests.gpu.test_nano_vllm_spec_gpu" name="test_a_cycle_behind_one_in_flight_is_the_cycle_launched_after_it_landed[none-fp8-none-blocks2]" time="0.480" /><testcase classname="tests.gpu.test_nano_vllm_spec_gpu" name="test_a_cycle_behind_one_in_flight_is_the_cycle_launched_after_it_landed[awq_int8head-auto-w4a16-blocks3]" time="0.460" /><testcase classname="tests.gpu.test_nano_vllm_spec_gpu" name="test_one_requests_tokens_with_chained_cycles[greedy]" time="1.132" /><testcase classname="tests.gpu.test_nano_vllm_spec_gpu" name="test_one_requests_tokens_with_chained_cycles[sampled]" time="1.081" /><testcase classname="tests.gpu.test_nano_vllm_spec_gpu" name="test_many_requests_tokens_with_chained_cycles" time="1.638" /><testcase classname="tests.unit.test_nano_vllm_qwen35_spec" name="test_verify_rows_are_decode_steps_and_leave_the_states" time="0.055" /><testcase classname="tests.unit.test_nano_vllm_qwen35_spec" name="test_verify_rows_beside_prefill_rows" time="0.043" /><testcase classname="tests.unit.test_nano_vllm_qwen35_spec" name="test_taps_are_the_residual_stream_after_the_tapped_layers" time="0.008" /><testcase classname="tests.unit.test_nano_vllm_qwen35_spec" name="test_config_parses_the_qwen35_drafter" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_spec" name="test_drafter_reads_a_qwen35_target" time="0.013" /><testcase classname="tests.unit.test_nano_vllm_qwen35_spec" name="test_rows_quantized_in_chunks_are_the_whole_weights[shape0-w8a16]" time="0.003" /><testcase classname="tests.unit.test_nano_vllm_qwen35_spec" name="test_rows_quantized_in_chunks_are_the_whole_weights[shape0-w4a16]" time="0.006" /><testcase classname="tests.unit.test_nano_vllm_qwen35_spec" name="test_rows_quantized_in_chunks_are_the_whole_weights[shape1-w8a16]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_spec" name="test_rows_quantized_in_chunks_are_the_whole_weights[shape1-w4a16]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_qwen35_spec" name="test_a_sized_drafter_reads_its_quantized_copies_only_in_small_calls" time="0.105" /><testcase classname="tests.unit.test_nano_vllm_qwen35_spec" name="test_draft_head_options_are_checked" time="0.009" /><testcase classname="tests.unit.test_nano_vllm_qwen35_spec" name="test_draft_quantization_settings_from_the_environment" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_qwen35_spec" name="test_engine_tokens_with_a_quantized_drafter_are_the_static_paths[w8a16]" time="0.789" /><testcase classname="tests.unit.test_nano_vllm_qwen35_spec" name="test_engine_tokens_with_a_quantized_drafter_are_the_static_paths[w4a16]" time="0.742" /><testcase classname="tests.unit.test_nano_vllm_qwen35_spec" name="test_engine_tokens_with_a_drafter_are_the_static_paths[2-mixed-False]" time="0.794" /><testcase classname="tests.unit.test_nano_vllm_qwen35_spec" name="test_engine_tokens_with_a_drafter_are_the_static_paths[2-mixed-True]" time="0.778" /><testcase classname="tests.unit.test_nano_vllm_qwen35_spec" name="test_engine_tokens_with_a_drafter_are_the_static_paths[2-prefill_first-False]" time="0.718" /><testcase classname="tests.unit.test_nano_vllm_qwen35_spec" name="test_engine_tokens_with_a_drafter_are_the_static_paths[2-prefill_first-True]" time="0.720" /><testcase classname="tests.unit.test_nano_vllm_qwen35_spec" name="test_engine_tokens_with_a_drafter_are_the_static_paths[4-mixed-False]" time="1.117" /><testcase classname="tests.unit.test_nano_vllm_qwen35_spec" name="test_engine_tokens_with_a_drafter_are_the_static_paths[4-mixed-True]" time="1.121" /><testcase classname="tests.unit.test_nano_vllm_qwen35_spec" name="test_engine_tokens_with_a_drafter_are_the_static_paths[4-prefill_first-False]" time="1.126" /><testcase classname="tests.unit.test_nano_vllm_qwen35_spec" name="test_engine_tokens_with_a_drafter_are_the_static_paths[4-prefill_first-True]" time="1.101" /><testcase classname="tests.unit.test_nano_vllm_qwen35_spec" name="test_accepted_drafts_advance_the_states[False]" time="0.486" /><testcase classname="tests.unit.test_nano_vllm_qwen35_spec" name="test_accepted_drafts_advance_the_states[True]" time="0.494" /><testcase classname="tests.unit.test_nano_vllm_qwen35_spec" name="test_prefix_cache_hits_with_a_drafter" time="0.691" /><testcase classname="tests.unit.test_nano_vllm_dflash" name="test_config_parses_the_public_checkpoint_config" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_dflash" name="test_config_defaults_follow_the_reference" time="0.001" /><testcase classname="tests.unit.test_nano_vllm_dflash" name="test_config_rejects_what_the_drafter_does_not_model[change0-not a DFlash drafter]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_dflash" name="test_config_rejects_what_the_drafter_does_not_model[change1-not a DFlash drafter]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_dflash" name="test_config_rejects_what_the_drafter_does_not_model[change2-mask_token_id]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_dflash" name="test_config_rejects_what_the_drafter_does_not_model[change3-attention_bias]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_dflash" name="test_config_rejects_what_the_drafter_does_not_model[change4-rope_scaling]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_dflash" name="test_config_rejects_what_the_drafter_does_not_model[change5-target_layer_ids]" time="0.002" /><testcase classname="tests.unit.test_nano_vllm_dflash" name="test_paged_drafter_matches_the_dense_reference_forward" time="0.016" /><testcase classname="tests.unit.test_nano_vllm_dflash" name="test_drafter_shares_the_target_embedding_and_lm_head" time="0.007" /><testcase classname="tests.unit.test_nano_vllm_dflash" name="test_context_written_in_chunks_equals_context_written_at_once" time="0.016" /><testcase classname="tests.unit.test_nano_vllm_dflash" name="test_draft_writes_only_the_lookahead_slots" time="0.011" /><testcase classname="tests.unit.test_nano_vllm_dflash" name="test_second_draft_after_more_context_reuses_the_cache" time="0.040" /><testcase classname="tests.unit.test_nano_vllm_dflash" name="test_shorter_blocks_match_the_dense_reference[1]" time="0.016" /><testcase classname="tests.unit.test_nano_vllm_dflash" name="test_shorter_blocks_match_the_dense_reference[2]" time="0.016" /><testcase classname="tests.unit.test_nano_vllm_dflash" name="test_draft_of_one_sequence_does_not_depend_on_the_batch" time="0.018" /><testcase classname="tests.unit.test_nano_vllm_dflash" name="test_drafter_on_an_fp8_cache_stays_close_to_full_precision" time="0.017" /><testcase classname="tests.unit.test_nano_vllm_dflash" name="test_w4a16_drafter_equals_a_drafter_with_the_dequantized_weights" time="0.048" /><testcase classname="tests.unit.test_nano_vllm_dflash" name="test_drafter_rejects_a_target_or_checkpoint_it_does_not_fit" time="0.013" /><testcase classname="tests.unit.test_nano_vllm_dflash" name="test_draft_rejects_blocks_of_the_wrong_size" time="0.007" /></testsuite></testsuites>

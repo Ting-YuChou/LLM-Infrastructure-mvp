@@ -30,6 +30,7 @@ from serving.nano_vllm.kernels.w4a16 import (  # noqa: E402
     tiled_chunk_rows,
     tiled_launch_config,
     tiled_schedule,
+    tiled_stages,
     unpack_w4a16,
     w4a16_row_scales,
     w4a16_row_zeros,
@@ -196,6 +197,39 @@ def test_tiled_launch_config_picks_a_tile_built_for_the_rows():
     assert tiled_launch_config(256, 28672, 4096, config, 108) == (64, 256, 108)
     with pytest.raises(ValueError, match="not built"):
         tiled_launch_config(128, 4096, 4096, {**config, "tiled_tile": "256x128"}, 108)
+
+
+SM120_SMEM = 99 * 1024  # opt-in shared memory per block on sm_120 (Colab's G4)
+
+
+def test_tiled_stages_mirror_the_shared_memory_budget():
+    # Every tile built gets the full 4 stages on the A100 (the CUDA build asserts it).
+    for mt, names in w4a16_mod._TILED_TILES_BY_MT.items():
+        for name in names:
+            assert tiled_stages(mt, *W4A16_TILED_TILES[name]) == 4, (mt, name)
+    # 99 KB: csrc/w4a16.cu's TiledShape arithmetic, worked by hand.
+    assert tiled_stages(1, 128, 128, SM120_SMEM) == 4
+    assert tiled_stages(1, 256, 128, SM120_SMEM) == 3
+    assert tiled_stages(2, 256, 128, SM120_SMEM) == 2
+    assert tiled_stages(3, 128, 128, SM120_SMEM) == 3
+    assert tiled_stages(4, 128, 128, SM120_SMEM) == 2
+    assert tiled_stages(3, 64, 256, SM120_SMEM) == 3
+    assert tiled_stages(4, 64, 256, SM120_SMEM) == 0
+    assert tiled_stages(4, 64, 128, SM120_SMEM) == 4
+
+
+def test_tiled_launch_config_keeps_four_stages_on_a_smaller_budget():
+    config = dict(w4a16_mod.W4A16_CONFIG)
+    smem = SM120_SMEM
+    assert tiled_launch_config(1, 4096, 4096, config, 188, smem) == (128, 128, 188)
+    assert tiled_launch_config(32, 4096, 14336, config, 188, smem) == (128, 128, 188)
+    assert tiled_launch_config(33, 4096, 4096, config, 188, smem) == (64, 128, 188)
+    assert tiled_launch_config(64, 28672, 4096, config, 188, smem) == (64, 128, 188)
+    assert tiled_launch_config(192, 4096, 14336, config, 188, smem) == (64, 128, 188)
+    # An explicit tile is kept when it fits at all, and refused when it does not.
+    assert tiled_launch_config(1, 4096, 4096, {**config, "tiled_tile": "256x128"}, 188, smem) == (256, 128, 188)
+    with pytest.raises(ValueError, match="shared memory"):
+        tiled_launch_config(64, 4096, 4096, {**config, "tiled_tile": "64x256"}, 188, smem)
 
 
 @pytest.mark.parametrize(

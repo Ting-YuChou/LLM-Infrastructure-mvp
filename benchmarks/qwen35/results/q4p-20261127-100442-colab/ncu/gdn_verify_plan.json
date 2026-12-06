@@ -1,0 +1,90 @@
+[
+  {
+    "shape": "16x4",
+    "sequences": 16,
+    "block": 4,
+    "build": "whole heads, 4 warps",
+    "call": "verify",
+    "kernels": [
+      "_gdn_verify_kernel"
+    ],
+    "state_bytes": 33554432
+  },
+  {
+    "shape": "16x4",
+    "sequences": 16,
+    "block": 4,
+    "build": "whole heads, 4 warps",
+    "call": "commit",
+    "kernels": [
+      "_gdn_commit_kernel"
+    ],
+    "state_bytes": 67108864
+  },
+  {
+    "shape": "16x6",
+    "sequences": 16,
+    "block": 6,
+    "build": "whole heads, 4 warps",
+    "call": "verify",
+    "kernels": [
+      "_gdn_verify_kernel"
+    ],
+    "state_bytes": 33554432
+  },
+  {
+    "shape": "16x6",
+    "sequences": 16,
+    "block": 6,
+    "build": "whole heads, 4 warps",
+    "call": "commit",
+    "kernels": [
+      "_gdn_commit_kernel"
+    ],
+    "state_bytes": 67108864
+  },
+  {
+    "shape": "64x2",
+    "sequences": 64,
+    "block": 2,
+    "build": "whole heads, 4 warps",
+    "call": "verify",
+    "kernels": [
+      "_gdn_verify_kernel"
+    ],
+    "state_bytes": 134217728
+  },
+  {
+    "shape": "64x2",
+    "sequences": 64,
+    "block": 2,
+    "build": "whole heads, 4 warps",
+    "call": "commit",
+    "kernels": [
+      "_gdn_commit_kernel"
+    ],
+    "state_bytes": 268435456
+  },
+  {
+    "shape": "64x6",
+    "sequences": 64,
+    "block": 6,
+    "build": "whole heads, 4 warps",
+    "call": "verify",
+    "kernels": [
+      "_gdn_verify_kernel"
+    ],
+    "state_bytes": 134217728
+  },
+  {
+    "shape": "64x6",
+    "sequences": 64,
+    "block": 6,
+    "build": "whole heads, 4 warps",
+    "call": "commit",
+    "kernels": [
+      "_gdn_commit_kernel"
+    ],
+    "state_bytes": 268435456
+  }
+]

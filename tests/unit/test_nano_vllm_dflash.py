@@ -181,12 +181,14 @@ def _rotate_half(x):
     return torch.cat((-x2, x1), dim=-1)
 
 
-def dense_draft(state, config, embed, lm_head, taps, anchor_id, num_masks):
+def dense_draft(state, config, embed, lm_head, taps, anchor_id, num_masks, layer_masks=None):
     """DFlashDraftModel.forward for one sequence with no cache, as
     spec_generate calls it: ``taps`` [context, taps * hidden] is the
     concatenated target hidden states of the context, the block is
     [anchor, MASK x num_masks] at the positions right after the context.
-    Returns the logits of the mask positions.
+    Returns the logits of the mask positions. ``layer_masks``: (causal,
+    window) per layer, the reference's _attention_mask (z-lab
+    dflash/model.py); None: no mask in any layer.
     """
     eps = config["rms_norm_eps"]
     heads, kv_heads, head_dim = (
@@ -222,8 +224,21 @@ def dense_draft(state, config, embed, lm_head, taps, anchor_id, num_masks):
         k = k * cos + _rotate_half(k) * sin
         k = k.repeat_interleave(heads // kv_heads, dim=0)
         v = v.repeat_interleave(heads // kv_heads, dim=0)
-        # attention_mask is None and is_causal False: no mask at all.
-        weights = torch.softmax(q @ k.transpose(1, 2) * head_dim**-0.5, dim=-1)
+        scores = q @ k.transpose(1, 2) * head_dim**-0.5
+        causal, window = layer_masks[layer] if layer_masks else (False, 0)
+        if causal or window:
+            query_pos = (context_len + torch.arange(q_len)).view(-1, 1)
+            key_pos = torch.arange(context_len + q_len).view(1, -1)
+            visible = torch.ones(q_len, context_len + q_len, dtype=torch.bool)
+            if causal:
+                visible &= key_pos <= query_pos
+            if window:
+                visible &= query_pos - key_pos < window
+                if not causal:
+                    visible &= key_pos - query_pos < window
+            scores = scores.masked_fill(~visible, float("-inf"))
+        # Without either: attention_mask is None and is_causal False, no mask at all.
+        weights = torch.softmax(scores, dim=-1)
         attn = (weights @ v).transpose(0, 1).reshape(q_len, heads * head_dim)
         hidden = residual + attn @ w["self_attn.o_proj.weight"].T
         residual = hidden
@@ -276,11 +291,11 @@ def _taps(lens, hidden=HIDDEN, num_taps=2, seed=3):
     return [torch.randn(n, num_taps * hidden, generator=generator) for n in lens]
 
 
-def _dense(state, target, taps, anchors, context_lens, num_masks, config=TINY_CONFIG):
+def _dense(state, target, taps, anchors, context_lens, num_masks, config=TINY_CONFIG, layer_masks=None):
     return torch.stack([
         dense_draft(
             state, config, target.weights["model.embed_tokens.weight"], target.lm_head_weight,
-            taps[seq][:context_len], anchor, num_masks,
+            taps[seq][:context_len], anchor, num_masks, layer_masks,
         )
         for seq, (anchor, context_len) in enumerate(zip(anchors, context_lens))
     ])

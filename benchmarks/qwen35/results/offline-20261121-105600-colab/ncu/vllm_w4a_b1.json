@@ -1,0 +1,742 @@
+{
+  "label": "vllm_w4a_b1",
+  "kernels_profiled": 409,
+  "total_kernel_us": 7100.384,
+  "dram_GBps_over_kernel_time": 873.4147347794146,
+  "time_by_category": {
+    "other": {
+      "us": 4290.720000000001,
+      "frac": 0.604294077616084
+    },
+    "gemm": {
+      "us": 1586.976,
+      "frac": 0.22350565828552374
+    },
+    "attention": {
+      "us": 826.3040000000001,
+      "frac": 0.1163745510101989
+    },
+    "activation": {
+      "us": 200.448,
+      "frac": 0.028230585838737738
+    },
+    "norm": {
+      "us": 113.344,
+      "frac": 0.01596308030664257
+    },
+    "elementwise/copy": {
+      "us": 49.12,
+      "frac": 0.006917935706012519
+    },
+    "sampling": {
+      "us": 27.999999999999996,
+      "frac": 0.003943448692352413
+    },
+    "rope": {
+      "us": 5.472,
+      "frac": 0.0007706625444483003
+    }
+  },
+  "kernels": [
+    {
+      "name": "void marlin::Marlin<1125899906909960, 1125899907892224, 1125899906909960, 1125899906909960, 256, 1, ",
+      "category": "other",
+      "launches": 128,
+      "time_us": 4138.336,
+      "time_frac": 0.5828327031326757,
+      "avg_us": 32.33075,
+      "dram_pct": 58.8820076171875,
+      "mem_pct": 58.8820076171875,
+      "dram_GBps": 986.122626230446,
+      "sm_pct": 26.341820921875,
+      "achieved_occ": 12.412179484375,
+      "theoretical_occ": 12.5,
+      "regs": 128.0,
+      "l2_hit": 12.3823113828125,
+      "top_stalls": [
+        "long_scoreboard",
+        "selected"
+      ]
+    },
+    {
+      "name": "ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x5_tn",
+      "category": "gemm",
+      "launches": 1,
+      "time_us": 1386.912,
+      "time_frac": 0.19532915402885254,
+      "avg_us": 1386.912,
+      "dram_pct": 94.447158,
+      "mem_pct": 94.447158,
+      "dram_GBps": 1468.817,
+      "sm_pct": 30.174576,
+      "achieved_occ": 12.391252,
+      "theoretical_occ": 12.5,
+      "regs": 146.0,
+      "l2_hit": 24.864404,
+      "top_stalls": [
+        "long_scoreboard",
+        "wait"
+      ]
+    },
+    {
+      "name": "kernel_cutlass_kernel_flashinfernormkernelsfused_add_rmsnormFusedAddRMSNormKernel_object_at__tensorp",
+      "category": "attention",
+      "launches": 64,
+      "time_us": 308.608,
+      "time_frac": 0.043463564787481916,
+      "avg_us": 4.822,
+      "dram_pct": 0.535954796875,
+      "mem_pct": 0.659011265625,
+      "dram_GBps": 8.255468581501452,
+      "sm_pct": 0.105494265625,
+      "achieved_occ": 6.116129375,
+      "theoretical_occ": 25.0,
+      "regs": 126.0,
+      "l2_hit": 77.579579546875,
+      "top_stalls": [
+        "long_scoreboard",
+        "imc_miss"
+      ]
+    },
+    {
+      "name": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+      "category": "attention",
+      "launches": 24,
+      "time_us": 214.752,
+      "time_frac": 0.030245124770716628,
+      "avg_us": 8.948,
+      "dram_pct": 15.467574708333332,
+      "mem_pct": 15.467574708333332,
+      "dram_GBps": 239.46418045000743,
+      "sm_pct": 4.86865025,
+      "achieved_occ": 1.8745653333333332,
+      "theoretical_occ": 12.5,
+      "regs": 210.0,
+      "l2_hit": 54.454618625,
+      "top_stalls": [
+        "long_scoreboard",
+        "wait"
+      ]
+    },
+    {
+      "name": "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &vllm::silu_kernel<c10::BFloat16>, &vll",
+      "category": "activation",
+      "launches": 32,
+      "time_us": 200.448,
+      "time_frac": 0.028230585838737738,
+      "avg_us": 6.264,
+      "dram_pct": 0.5938979062499999,
+      "mem_pct": 0.5938979062499999,
+      "dram_GBps": 9.174986590038312,
+      "sm_pct": 0.310414875,
+      "achieved_occ": 39.4041524375,
+      "theoretical_occ": 100.0,
+      "regs": 31.0,
+      "l2_hit": 70.83010621875,
+      "top_stalls": [
+        "long_scoreboard",
+        "wait"
+      ]
+    },
+    {
+      "name": "void flash::flash_fwd_splitkv_combine_kernel<Flash_fwd_kernel_traits<256, 64, 64, 4, 0, 0, cutlass::",
+      "category": "attention",
+      "launches": 8,
+      "time_us": 179.712,
+      "time_frac": 0.025310180407144174,
+      "avg_us": 22.464,
+      "dram_pct": 1.5752208749999999,
+      "mem_pct": 1.5752208749999999,
+      "dram_GBps": 24.454531695156696,
+      "sm_pct": 0.162373125,
+      "achieved_occ": 6.185476625,
+      "theoretical_occ": 56.25,
+      "regs": 52.0,
+      "l2_hit": 31.859752874999998,
+      "top_stalls": [
+        "long_scoreboard",
+        "wait"
+      ]
+    },
+    {
+      "name": "void dot_kernel<float, 128, 0, cublasDotParams<cublasGemvTensorStridedBatched<const __nv_bfloat16>, ",
+      "category": "gemm",
+      "launches": 24,
+      "time_us": 116.288,
+      "time_frac": 0.016377705769152765,
+      "avg_us": 4.8453333333333335,
+      "dram_pct": 7.20664275,
+      "mem_pct": 18.678377041666668,
+      "dram_GBps": 111.13055338470006,
+      "sm_pct": 18.468443833333335,
+      "achieved_occ": 47.902294250000004,
+      "theoretical_occ": 100.0,
+      "regs": 28.0,
+      "l2_hit": 50.083237708333336,
+      "top_stalls": [
+        "long_scoreboard",
+        "imc_miss"
+      ]
+    },
+    {
+      "name": "_causal_conv1d_update_kernel",
+      "category": "other",
+      "launches": 24,
+      "time_us": 102.368,
+      "time_frac": 0.014417248419240424,
+      "avg_us": 4.265333333333333,
+      "dram_pct": 2.077208625,
+      "mem_pct": 2.077208625,
+      "dram_GBps": 31.968742106908408,
+      "sm_pct": 0.9140532499999999,
+      "achieved_occ": 6.0579622083333335,
+      "theoretical_occ": 100.0,
+      "regs": 29.0,
+      "l2_hit": 57.532277541666666,
+      "top_stalls": [
+        "long_scoreboard",
+        "imc_miss"
+      ]
+    },
+    {
+      "name": "void reduce_1Block_kernel<float, 128, 7, cublasGemvTensorStridedBatched<float>, cublasGemvTensorStri",
+      "category": "gemm",
+      "launches": 24,
+      "time_us": 83.776,
+      "time_frac": 0.01179879848751842,
+      "avg_us": 3.4906666666666664,
+      "dram_pct": 0.23472162500000002,
+      "mem_pct": 0.6304330416666667,
+      "dram_GBps": 3.612075248281131,
+      "sm_pct": 1.0959450000000002,
+      "achieved_occ": 5.9595200833333335,
+      "theoretical_occ": 100.0,
+      "regs": 24.0,
+      "l2_hit": 93.23714358333332,
+      "top_stalls": [
+        "imc_miss",
+        "barrier"
+      ]
+    },
+    {
+      "name": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<256, 64, 64, 4, 0, 0, cutlass::bfloat16",
+      "category": "attention",
+      "launches": 8,
+      "time_us": 81.98400000000001,
+      "time_frac": 0.011546417771207868,
+      "avg_us": 10.248000000000001,
+      "dram_pct": 3.829637,
+      "mem_pct": 4.638514,
+      "dram_GBps": 59.30050936768149,
+      "sm_pct": 3.20927625,
+      "achieved_occ": 6.235499375,
+      "theoretical_occ": 6.25,
+      "regs": 254.0,
+      "l2_hit": 60.703514125,
+      "top_stalls": [
+        "imc_miss",
+        "long_scoreboard"
+      ]
+    },
+    {
+      "name": "_fused_gdn_gated_rms_norm_kernel",
+      "category": "norm",
+      "launches": 24,
+      "time_us": 75.232,
+      "time_frac": 0.010595483286537742,
+      "avg_us": 3.1346666666666665,
+      "dram_pct": 0.4436626666666667,
+      "mem_pct": 0.6615483333333333,
+      "dram_GBps": 6.802142492556358,
+      "sm_pct": 0.25255704166666665,
+      "achieved_occ": 1.5624527916666666,
+      "theoretical_occ": 50.0,
+      "regs": 25.0,
+      "l2_hit": 84.01321854166666,
+      "top_stalls": [
+        "imc_miss",
+        "long_scoreboard"
+      ]
+    },
+    {
+      "name": "_fused_qk_rmsnorm_rope_gate_kernel",
+      "category": "norm",
+      "launches": 8,
+      "time_us": 38.111999999999995,
+      "time_frac": 0.0053675970201048275,
+      "avg_us": 4.763999999999999,
+      "dram_pct": 0.34374825,
+      "mem_pct": 0.603698,
+      "dram_GBps": 5.289490344248532,
+      "sm_pct": 0.518139375,
+      "achieved_occ": 6.23524625,
+      "theoretical_occ": 100.0,
+      "regs": 28.0,
+      "l2_hit": 77.11253025,
+      "top_stalls": [
+        "long_scoreboard",
+        "imc_miss"
+      ]
+    },
+    {
+      "name": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, 0>",
+      "category": "attention",
+      "launches": 8,
+      "time_us": 36.832,
+      "time_frac": 0.005187325079883003,
+      "avg_us": 4.604,
+      "dram_pct": 0.45709725,
+      "mem_pct": 0.7574885,
+      "dram_GBps": 7.044408340573414,
+      "sm_pct": 0.08111475,
+      "achieved_occ": 17.9989385,
+      "theoretical_occ": 75.0,
+      "regs": 40.0,
+      "l2_hit": 79.53332075,
+      "top_stalls": [
+        "imc_miss",
+        "long_scoreboard"
+      ]
+    },
+    {
+      "name": "_fused_sigmoid_gate_mul_kernel",
+      "category": "other",
+      "launches": 8,
+      "time_us": 23.808,
+      "time_frac": 0.003353058088125938,
+      "avg_us": 2.976,
+      "dram_pct": 0.472295,
+      "mem_pct": 0.69860475,
+      "dram_GBps": 7.247418010752687,
+      "sm_pct": 0.171119375,
+      "achieved_occ": 6.209478,
+      "theoretical_occ": 100.0,
+      "regs": 23.0,
+      "l2_hit": 103.866181125,
+      "top_stalls": [
+        "imc_miss",
+        "long_scoreboard"
+      ]
+    },
+    {
+      "name": "void at::index_elementwise_kernel<128, 4, void at::gpu_index_kernel<void at::index_kernel_impl<at::O",
+      "category": "elementwise/copy",
+      "launches": 3,
+      "time_us": 16.864,
+      "time_frac": 0.0023750828124225395,
+      "avg_us": 5.621333333333333,
+      "dram_pct": 0.5494789999999999,
+      "mem_pct": 0.966784,
+      "dram_GBps": 8.113819734345352,
+      "sm_pct": 0.084214,
+      "achieved_occ": 4.4148396666666665,
+      "theoretical_occ": 75.0,
+      "regs": 36.0,
+      "l2_hit": 86.918629,
+      "top_stalls": [
+        "imc_miss",
+        "long_scoreboard"
+      ]
+    },
+    {
+      "name": "_gumbel_sample_kernel",
+      "category": "sampling",
+      "launches": 1,
+      "time_us": 12.032,
+      "time_frac": 0.0016945562380851515,
+      "avg_us": 12.032,
+      "dram_pct": 2.753237,
+      "mem_pct": 2.753237,
+      "dram_GBps": 42.702,
+      "sm_pct": 3.291289,
+      "achieved_occ": 13.795735,
+      "theoretical_occ": 75.0,
+      "regs": 40.0,
+      "l2_hit": 45.232832,
+      "top_stalls": [
+        "long_scoreboard",
+        "imc_miss"
+      ]
+    },
+    {
+      "name": "_gather_block_tables_kernel",
+      "category": "elementwise/copy",
+      "launches": 1,
+      "time_us": 9.024000000000001,
+      "time_frac": 0.0012709171785638637,
+      "avg_us": 9.024000000000001,
+      "dram_pct": 0.038558,
+      "mem_pct": 0.41086,
+      "dram_GBps": 0.5960000000000001,
+      "sm_pct": 0.040853,
+      "achieved_occ": 5.803295,
+      "theoretical_occ": 100.0,
+      "regs": 32.0,
+      "l2_hit": 122.550907,
+      "top_stalls": [
+        "long_scoreboard",
+        "imc_miss"
+      ]
+    },
+    {
+      "name": "_post_update_kernel",
+      "category": "other",
+      "launches": 1,
+      "time_us": 6.720000000000001,
+      "time_frac": 0.0009464276861645794,
+      "avg_us": 6.720000000000001,
+      "dram_pct": 0.059429,
+      "mem_pct": 0.413518,
+      "dram_GBps": 0.9140000000000001,
+      "sm_pct": 0.003121,
+      "achieved_occ": 1.562181,
+      "theoretical_occ": 50.0,
+      "regs": 28.0,
+      "l2_hit": 129.664541,
+      "top_stalls": [
+        "long_scoreboard",
+        "imc_miss"
+      ]
+    },
+    {
+      "name": "_get_num_sampled_and_rejected_kernel",
+      "category": "sampling",
+      "launches": 1,
+      "time_us": 6.303999999999999,
+      "time_frac": 0.0008878393055924862,
+      "avg_us": 6.303999999999999,
+      "dram_pct": 0.034167,
+      "mem_pct": 0.394846,
+      "dram_GBps": 0.5279999999999999,
+      "sm_pct": 0.003728,
+      "achieved_occ": 6.207846,
+      "theoretical_occ": 100.0,
+      "regs": 16.0,
+      "l2_hit": 137.999061,
+      "top_stalls": [
+        "long_scoreboard",
+        "imc_miss"
+      ]
+    },
+    {
+      "name": "_combine_sampled_and_draft_tokens_kernel",
+      "category": "sampling",
+      "launches": 1,
+      "time_us": 6.208,
+      "time_frac": 0.0008743189100758494,
+      "avg_us": 6.208,
+      "dram_pct": 0.040133,
+      "mem_pct": 0.425836,
+      "dram_GBps": 0.619,
+      "sm_pct": 0.005522,
+      "achieved_occ": 6.232231,
+      "theoretical_occ": 100.0,
+      "regs": 20.0,
+      "l2_hit": 95.347098,
+      "top_stalls": [
+        "long_scoreboard",
+        "imc_miss"
+      ]
+    },
+    {
+      "name": "_prepare_rope_positions_kernel",
+      "category": "rope",
+      "launches": 1,
+      "time_us": 5.472,
+      "time_frac": 0.0007706625444483003,
+      "avg_us": 5.472,
+      "dram_pct": 0.093509,
+      "mem_pct": 0.584251,
+      "dram_GBps": 1.45,
+      "sm_pct": 0.027437,
+      "achieved_occ": 6.242385,
+      "theoretical_occ": 62.5,
+      "regs": 48.0,
+      "l2_hit": 70.550601,
+      "top_stalls": [
+        "long_scoreboard",
+        "imc_miss"
+      ]
+    },
+    {
+      "name": "_compute_slot_mappings_kernel",
+      "category": "other",
+      "launches": 1,
+      "time_us": 4.864,
+      "time_frac": 0.0006850333728429335,
+      "avg_us": 4.864,
+      "dram_pct": 0.184225,
+      "mem_pct": 2.315149,
+      "dram_GBps": 2.842,
+      "sm_pct": 0.475318,
+      "achieved_occ": 6.232773,
+      "theoretical_occ": 50.0,
+      "regs": 64.0,
+      "l2_hit": 84.072978,
+      "top_stalls": [
+        "long_scoreboard",
+        "imc_miss"
+      ]
+    },
+    {
+      "name": "void at::<unnamed>::indexSelectSmallIndex<c10::BFloat16, long, unsigned int, 2, 2, ",
+      "category": "elementwise/copy",
+      "launches": 1,
+      "time_us": 4.4159999999999995,
+      "time_frac": 0.0006219381937652949,
+      "avg_us": 4.4159999999999995,
+      "dram_pct": 0.186821,
+      "mem_pct": 0.561625,
+      "dram_GBps": 2.8700000000000006,
+      "sm_pct": 0.627646,
+      "achieved_occ": 6.228231,
+      "theoretical_occ": 100.0,
+      "regs": 32.0,
+      "l2_hit": 56.351709,
+      "top_stalls": [
+        "imc_miss",
+        "long_scoreboard"
+      ]
+    },
+    {
+      "name": "kernel_cutlass_kernel_flashinfernormkernelsrmsnormRMSNormKernel_object_at__tensorptrbf16gmemalign128",
+      "category": "attention",
+      "launches": 1,
+      "time_us": 4.4159999999999995,
+      "time_frac": 0.0006219381937652949,
+      "avg_us": 4.4159999999999995,
+      "dram_pct": 0.437575,
+      "mem_pct": 0.714558,
+      "dram_GBps": 6.754,
+      "sm_pct": 0.080623,
+      "achieved_occ": 5.735806,
+      "theoretical_occ": 37.5,
+      "regs": 80.0,
+      "l2_hit": 57.097761,
+      "top_stalls": [
+        "long_scoreboard",
+        "imc_miss"
+      ]
+    },
+    {
+      "name": "void at::vectorized_elementwise_kernel<4, at::FillFunctor<int>, std::array<char *, 1>, 0>",
+      "category": "elementwise/copy",
+      "launches": 2,
+      "time_us": 4.159999999999999,
+      "time_frac": 0.0005858838057209299,
+      "avg_us": 2.0799999999999996,
+      "dram_pct": 0.126687,
+      "mem_pct": 0.6567594999999999,
+      "dram_GBps": 1.9385,
+      "sm_pct": 0.008235,
+      "achieved_occ": 6.2136775,
+      "theoretical_occ": 100.0,
+      "regs": 16.0,
+      "l2_hit": 83.2778995,
+      "top_stalls": [
+        "imc_miss",
+        "no_instruction"
+      ]
+    },
+    {
+      "name": "preprocess_mamba_align_fused_kernel",
+      "category": "other",
+      "launches": 1,
+      "time_us": 4.064,
+      "time_frac": 0.0005723634102042932,
+      "avg_us": 4.064,
+      "dram_pct": 0.083851,
+      "mem_pct": 0.371429,
+      "dram_GBps": 1.2910000000000001,
+      "sm_pct": 0.034997,
+      "achieved_occ": 6.24198,
+      "theoretical_occ": 100.0,
+      "regs": 32.0,
+      "l2_hit": 94.518272,
+      "top_stalls": [
+        "barrier",
+        "imc_miss"
+      ]
+    },
+    {
+      "name": "postprocess_mamba_fused_kernel",
+      "category": "other",
+      "launches": 1,
+      "time_us": 3.9360000000000004,
+      "time_frac": 0.0005543362161821107,
+      "avg_us": 3.9360000000000004,
+      "dram_pct": 0.285823,
+      "mem_pct": 2.09357,
+      "dram_GBps": 4.39,
+      "sm_pct": 4.269516,
+      "achieved_occ": 37.430168,
+      "theoretical_occ": 50.0,
+      "regs": 64.0,
+      "l2_hit": 86.446974,
+      "top_stalls": [
+        "long_scoreboard",
+        "imc_miss"
+      ]
+    },
+    {
+      "name": "precopy_mamba_align_fused_kernel",
+      "category": "elementwise/copy",
+      "launches": 1,
+      "time_us": 3.872,
+      "time_frac": 0.0005453226191710195,
+      "avg_us": 3.872,
+      "dram_pct": 0.294852,
+      "mem_pct": 2.182423,
+      "dram_GBps": 4.529000000000001,
+      "sm_pct": 3.755302,
+      "achieved_occ": 38.220396,
+      "theoretical_occ": 50.0,
+      "regs": 64.0,
+      "l2_hit": 66.569396,
+      "top_stalls": [
+        "long_scoreboard",
+        "imc_miss"
+      ]
+    },
+    {
+      "name": "get_aligned_state_indices_multi_group_kernel",
+      "category": "other",
+      "launches": 1,
+      "time_us": 3.4880000000000004,
+      "time_frac": 0.0004912410371044722,
+      "avg_us": 3.4880000000000004,
+      "dram_pct": 0.076453,
+      "mem_pct": 0.371396,
+      "dram_GBps": 1.174,
+      "sm_pct": 0.004696,
+      "achieved_occ": 1.5625,
+      "theoretical_occ": 50.0,
+      "regs": 24.0,
+      "l2_hit": 89.760292,
+      "top_stalls": [
+        "long_scoreboard",
+        "imc_miss"
+      ]
+    },
+    {
+      "name": "_gumbel_combine_kernel",
+      "category": "sampling",
+      "launches": 1,
+      "time_us": 3.456,
+      "time_frac": 0.0004867342385989265,
+      "avg_us": 3.456,
+      "dram_pct": 0.108507,
+      "mem_pct": 0.369711,
+      "dram_GBps": 1.6670000000000003,
+      "sm_pct": 0.020048,
+      "achieved_occ": 5.448718,
+      "theoretical_occ": 100.0,
+      "regs": 18.0,
+      "l2_hit": 154.963504,
+      "top_stalls": [
+        "imc_miss",
+        "long_scoreboard"
+      ]
+    },
+    {
+      "name": "void at::unrolled_elementwise_kernel<at::direct_copy_kernel_cuda",
+      "category": "elementwise/copy",
+      "launches": 1,
+      "time_us": 3.392,
+      "time_frac": 0.0004777206415878352,
+      "avg_us": 3.392,
+      "dram_pct": 0.656738,
+      "mem_pct": 1.151736,
+      "dram_GBps": 10.150999999999998,
+      "sm_pct": 0.01164,
+      "achieved_occ": 5.489865,
+      "theoretical_occ": 100.0,
+      "regs": 32.0,
+      "l2_hit": 81.075455,
+      "top_stalls": [
+        "imc_miss",
+        "no_instruction"
+      ]
+    },
+    {
+      "name": "_prepare_pos_seq_lens_kernel",
+      "category": "other",
+      "launches": 1,
+      "time_us": 3.136,
+      "time_frac": 0.00044166625354347035,
+      "avg_us": 3.136,
+      "dram_pct": 0.09128,
+      "mem_pct": 0.390181,
+      "dram_GBps": 1.388,
+      "sm_pct": 0.033044,
+      "achieved_occ": 6.231185,
+      "theoretical_occ": 100.0,
+      "regs": 30.0,
+      "l2_hit": 94.313525,
+      "top_stalls": [
+        "imc_miss",
+        "long_scoreboard"
+      ]
+    },
+    {
+      "name": "_scatter_num_accepted_kernel",
+      "category": "elementwise/copy",
+      "launches": 1,
+      "time_us": 3.04,
+      "time_frac": 0.0004281458580268335,
+      "avg_us": 3.04,
+      "dram_pct": 0.068531,
+      "mem_pct": 0.567791,
+      "dram_GBps": 1.053,
+      "sm_pct": 0.006612,
+      "achieved_occ": 5.160688,
+      "theoretical_occ": 100.0,
+      "regs": 16.0,
+      "l2_hit": 96.35605,
+      "top_stalls": [
+        "long_scoreboard",
+        "imc_miss"
+      ]
+    },
+    {
+      "name": "void <unnamed>::elementwise_kernel_with_index<int, at::arange_cuda_out",
+      "category": "elementwise/copy",
+      "launches": 1,
+      "time_us": 2.2079999999999997,
+      "time_frac": 0.00031096909688264744,
+      "avg_us": 2.2079999999999997,
+      "dram_pct": 0.079642,
+      "mem_pct": 0.5386,
+      "dram_GBps": 1.217,
+      "sm_pct": 0.002157,
+      "achieved_occ": 2.863841,
+      "theoretical_occ": 100.0,
+      "regs": 16.0,
+      "l2_hit": 94.91625,
+      "top_stalls": [
+        "imc_miss",
+        "no_instruction"
+      ]
+    },
+    {
+      "name": "void at::vectorized_elementwise_kernel<4, at::FillFunctor<bool>, std::array<char *, 1>, 0>",
+      "category": "elementwise/copy",
+      "launches": 1,
+      "time_us": 2.144,
+      "time_frac": 0.0003019554998715563,
+      "avg_us": 2.144,
+      "dram_pct": 0.143812,
+      "mem_pct": 0.600087,
+      "dram_GBps": 2.2089999999999996,
+      "sm_pct": 0.013201,
+      "achieved_occ": 6.209448,
+      "theoretical_occ": 100.0,
+      "regs": 16.0,
+      "l2_hit": 95.362542,
+      "top_stalls": [
+        "imc_miss",
+        "wait"
+      ]
+    }
+  ]
+}

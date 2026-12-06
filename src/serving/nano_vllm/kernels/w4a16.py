@@ -71,7 +71,8 @@ from typing import Optional
 import torch
 import torch.nn.functional as F
 
-from .cuda_ext import load_cuda_extension
+from .cuda_ext import load_cuda_extension, max_smem_per_block
+from .device import A100_SMEM_BYTES, DEFAULT_PROFILE, SM120_PROFILE, device_profile
 
 logger = logging.getLogger(__name__)
 
@@ -118,6 +119,13 @@ W4A16_CONFIG = {
     "large": False,
     "large_tile": "auto",
 }
+# What another GPU's profile (device.py) changes in W4A16_CONFIG, which stays the A100's.
+# sm120 (run g4-s1b, an RTX PRO 6000 Blackwell): past 512 rows gemm_w4a16_large beats
+# dequantize + cuBLAS on every projection (kbench g4-n1: qkv at 768 rows 131 vs 143 us).
+# Not from 256 rows for gate_up, where kbench had it 3-6% ahead of the tiled kernel:
+# in decode at b=256 (run g4-s2) the layer's GEMMs took as long and the step 1.2% longer.
+W4A16_CONFIG_BY_PROFILE: dict[str, dict] = {SM120_PROFILE: {"large": True}}
+_W4A16_DEFAULTS = dict(W4A16_CONFIG)
 W4A16_LAYOUTS = ("rows", "tiled")
 # (TILE_K, TILE_N) the tiled kernel is built for, by m16 tiles (16-row
 # groups of x): wide K tiles while x is small, wide N tiles once the fp32
@@ -139,6 +147,10 @@ W4A16_TILED_N_MULTIPLE = 128
 # and rows per launch (kLargeMaxRows: chunks x slices counters fit
 # w4a16_workspace's N / 16).
 W4A16_LARGE_TILES = {"128x256": (128, 256), "256x128": (256, 128)}
+# "auto"'s tile under another GPU's profile, where it divides N. sm120 (kbench
+# g4-final): 128x256 is 13-20% faster than 256x128 on every projection from
+# 768 to 2,048 rows, where the A100's rule picks 256x128 from 1,024.
+W4A16_LARGE_TILE_BY_PROFILE: dict[str, str] = {SM120_PROFILE: "128x256"}
 W4A16_LARGE_MAX_ROWS = 2048
 # Rows of one chunk at most (16 x the largest m16 tile count built), and of
 # one launch (csrc/w4a16.cu's kTiledMaxChunkRows, kTiledMaxRows).
@@ -146,6 +158,9 @@ W4A16_TILED_MAX_CHUNK_ROWS = 64
 W4A16_TILED_MAX_ROWS = 512
 # The trace build's row per block (csrc/w4a16.cu, kTrace*): stamps by index.
 TILED_TRACE_EVENTS = 24
+# csrc/w4a16.cu's kTiledStages (the most) and the A100's shared memory per block, the default budget.
+W4A16_TILED_STAGES = 4
+W4A16_A100_SMEM = A100_SMEM_BYTES
 TILED_TRACE_FINISHES = 4  # slice ends recorded per block, 4 stamps each
 TILED_TRACE_GT_ENTRY, TILED_TRACE_CLK_ENTRY, TILED_TRACE_CLK_FIRST, TILED_TRACE_TILES = 0, 1, 2, 3
 TILED_TRACE_FINISH0 = 4  # start, warps summed, counter bumped or y written, done
@@ -365,7 +380,9 @@ def unpack_w4a16(qweight: torch.Tensor) -> torch.Tensor:
 def dequantize_w4a16(weight: W4A16Weight, dtype: Optional[torch.dtype] = None) -> torch.Tensor:
     """(q - z) * s in fp32, rounded once to ``dtype`` (default: the scales' dtype)."""
     dtype = dtype or weight.dtype
-    if weight.qweight.is_cuda and dtype == weight.dtype:
+    # The CUDA dequantizers take bf16 and fp16 scales; fp32 (a drafter next to
+    # an fp32 target in the tests) goes through the operations below.
+    if weight.qweight.is_cuda and dtype == weight.dtype and dtype in (torch.bfloat16, torch.float16):
         extension = load_cuda_extension("w4a16")
         if extension is not None:  # pragma: no cover - depends on CUDA
             if weight.layout == "tiled":
@@ -392,12 +409,12 @@ def w4a16_linear(
     bias: Optional[torch.Tensor] = None,
     config: Optional[dict] = None,
 ) -> torch.Tensor:
-    """y = x @ dequant(weight).T (+ bias). ``config`` overrides W4A16_CONFIG keys."""
+    """y = x @ dequant(weight).T (+ bias). ``config`` overrides w4a16_config's keys."""
     k = x.shape[-1]
     if weight.shape[1] != k:
         raise ValueError(f"x has {k} features, the weight expects {weight.shape[1]}")
     rows = x.numel() // k if k else 0
-    config = {**W4A16_CONFIG, **(config or {})}
+    config = w4a16_config(_profile(x.device), config)
     if weight.layout == "tiled":
         return _tiled_linear(x, weight, bias, rows, config)
     kernel = _pick_kernel(rows, weight, config)
@@ -445,24 +462,34 @@ def _tiled_linear(
             _, counters = w4a16_workspace(x.device, n)
             args = (weight.qweight, weight.scales, weight.zeros, counters)
             if tiled:
-                tile_k, tile_n, grid = tiled_launch_config(rows, n, k, config, _sm_count(x.device))
+                tile_k, tile_n, grid = tiled_launch_config(
+                    rows, n, k, config, _sm_count(x.device), _max_smem(x.device), _profile(x.device)
+                )
                 extension.gemm_w4a16_tiled(flat, *args, out, tile_k, tile_n, grid)
             else:
                 for start in range(0, rows, W4A16_LARGE_MAX_ROWS):
                     stop = min(start + W4A16_LARGE_MAX_ROWS, rows)
-                    tile_m, tile_n, grid = large_launch_config(stop - start, n, config, _sm_count(x.device))
+                    tile_m, tile_n, grid = large_launch_config(
+                        stop - start, n, config, _sm_count(x.device), _profile(x.device)
+                    )
                     extension.gemm_w4a16_large(flat[start:stop], *args, out[start:stop], tile_m, tile_n, grid)
             out = out.view(*x.shape[:-1], n)
             return out if bias is None else out + bias
     return F.linear(x, dequantize_w4a16(weight, x.dtype), bias)
 
 
-def large_launch_config(rows: int, n: int, config: dict, sm_count: int) -> tuple[int, int, int]:
+def large_launch_config(
+    rows: int, n: int, config: dict, sm_count: int, profile: str = DEFAULT_PROFILE
+) -> tuple[int, int, int]:
     """(rows per chunk, TILE_N, grid) of one gemm_w4a16_large launch. "auto"
     takes the tile whose chunks of rows keep the most blocks busy (each
-    chunk gets grid // chunks of the persistent grid), 128x256 on a tie."""
+    chunk gets grid // chunks of the persistent grid), 128x256 on a tie;
+    under a profile with a tile of its own (W4A16_LARGE_TILE_BY_PROFILE), that one."""
     grid = config["tiled_grid"] or sm_count * config["tiled_blocks_per_sm"]
     name = config["large_tile"]
+    preferred = W4A16_LARGE_TILE_BY_PROFILE.get(profile)
+    if name == "auto" and preferred and n % W4A16_LARGE_TILES[preferred][1] == 0:
+        name = preferred
     if name == "auto":
         fits = [t for t, (_, tile_n) in W4A16_LARGE_TILES.items() if n % tile_n == 0]
         if not fits:
@@ -488,7 +515,7 @@ def w4a16_tiled_trace(
     per block in the layout of TILED_TRACE_*, chunk by chunk past 64 rows
     (tiled_schedule's "blocks"). y is bit-identical to w4a16_linear's.
     """
-    config = {**W4A16_CONFIG, **(config or {})}
+    config = w4a16_config(_profile(x.device), config)
     rows, k = x.shape
     n = weight.shape[0]
     if weight.layout != "tiled" or x.dtype != torch.bfloat16 or not 0 < rows <= W4A16_TILED_MAX_ROWS:
@@ -496,7 +523,9 @@ def w4a16_tiled_trace(
     extension = load_cuda_extension("w4a16")
     if extension is None:
         raise RuntimeError("building kernels/csrc/w4a16.cu failed (see the log)")
-    tile_k, tile_n, grid = tiled_launch_config(rows, n, k, config, _sm_count(x.device))
+    tile_k, tile_n, grid = tiled_launch_config(
+        rows, n, k, config, _sm_count(x.device), _max_smem(x.device), _profile(x.device)
+    )
     blocks = tiled_schedule(n, k, tile_k, tile_n, grid, tiled_chunk_rows(rows)[0])["blocks"]
     _, counters = w4a16_workspace(x.device, n)
     out = torch.empty(rows, n, dtype=x.dtype, device=x.device)
@@ -516,25 +545,105 @@ def tiled_chunk_rows(rows: int) -> tuple[int, int]:
     return -(-rows // chunk_rows), chunk_rows
 
 
-def tiled_launch_config(rows: int, n: int, k: int, config: dict, sm_count: int) -> tuple[int, int, int]:
+def tiled_stages(mt: int, tile_k: int, tile_n: int, max_smem: int = W4A16_A100_SMEM) -> int:
+    """Pipeline stages csrc/w4a16.cu's TiledShape gives a tile within
+    ``max_smem`` bytes of shared memory per block: 4 on the A100, fewer
+    where blocks get less (99 KB on sm_120); 0 if not even 2 fit."""
+    cols, k_rows = tile_n // 64, tile_k // 16
+    groups = tile_k // 128 if tile_k >= 128 else 1
+    stage = 16 * mt * tile_k * 2 + 16 * (k_rows * cols * 32 + groups * cols * 12)
+    fixed = 16 * mt * (tile_n + 8) * 4 + 16 + TILED_TRACE_EVENTS * 8
+    for stages in (W4A16_TILED_STAGES, 3, 2):
+        if stages * stage + fixed <= max_smem:
+            return stages
+    return 0
+
+
+def tiled_launch_config(
+    rows: int,
+    n: int,
+    k: int,
+    config: dict,
+    sm_count: int,
+    max_smem: int = W4A16_A100_SMEM,
+    profile: str = DEFAULT_PROFILE,
+) -> tuple[int, int, int]:
     """(TILE_K, TILE_N, grid) of one gemm_w4a16_tiled launch over ``rows`` rows;
-    the tile is built for the rows of one chunk, the grid is shared by the chunks."""
+    the tile is built for the rows of one chunk, the grid is shared by the chunks.
+    ``max_smem``: the device's shared memory per block; where "auto"'s tile
+    would get fewer than 4 stages, another tile built for the rows that keeps 4.
+    ``profile``: the device's (device.py); the rule below is the A100's."""
     chunks, chunk_rows = tiled_chunk_rows(rows)
     mt = chunk_rows // 16
     name = config["tiled_tile"]
-    if name == "auto":
+    limit = sm_count * config["tiled_blocks_per_sm"]
+    auto_grid = 0
+    rule = _TILED_AUTO_BY_PROFILE.get(profile) if name == "auto" else None
+    picked = rule(mt, chunks, n, k, limit) if rule else None
+    if picked:
+        name, auto_grid = picked
+    elif name == "auto":
         if mt <= 2:
             name = "256x128" if k % 256 == 0 else "128x128"
         else:  # wide slices pay off when there are many of them, or from three chunks of rows
             # (tune.py, runs marlin-t1c, down-d2e, chunk-c2, chunk-c5)
             name = "64x256" if n % 256 == 0 and (n >= 16384 or chunks >= 3) else "128x128"
+        if tiled_stages(mt, *W4A16_TILED_TILES[name], max_smem) < W4A16_TILED_STAGES:
+            fallbacks = ("128x128", "64x256") if mt <= 2 else ("64x128", "128x128")
+            for other in fallbacks:
+                other_k, other_n = W4A16_TILED_TILES[other]
+                if n % other_n == 0 and k % other_k == 0 and (
+                    tiled_stages(mt, other_k, other_n, max_smem) == W4A16_TILED_STAGES
+                ):
+                    name = other
+                    break
     if name not in _TILED_TILES_BY_MT[mt]:
         raise ValueError(f"tile {name} is not built for {rows} rows (m16 tiles: {mt})")
     tile_k, tile_n = W4A16_TILED_TILES[name]
+    if not tiled_stages(mt, tile_k, tile_n, max_smem):
+        raise ValueError(f"tile {name} at {rows} rows needs more than {max_smem} bytes of shared memory")
     if n % tile_n or k % tile_k:
         raise ValueError(f"tile {name} needs a weight divisible by {tile_n} x {tile_k}, got {n} x {k}")
-    grid = config["tiled_grid"] or sm_count * config["tiled_blocks_per_sm"]
-    return tile_k, tile_n, grid
+    return tile_k, tile_n, config["tiled_grid"] or auto_grid or limit
+
+
+def _tiled_auto_sm120(mt: int, chunks: int, n: int, k: int, limit: int) -> Optional[tuple[str, int]]:
+    """"auto" on sm_120 (an RTX PRO 6000 Blackwell, 188 SMs, 99 KB of shared
+    memory per block; tune.py, run g4-s1b): (tile, grid), or None for a
+    weight these tiles do not divide.
+
+    One chunk of rows: 128x128 tiles up to 48 rows (64x128 past that and for
+    the wide gate_up from 33) on a grid whose stripes line up with the slices
+    (aligned_grid), which with 188 blocks they do not: against a block per SM,
+    7-11% on qkv, 15-22% on o_proj, 13-19% on down and 4-7% on gate_up up to
+    32 rows, 5-19% on o_proj and down at 48, 15% on o_proj at 64 (qkv and
+    down lose 7-10% there and keep a block per SM). Several chunks: 64x128
+    with a block per SM, the best of every swept grid."""
+    if n % 128 or k % 128:
+        return None
+    wide = n >= 16384
+    if chunks == 1 and (mt <= 2 or (mt == 3 and not wide)):
+        return "128x128", aligned_grid(n, k, 128, 128, limit)
+    if chunks == 1 and mt == 4 and n * k <= 4096 * 4096:
+        return "64x128", aligned_grid(n, k, 64, 128, limit)
+    return ("64x128", limit) if mt >= 3 else None
+
+
+# "auto" of another GPU's profile: (m16 tiles, chunks, N, K, most blocks) -> (tile, grid) or None.
+_TILED_AUTO_BY_PROFILE = {SM120_PROFILE: _tiled_auto_sm120}
+
+
+def aligned_grid(n: int, k: int, tile_k: int, tile_n: int, limit: int, chunks: int = 1) -> int:
+    """The largest grid of at most ``limit`` blocks whose stripes line up
+    with the slices (tiled_schedule): a block's tiles all lie in one slice,
+    or cover whole slices. No block then ends a slice in mid-stripe, and a
+    slice's blocks all arrive together."""
+    k_tiles, slices = k // tile_k, n // tile_n
+    total = k_tiles * slices
+    iters = -(-total // max(1, limit // chunks))
+    while k_tiles % iters and iters % k_tiles:
+        iters += 1
+    return chunks * -(-total // iters)
 
 
 def tiled_schedule(n: int, k: int, tile_k: int, tile_n: int, grid: int, chunks: int = 1) -> dict:
@@ -566,6 +675,29 @@ def tiled_schedule(n: int, k: int, tile_k: int, tile_n: int, grid: int, chunks: 
 @functools.lru_cache(maxsize=None)
 def _sm_count(device: torch.device) -> int:  # pragma: no cover - depends on CUDA
     return torch.cuda.get_device_properties(device).multi_processor_count
+
+
+def _max_smem(device: torch.device) -> int:  # pragma: no cover - depends on CUDA
+    return max_smem_per_block(device.index if device.index is not None else torch.cuda.current_device())
+
+
+def _profile(device: torch.device) -> str:
+    if device.type != "cuda":
+        return DEFAULT_PROFILE
+    return device_profile(device.index if device.index is not None else torch.cuda.current_device())
+
+
+def w4a16_config(profile: str = DEFAULT_PROFILE, overrides: Optional[dict] = None) -> dict:
+    """W4A16_CONFIG as a device profile runs it, then ``overrides``. A
+    profile's value yields to a key someone changed in W4A16_CONFIG itself
+    (the benchmarks set the layout there)."""
+    config = dict(W4A16_CONFIG)
+    for key, value in W4A16_CONFIG_BY_PROFILE.get(profile, {}).items():
+        if config[key] == _W4A16_DEFAULTS[key]:
+            config[key] = value
+    if overrides:
+        config.update(overrides)
+    return config
 
 
 def w4a16_workspace(device: torch.device, out_features: int) -> tuple[torch.Tensor, torch.Tensor]:

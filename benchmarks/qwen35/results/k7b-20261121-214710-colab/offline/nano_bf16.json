@@ -1,0 +1,53 @@
+[
+  {
+    "label": "nano_bf16_triton_cuda",
+    "model": "Qwen3.5-9B",
+    "batch": 1,
+    "input_len": 128,
+    "output_len": 128,
+    "method": "nano decode CUDA graphs, attention triton, linear cuda, GDN decode kernel, norms kernels",
+    "decode_ms_per_step": 13.027511519687222,
+    "decode_ms_p50": 13.021134999917194,
+    "decode_tok_per_s": 76.7606306460598,
+    "decode_steps_measured": 127,
+    "prefill_s": 0.028561209999907078,
+    "warm_up_s": 1.9,
+    "kv_blocks": 35259,
+    "gpu_gib": 34.0,
+    "graph_replay_ms": 12.774465166667898
+  },
+  {
+    "label": "nano_bf16_triton_cuda",
+    "model": "Qwen3.5-9B",
+    "batch": 16,
+    "input_len": 1024,
+    "output_len": 128,
+    "method": "nano decode CUDA graphs, attention triton, linear cuda, GDN decode kernel, norms kernels",
+    "decode_ms_per_step": 15.4678144285725,
+    "decode_ms_p50": 15.45540200004325,
+    "decode_tok_per_s": 1034.4059966509835,
+    "decode_steps_measured": 119,
+    "prefill_s": 1.4595729379998374,
+    "warm_up_s": 2.1,
+    "kv_blocks": 33660,
+    "gpu_gib": 33.96,
+    "graph_replay_ms": 14.67271266666709
+  },
+  {
+    "label": "nano_bf16_triton_cuda",
+    "model": "Qwen3.5-9B",
+    "batch": 64,
+    "input_len": 1024,
+    "output_len": 128,
+    "method": "nano decode CUDA graphs, attention triton, linear cuda, GDN decode kernel, norms kernels",
+    "decode_ms_per_step": 21.68085912630407,
+    "decode_ms_p50": 21.669229000053747,
+    "decode_tok_per_s": 2951.9125430944146,
+    "decode_steps_measured": 95,
+    "prefill_s": 5.9458172490002426,
+    "warm_up_s": 4.0,
+    "kv_blocks": 28851,
+    "gpu_gib": 34.02,
+    "graph_replay_ms": 19.20818693333407
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "label": "nano_bf16_triton_cuda",
+    "model": "Qwen3.5-9B",
+    "batch": 1,
+    "input_len": 128,
+    "output_len": 128,
+    "method": "nano decode CUDA graphs, attention triton, linear cuda, GDN decode kernel, norms kernels",
+    "decode_ms_per_step": 12.994151614170876,
+    "decode_ms_p50": 12.98990700001923,
+    "decode_tok_per_s": 76.9576983317204,
+    "decode_steps_measured": 127,
+    "prefill_s": 0.08239358499997707,
+    "warm_up_s": 0.2,
+    "kv_blocks": 34571,
+    "gpu_gib": 33.66,
+    "error": "RuntimeError: Inplace update to inference tensor outside InferenceMode is not allowed.You can make a clone to get a normal tensor before doing inplace update.See https://github.com/pytorch/rfcs/pull/17 for more details."
+  }
+]

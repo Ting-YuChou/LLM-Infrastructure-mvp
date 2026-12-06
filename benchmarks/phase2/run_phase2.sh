@@ -17,6 +17,11 @@
 #          earlier run sent, so TTFT includes the whole prefill (vllm bench's
 #          random prompt i is the same in every run with seed 0, so w1's
 #          prompts are mostly prefix-cache hits after the warmup)
+#   w1r    random 1024/256 arriving at each P2_RATES req/s (Poisson, no
+#          concurrency cap, 30 s of arrivals, own seeds so prompts miss the
+#          prefix cache). w1's closed loop sends fixed-length requests in
+#          waves, so its TTFT and ITL tails show how a server spreads one
+#          burst; here requests arrive on their own
 #   w1c1   w1 at c=1, 10 requests 1024/128 (nsys)
 #   w1c1c  w1c1 twice: the second pass's prompts hit the prefix cache, so its
 #          prefill steps are small (nsys: eager vs piecewise host time)
@@ -52,7 +57,8 @@
 # P0_REPO_DIR (default: the checkout holding this script), P2_STEPS, P2_RUNS,
 # P2_NSYS (nano workloads to capture, default "w1c16 w1c64 w3"), P2_NSYS_ENV
 # (KEY=VALUE,... for those servers), P2_OFFLINE_RUNS (nano_bench --runs),
-# P2_CONCURRENCY (w1 levels, default "1 2 4 8 16 32 64"), P2_NANO_KV_BLOCKS
+# P2_CONCURRENCY (w1 levels, default "1 2 4 8 16 32 64"), P2_RATES (w1r req/s,
+# default "4 8"), P2_NANO_KV_BLOCKS
 # (default: vLLM's logged KV token count / 16 from this run, else 9000),
 # P2_MODEL (default unsloth/Meta-Llama-3.1-8B-Instruct), P2_VLLM_W4_MODEL (default
 # hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4, as Phase 1), P0_VLLM_VERSION.
@@ -161,6 +167,14 @@ w1c1c() {
 w1u() {  # seeds no other run uses: the prompts miss the prefix cache
   bench_serve "$1" "$2" w1u_c1 10 128 $(random_args 1024 128 1) --seed 101 &&
   bench_serve "$1" "$2" w1u_c16 64 128 $(random_args 1024 128 16) --seed 116
+}
+w1r() {  # open loop: a seed per rate that no other run uses
+  local r rc=0
+  for r in ${P2_RATES:-4 8}; do
+    bench_serve "$1" "$2" "w1r_r${r}" $(( r * 30 )) 256 --dataset-name random --random-input-len 1024 \
+      --random-output-len 256 --random-range-ratio 0.0 --request-rate "${r}" --seed $(( 200 + r )) || rc=1
+  done
+  return "${rc}"
 }
 w1c16() { bench_serve "$1" "$2" w1_c16 32 128 $(random_args 1024 128 16); }  # short: nsys
 w1c64() { bench_serve "$1" "$2" w1_c64 64 128 $(random_args 1024 128 64); }

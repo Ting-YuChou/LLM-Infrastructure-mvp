@@ -1,0 +1,16 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+54.7,242065735,8064,30018.1,24656.0,14816,59841,16482.9,"void <unnamed>::gemm_w4a16_tiled_kernel<__nv_bfloat16, (int)1, (int)256, (int)128, (bool)0>(const T1 *, const uint4 *, const uint4 *, const uint4 *, T1 *, float *, int *, int, int, int, int, int, long long *)"
+26.7,118058930,2016,58561.0,58560.5,54816,62880,1281.6,_paged_decode_split_kernel
+10.5,46363830,63,735933.8,735909.0,731364,741732,1835.8,_gemv_kernel
+2.7,12152968,4032,3014.1,3008.0,2592,3520,159.6,_fused_add_rms_norm_kernel
+2.2,9511132,2016,4717.8,4704.0,4576,5024,60.1,_paged_decode_reduce_kernel
+1.5,6529349,2016,3238.8,3232.0,2848,3456,88.3,_rope_cache_write_kernel
+1.2,5430594,2016,2693.7,2688.0,2272,3072,73.1,_silu_and_mul_kernel
+0.2,727925,315,2310.9,2304.0,1920,2752,189.4,"void at::native::vectorized_gather_kernel<(int)16, long>(char *, char *, T2 *, int, long, long, long, long, bool)"
+0.2,669889,63,10633.2,10656.0,10368,10880,122.0,"void <unnamed>::sample_stats_kernel<__nv_bfloat16, (int)2>(<unnamed>::Args)"
+0.0,219363,63,3482.0,3520.0,2880,4032,405.3,"void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)8>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &, bool)::[lambda(int) (instance 1)]>(long, T3)"
+0.0,161761,63,2567.6,2592.0,2240,2656,72.4,"void at::native::vectorized_elementwise_kernel<(int)4, void at::native::compare_scalar_kernel<long>(at::TensorIteratorBase &, at::native::<unnamed>::OpType, T1)::[lambda(long) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)"
+0.0,157057,63,2493.0,2464.0,2336,2784,116.2,_rms_norm_kernel
+0.0,130114,63,2065.3,2112.0,1760,2432,170.8,"void at::native::vectorized_elementwise_kernel<(int)2, at::native::<unnamed>::where_kernel_impl(at::TensorIterator &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 8)]::operator ()() const::[lambda(bool, long, long) (instance 1)], std::array<char *, (unsigned long)4>>(int, T2, T3)"
+0.0,115711,63,1836.7,1856.0,1728,1952,70.5,"void at::native::vectorized_elementwise_kernel<(int)2, at::native::<unnamed>::launch_clamp_scalar(at::TensorIteratorBase &, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(long) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)"
+0.0,2272,1,2272.0,2272.0,2272,2272,0.0,"void at::native::vectorized_elementwise_kernel<(int)2, at::native::FillFunctor<long>, std::array<char *, (unsigned long)1>>(int, T2, T3)"

@@ -1,0 +1,45 @@
+{
+  "model": "Qwen3.5-9B-AWQ-4bit",
+  "backends": "triton_cuda",
+  "length": 16384,
+  "chunks": 4,
+  "prefill_chunk": 1536,
+  "tail": 1024,
+  "ppl": 8.267281469354389,
+  "positions": 65532,
+  "ppl_by_position": [
+    {
+      "from": 0,
+      "to": 2048,
+      "positions": 2048,
+      "ppl": 9.445850370367461
+    },
+    {
+      "from": 2048,
+      "to": 4096,
+      "positions": 2048,
+      "ppl": 9.254996013722513
+    },
+    {
+      "from": 4096,
+      "to": 8192,
+      "positions": 4096,
+      "ppl": 9.807070121799876
+    },
+    {
+      "from": 8192,
+      "to": 16384,
+      "positions": 8191,
+      "ppl": 7.137460088530645
+    }
+  ],
+  "decode_vs_prefill_top1": 0.9902248289345064,
+  "decode_vs_prefill_positions": 2046,
+  "decode_vs_prefill_max_abs_logit_diff": 3.8359375,
+  "decode_vs_prefill_mean_abs_logit_diff": 0.022909381426870823,
+  "decode_vs_prefill_kl": 0.0009761506278260829,
+  "eval_s": 47.7,
+  "greedy_prompt_tokens": 15360,
+  "greedy_tokens": 256,
+  "greedy_graphs_same_as_eager": 256
+}

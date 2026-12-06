@@ -1,0 +1,1838 @@
+[
+  {
+    "part": "target",
+    "sequences": 16,
+    "block": 16,
+    "context": 7168,
+    "spread": true,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 9.4828,
+      "model/rows": 6.7323,
+      "16:64:4:1/batch": 10.038,
+      "16:64:4:1/rows": 5.6472,
+      "16:32:8/batch": 9.0708,
+      "16:32:8/rows": 7.8342,
+      "32:32:8/batch": 7.1824,
+      "32:32:8/rows": 8.1207,
+      "64:32:8/batch": 8.2892,
+      "64:32:8/rows": 8.2568
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "16:64:4:1/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "16:64:4:1/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "16:32:8/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "16:32:8/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "32:32:8/batch": {
+        "splits": 2,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "32:32:8/rows": {
+        "splits": 2,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "64:32:8/batch": {
+        "splits": 2,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "64:32:8/rows": {
+        "splits": 2,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "16:64:4:1/batch": 0.00048828125,
+      "16:64:4:1/rows": 0.00048828125,
+      "16:32:8/batch": 0.00048828125,
+      "16:32:8/rows": 0.00048828125,
+      "32:32:8/batch": 0.00048828125,
+      "32:32:8/rows": 0.00048828125,
+      "64:32:8/batch": 0.00048828125,
+      "64:32:8/rows": 0.00048828125
+    },
+    "kv_mb": 3758.1,
+    "ref_err": 0.00048828125,
+    "best": "16:64:4:1/rows",
+    "gbps": {
+      "model/batch": 396.3,
+      "model/rows": 558.2,
+      "16:64:4:1/batch": 374.4,
+      "16:64:4:1/rows": 665.5,
+      "16:32:8/batch": 414.3,
+      "16:32:8/rows": 479.7,
+      "32:32:8/batch": 523.2,
+      "32:32:8/rows": 462.8,
+      "64:32:8/batch": 453.4,
+      "64:32:8/rows": 455.2
+    }
+  },
+  {
+    "part": "target",
+    "sequences": 16,
+    "block": 6,
+    "context": 2880,
+    "spread": true,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 2.3845,
+      "model/rows": 2.4044,
+      "16:64:4:1/batch": 2.3017,
+      "16:64:4:1/rows": 2.0334,
+      "16:32:8/batch": 2.7654,
+      "16:32:8/rows": 2.4099,
+      "32:32:8/batch": 2.744,
+      "32:32:8/rows": 2.5691,
+      "64:32:8/batch": 2.7537,
+      "64:32:8/rows": 2.5501
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "model/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "16:64:4:1/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 512
+      },
+      "16:64:4:1/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 512
+      },
+      "16:32:8/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "16:32:8/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "32:32:8/batch": {
+        "splits": 2,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "32:32:8/rows": {
+        "splits": 2,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "64:32:8/batch": {
+        "splits": 2,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "64:32:8/rows": {
+        "splits": 2,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "16:64:4:1/batch": 0.0009765625,
+      "16:64:4:1/rows": 0.0009765625,
+      "16:32:8/batch": 0.0009765625,
+      "16:32:8/rows": 0.0009765625,
+      "32:32:8/batch": 0.0009765625,
+      "32:32:8/rows": 0.0009765625,
+      "64:32:8/batch": 0.0009765625,
+      "64:32:8/rows": 0.0009765625
+    },
+    "kv_mb": 1509.9,
+    "ref_err": 0.0009765625,
+    "best": "16:64:4:1/rows",
+    "gbps": {
+      "model/batch": 633.2,
+      "model/rows": 628.0,
+      "16:64:4:1/batch": 656.0,
+      "16:64:4:1/rows": 742.5,
+      "16:32:8/batch": 546.0,
+      "16:32:8/rows": 626.5,
+      "32:32:8/batch": 550.3,
+      "32:32:8/rows": 587.7,
+      "64:32:8/batch": 548.3,
+      "64:32:8/rows": 592.1
+    }
+  },
+  {
+    "part": "target",
+    "sequences": 8,
+    "block": 16,
+    "context": 10624,
+    "spread": true,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 7.0046,
+      "model/rows": 4.9231,
+      "16:64:4:1/batch": 6.3162,
+      "16:64:4:1/rows": 4.3013,
+      "16:32:8/batch": 6.1622,
+      "16:32:8/rows": 5.6981,
+      "32:32:8/batch": 5.4196,
+      "32:32:8/rows": 5.8412,
+      "64:32:8/batch": 6.1737,
+      "64:32:8/rows": 6.1589
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "16:64:4:1/batch": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "16:64:4:1/rows": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "16:32:8/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "16:32:8/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "32:32:8/batch": {
+        "splits": 4,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "32:32:8/rows": {
+        "splits": 4,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "64:32:8/batch": {
+        "splits": 4,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "64:32:8/rows": {
+        "splits": 4,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "16:64:4:1/batch": 0.00048828125,
+      "16:64:4:1/rows": 0.00048828125,
+      "16:32:8/batch": 0.00048828125,
+      "16:32:8/rows": 0.00048828125,
+      "32:32:8/batch": 0.00048828125,
+      "32:32:8/rows": 0.00048828125,
+      "64:32:8/batch": 0.00048828125,
+      "64:32:8/rows": 0.00048828125
+    },
+    "kv_mb": 2785.0,
+    "ref_err": 0.00048828125,
+    "best": "16:64:4:1/rows",
+    "gbps": {
+      "model/batch": 397.6,
+      "model/rows": 565.7,
+      "16:64:4:1/batch": 440.9,
+      "16:64:4:1/rows": 647.5,
+      "16:32:8/batch": 451.9,
+      "16:32:8/rows": 488.8,
+      "32:32:8/batch": 513.9,
+      "32:32:8/rows": 476.8,
+      "64:32:8/batch": 451.1,
+      "64:32:8/rows": 452.2
+    }
+  },
+  {
+    "part": "target",
+    "sequences": 4,
+    "block": 16,
+    "context": 12864,
+    "spread": true,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 3.5849,
+      "model/rows": 3.1369,
+      "16:64:4:1/batch": 2.7501,
+      "16:64:4:1/rows": 2.8084,
+      "16:32:8/batch": 3.5136,
+      "16:32:8/rows": 4.488,
+      "32:32:8/batch": 3.1017,
+      "32:32:8/rows": 3.5228,
+      "64:32:8/batch": 4.5563,
+      "64:32:8/rows": 4.6145
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "16:64:4:1/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "16:64:4:1/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "16:32:8/batch": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "16:32:8/rows": {
+        "splits": 8,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "32:32:8/batch": {
+        "splits": 8,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "32:32:8/rows": {
+        "splits": 8,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "64:32:8/batch": {
+        "splits": 8,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "64:32:8/rows": {
+        "splits": 8,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "16:64:4:1/batch": 0.00048828125,
+      "16:64:4:1/rows": 0.00048828125,
+      "16:32:8/batch": 0.00048828125,
+      "16:32:8/rows": 0.00048828125,
+      "32:32:8/batch": 0.00048828125,
+      "32:32:8/rows": 0.00048828125,
+      "64:32:8/batch": 0.00048828125,
+      "64:32:8/rows": 0.00048828125
+    },
+    "kv_mb": 1686.1,
+    "ref_err": 0.00048828125,
+    "best": "16:64:4:1/batch",
+    "gbps": {
+      "model/batch": 470.3,
+      "model/rows": 537.5,
+      "16:64:4:1/batch": 613.1,
+      "16:64:4:1/rows": 600.4,
+      "16:32:8/batch": 479.9,
+      "16:32:8/rows": 375.7,
+      "32:32:8/batch": 543.6,
+      "32:32:8/rows": 478.6,
+      "64:32:8/batch": 370.1,
+      "64:32:8/rows": 365.4
+    }
+  },
+  {
+    "part": "target",
+    "sequences": 1,
+    "block": 16,
+    "context": 14136,
+    "spread": false,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 1.345,
+      "model/rows": 1.3755,
+      "16:64:4:1/batch": 1.3415,
+      "16:64:4:1/rows": 1.3758,
+      "16:32:8/batch": 1.0722,
+      "16:32:8/rows": 1.1252,
+      "32:32:8/batch": 1.3193,
+      "32:32:8/rows": 1.3246,
+      "64:32:8/batch": 1.3795,
+      "64:32:8/rows": 1.3729
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 256
+      },
+      "model/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 256
+      },
+      "16:64:4:1/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 256
+      },
+      "16:64:4:1/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 256
+      },
+      "16:32:8/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 256
+      },
+      "16:32:8/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 256
+      },
+      "32:32:8/batch": {
+        "splits": 16,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 128
+      },
+      "32:32:8/rows": {
+        "splits": 16,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 128
+      },
+      "64:32:8/batch": {
+        "splits": 16,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 64
+      },
+      "64:32:8/rows": {
+        "splits": 16,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 64
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "16:64:4:1/batch": 0.0,
+      "16:64:4:1/rows": 0.0,
+      "16:32:8/batch": 0.000244140625,
+      "16:32:8/rows": 0.000244140625,
+      "32:32:8/batch": 0.000244140625,
+      "32:32:8/rows": 0.000244140625,
+      "64:32:8/batch": 0.000244140625,
+      "64:32:8/rows": 0.000244140625
+    },
+    "kv_mb": 463.2,
+    "ref_err": 0.000244140625,
+    "best": "16:32:8/batch",
+    "gbps": {
+      "model/batch": 344.4,
+      "model/rows": 336.8,
+      "16:64:4:1/batch": 345.3,
+      "16:64:4:1/rows": 336.7,
+      "16:32:8/batch": 432.0,
+      "16:32:8/rows": 411.7,
+      "32:32:8/batch": 351.1,
+      "32:32:8/rows": 349.7,
+      "64:32:8/batch": 335.8,
+      "64:32:8/rows": 337.4
+    }
+  },
+  {
+    "part": "target",
+    "sequences": 16,
+    "block": 16,
+    "context": 64,
+    "spread": false,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 0.2779,
+      "model/rows": 0.2843,
+      "16:64:4:1/batch": 0.3713,
+      "16:64:4:1/rows": 0.3872,
+      "16:32:8/batch": 0.2377,
+      "16:32:8/rows": 0.2551,
+      "32:32:8/batch": 0.2486,
+      "32:32:8/rows": 0.251,
+      "64:32:8/batch": 0.2534,
+      "64:32:8/rows": 0.2963
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "16:64:4:1/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "16:64:4:1/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "16:32:8/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "16:32:8/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "32:32:8/batch": {
+        "splits": 2,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "32:32:8/rows": {
+        "splits": 2,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "64:32:8/batch": {
+        "splits": 2,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "64:32:8/rows": {
+        "splits": 2,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "16:64:4:1/batch": 0.0,
+      "16:64:4:1/rows": 0.0,
+      "16:32:8/batch": 0.0078125,
+      "16:32:8/rows": 0.0078125,
+      "32:32:8/batch": 0.0078125,
+      "32:32:8/rows": 0.0078125,
+      "64:32:8/batch": 0.0078125,
+      "64:32:8/rows": 0.0078125
+    },
+    "kv_mb": 33.6,
+    "ref_err": 0.0078125,
+    "best": "16:32:8/batch",
+    "gbps": {
+      "model/batch": 120.9,
+      "model/rows": 118.2,
+      "16:64:4:1/batch": 90.5,
+      "16:64:4:1/rows": 86.8,
+      "16:32:8/batch": 141.4,
+      "16:32:8/rows": 131.7,
+      "32:32:8/batch": 135.2,
+      "32:32:8/rows": 133.9,
+      "64:32:8/batch": 132.6,
+      "64:32:8/rows": 113.4
+    }
+  },
+  {
+    "part": "target",
+    "sequences": 16,
+    "block": 16,
+    "context": 8192,
+    "spread": false,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 8.1263,
+      "model/rows": 7.1075,
+      "16:64:4:1/batch": 7.2032,
+      "16:64:4:1/rows": 6.063,
+      "16:32:8/batch": 7.8373,
+      "16:32:8/rows": 8.1803,
+      "32:32:8/batch": 7.5652,
+      "32:32:8/rows": 7.2802,
+      "64:32:8/batch": 8.8779,
+      "64:32:8/rows": 8.864
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "16:64:4:1/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "16:64:4:1/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "16:32:8/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "16:32:8/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "32:32:8/batch": {
+        "splits": 2,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "32:32:8/rows": {
+        "splits": 2,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "64:32:8/batch": {
+        "splits": 2,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "64:32:8/rows": {
+        "splits": 2,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "16:64:4:1/batch": 0.00048828125,
+      "16:64:4:1/rows": 0.00048828125,
+      "16:32:8/batch": 0.00048828125,
+      "16:32:8/rows": 0.00048828125,
+      "32:32:8/batch": 0.00048828125,
+      "32:32:8/rows": 0.00048828125,
+      "64:32:8/batch": 0.00048828125,
+      "64:32:8/rows": 0.00048828125
+    },
+    "kv_mb": 4295.0,
+    "ref_err": 0.00048828125,
+    "best": "16:64:4:1/rows",
+    "gbps": {
+      "model/batch": 528.5,
+      "model/rows": 604.3,
+      "16:64:4:1/batch": 596.3,
+      "16:64:4:1/rows": 708.4,
+      "16:32:8/batch": 548.0,
+      "16:32:8/rows": 525.0,
+      "32:32:8/batch": 567.7,
+      "32:32:8/rows": 590.0,
+      "64:32:8/batch": 483.8,
+      "64:32:8/rows": 484.5
+    }
+  },
+  {
+    "part": "target",
+    "sequences": 16,
+    "block": 6,
+    "context": 8192,
+    "spread": false,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 6.4202,
+      "model/rows": 5.4895,
+      "16:64:4:1/batch": 4.7065,
+      "16:64:4:1/rows": 4.8741,
+      "16:32:8/batch": 4.7169,
+      "16:32:8/rows": 4.6435,
+      "32:32:8/batch": 4.5291,
+      "32:32:8/rows": 4.5467,
+      "64:32:8/batch": 4.5242,
+      "64:32:8/rows": 4.5406
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "model/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "16:64:4:1/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 512
+      },
+      "16:64:4:1/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 512
+      },
+      "16:32:8/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "16:32:8/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "32:32:8/batch": {
+        "splits": 2,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "32:32:8/rows": {
+        "splits": 2,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "64:32:8/batch": {
+        "splits": 2,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "64:32:8/rows": {
+        "splits": 2,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "16:64:4:1/batch": 0.00048828125,
+      "16:64:4:1/rows": 0.00048828125,
+      "16:32:8/batch": 0.000244140625,
+      "16:32:8/rows": 0.000244140625,
+      "32:32:8/batch": 0.000244140625,
+      "32:32:8/rows": 0.000244140625,
+      "64:32:8/batch": 0.000244140625,
+      "64:32:8/rows": 0.000244140625
+    },
+    "kv_mb": 4295.0,
+    "ref_err": 0.00048828125,
+    "best": "64:32:8/batch",
+    "gbps": {
+      "model/batch": 669.0,
+      "model/rows": 782.4,
+      "16:64:4:1/batch": 912.6,
+      "16:64:4:1/rows": 881.2,
+      "16:32:8/batch": 910.6,
+      "16:32:8/rows": 924.9,
+      "32:32:8/batch": 948.3,
+      "32:32:8/rows": 944.6,
+      "64:32:8/batch": 949.3,
+      "64:32:8/rows": 945.9
+    }
+  },
+  {
+    "part": "target",
+    "sequences": 16,
+    "block": 16,
+    "context": 4096,
+    "spread": false,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 4.6068,
+      "model/rows": 4.669,
+      "16:64:4:1/batch": 3.7439,
+      "16:64:4:1/rows": 3.2059,
+      "16:32:8/batch": 3.9521,
+      "16:32:8/rows": 4.1485,
+      "32:32:8/batch": 3.916,
+      "32:32:8/rows": 3.7298,
+      "64:32:8/batch": 4.5453,
+      "64:32:8/rows": 4.5396
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "16:64:4:1/batch": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "16:64:4:1/rows": {
+        "splits": 4,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "16:32:8/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "16:32:8/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "32:32:8/batch": {
+        "splits": 2,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "32:32:8/rows": {
+        "splits": 2,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "64:32:8/batch": {
+        "splits": 2,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "64:32:8/rows": {
+        "splits": 2,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "16:64:4:1/batch": 0.00048828125,
+      "16:64:4:1/rows": 0.00048828125,
+      "16:32:8/batch": 0.00048828125,
+      "16:32:8/rows": 0.00048828125,
+      "32:32:8/batch": 0.00048828125,
+      "32:32:8/rows": 0.00048828125,
+      "64:32:8/batch": 0.00048828125,
+      "64:32:8/rows": 0.00048828125
+    },
+    "kv_mb": 2147.5,
+    "ref_err": 0.00048828125,
+    "best": "16:64:4:1/rows",
+    "gbps": {
+      "model/batch": 466.2,
+      "model/rows": 459.9,
+      "16:64:4:1/batch": 573.6,
+      "16:64:4:1/rows": 669.9,
+      "16:32:8/batch": 543.4,
+      "16:32:8/rows": 517.7,
+      "32:32:8/batch": 548.4,
+      "32:32:8/rows": 575.8,
+      "64:32:8/batch": 472.5,
+      "64:32:8/rows": 473.1
+    }
+  },
+  {
+    "part": "target",
+    "sequences": 32,
+    "block": 16,
+    "context": 4096,
+    "spread": false,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 10.5888,
+      "model/rows": 6.9075,
+      "16:64:4:1/batch": 11.0907,
+      "16:64:4:1/rows": 6.0902,
+      "16:32:8/batch": 9.8147,
+      "16:32:8/rows": 8.0784,
+      "32:32:8/batch": 7.7461,
+      "32:32:8/rows": 7.0765,
+      "64:32:8/batch": 8.8947,
+      "64:32:8/rows": 8.8185
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "16:64:4:1/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "16:64:4:1/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 1024
+      },
+      "16:32:8/batch": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "16:32:8/rows": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "32:32:8/batch": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "32:32:8/rows": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "64:32:8/batch": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "64:32:8/rows": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "16:64:4:1/batch": 0.00048828125,
+      "16:64:4:1/rows": 0.00048828125,
+      "16:32:8/batch": 0.00048828125,
+      "16:32:8/rows": 0.00048828125,
+      "32:32:8/batch": 0.00048828125,
+      "32:32:8/rows": 0.00048828125,
+      "64:32:8/batch": 0.00048828125,
+      "64:32:8/rows": 0.00048828125
+    },
+    "kv_mb": 4295.0,
+    "ref_err": 0.00048828125,
+    "best": "16:64:4:1/rows",
+    "gbps": {
+      "model/batch": 405.6,
+      "model/rows": 621.8,
+      "16:64:4:1/batch": 387.3,
+      "16:64:4:1/rows": 705.2,
+      "16:32:8/batch": 437.6,
+      "16:32:8/rows": 531.7,
+      "32:32:8/batch": 554.5,
+      "32:32:8/rows": 606.9,
+      "64:32:8/batch": 482.9,
+      "64:32:8/rows": 487.0
+    }
+  },
+  {
+    "part": "target",
+    "sequences": 64,
+    "block": 6,
+    "context": 2048,
+    "spread": false,
+    "layers": 8,
+    "ms_step": {
+      "model/batch": 6.779,
+      "model/rows": 3.816,
+      "16:64:4:1/batch": 6.2904,
+      "16:64:4:1/rows": 3.9563,
+      "16:32:8/batch": 6.3733,
+      "16:32:8/rows": 4.2848,
+      "32:32:8/batch": 3.8275,
+      "32:32:8/rows": 3.846,
+      "64:32:8/batch": 3.8292,
+      "64:32:8/rows": 3.8533
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 1024
+      },
+      "model/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 1024
+      },
+      "16:64:4:1/batch": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 512
+      },
+      "16:64:4:1/rows": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 512
+      },
+      "16:32:8/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 1024
+      },
+      "16:32:8/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 1024
+      },
+      "32:32:8/batch": {
+        "splits": 2,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 512
+      },
+      "32:32:8/rows": {
+        "splits": 2,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 512
+      },
+      "64:32:8/batch": {
+        "splits": 2,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 512
+      },
+      "64:32:8/rows": {
+        "splits": 2,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 512
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "16:64:4:1/batch": 0.0009765625,
+      "16:64:4:1/rows": 0.0009765625,
+      "16:32:8/batch": 0.0009765625,
+      "16:32:8/rows": 0.0009765625,
+      "32:32:8/batch": 0.0009765625,
+      "32:32:8/rows": 0.0009765625,
+      "64:32:8/batch": 0.0009765625,
+      "64:32:8/rows": 0.0009765625
+    },
+    "kv_mb": 4295.0,
+    "ref_err": 0.0009765625,
+    "best": "model/rows",
+    "gbps": {
+      "model/batch": 633.6,
+      "model/rows": 1125.5,
+      "16:64:4:1/batch": 682.8,
+      "16:64:4:1/rows": 1085.6,
+      "16:32:8/batch": 673.9,
+      "16:32:8/rows": 1002.4,
+      "32:32:8/batch": 1122.1,
+      "32:32:8/rows": 1116.7,
+      "64:32:8/batch": 1121.6,
+      "64:32:8/rows": 1114.6
+    }
+  },
+  {
+    "part": "drafter",
+    "sequences": 16,
+    "block": 16,
+    "context": 7168,
+    "spread": true,
+    "layers": 6,
+    "ms_step": {
+      "model/batch": 3.7604,
+      "model/rows": 3.4621,
+      "64:64:8/batch": 3.5511,
+      "64:64:8/rows": 4.3559,
+      "32:64:8/batch": 4.1673,
+      "32:64:8/rows": 3.602,
+      "64:64:4/batch": 2.725,
+      "64:64:4/rows": 2.7328
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "64:64:8/batch": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "64:64:8/rows": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "32:64:8/batch": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "32:64:8/rows": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "64:64:4/batch": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "64:64:4/rows": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "64:64:8/batch": 3.0517578125e-05,
+      "64:64:8/rows": 3.0517578125e-05,
+      "32:64:8/batch": 3.0517578125e-05,
+      "32:64:8/rows": 3.0517578125e-05,
+      "64:64:4/batch": 0.0,
+      "64:64:4/rows": 0.0
+    },
+    "kv_mb": 1805.1,
+    "ref_err": 0.0009765625,
+    "best": "64:64:4/batch",
+    "gbps": {
+      "model/batch": 480.0,
+      "model/rows": 521.4,
+      "64:64:8/batch": 508.3,
+      "64:64:8/rows": 414.4,
+      "32:64:8/batch": 433.2,
+      "32:64:8/rows": 501.1,
+      "64:64:4/batch": 662.4,
+      "64:64:4/rows": 660.5
+    }
+  },
+  {
+    "part": "drafter",
+    "sequences": 16,
+    "block": 6,
+    "context": 2880,
+    "spread": true,
+    "layers": 6,
+    "ms_step": {
+      "model/batch": 1.602,
+      "model/rows": 1.3738,
+      "64:64:8/batch": 1.8768,
+      "64:64:8/rows": 1.7668,
+      "32:64:8/batch": 1.8834,
+      "32:64:8/rows": 1.7727,
+      "64:64:4/batch": 1.4214,
+      "64:64:4/rows": 1.6173
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "model/rows": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "64:64:8/batch": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "64:64:8/rows": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "32:64:8/batch": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "32:64:8/rows": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "64:64:4/batch": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "64:64:4/rows": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "64:64:8/batch": 0.0001220703125,
+      "64:64:8/rows": 0.0001220703125,
+      "32:64:8/batch": 0.0001220703125,
+      "32:64:8/rows": 0.0001220703125,
+      "64:64:4/batch": 0.0,
+      "64:64:4/rows": 0.0
+    },
+    "kv_mb": 1127.4,
+    "ref_err": 0.0009765625,
+    "best": "model/rows",
+    "gbps": {
+      "model/batch": 703.7,
+      "model/rows": 820.6,
+      "64:64:8/batch": 600.7,
+      "64:64:8/rows": 638.1,
+      "32:64:8/batch": 598.6,
+      "32:64:8/rows": 636.0,
+      "64:64:4/batch": 793.2,
+      "64:64:4/rows": 697.1
+    }
+  },
+  {
+    "part": "drafter",
+    "sequences": 8,
+    "block": 16,
+    "context": 10624,
+    "spread": true,
+    "layers": 6,
+    "ms_step": {
+      "model/batch": 2.0446,
+      "model/rows": 2.0453,
+      "64:64:8/batch": 2.1956,
+      "64:64:8/rows": 2.1447,
+      "32:64:8/batch": 2.4186,
+      "32:64:8/rows": 2.42,
+      "64:64:4/batch": 1.6122,
+      "64:64:4/rows": 1.5933
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 2,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "64:64:8/batch": {
+        "splits": 2,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "64:64:8/rows": {
+        "splits": 2,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "32:64:8/batch": {
+        "splits": 2,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "32:64:8/rows": {
+        "splits": 2,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "64:64:4/batch": {
+        "splits": 2,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "64:64:4/rows": {
+        "splits": 2,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "64:64:8/batch": 1.52587890625e-05,
+      "64:64:8/rows": 1.52587890625e-05,
+      "32:64:8/batch": 1.52587890625e-05,
+      "32:64:8/rows": 1.52587890625e-05,
+      "64:64:4/batch": 0.0,
+      "64:64:4/rows": 0.0
+    },
+    "kv_mb": 1021.7,
+    "ref_err": 0.00048828125,
+    "best": "64:64:4/rows",
+    "gbps": {
+      "model/batch": 499.7,
+      "model/rows": 499.5,
+      "64:64:8/batch": 465.3,
+      "64:64:8/rows": 476.4,
+      "32:64:8/batch": 422.4,
+      "32:64:8/rows": 422.2,
+      "64:64:4/batch": 633.7,
+      "64:64:4/rows": 641.2
+    }
+  },
+  {
+    "part": "drafter",
+    "sequences": 1,
+    "block": 16,
+    "context": 14136,
+    "spread": false,
+    "layers": 6,
+    "ms_step": {
+      "model/batch": 0.328,
+      "model/rows": 0.3463,
+      "64:64:8/batch": 0.3631,
+      "64:64:8/rows": 0.4143,
+      "32:64:8/batch": 0.344,
+      "32:64:8/rows": 0.3586,
+      "64:64:4/batch": 0.2971,
+      "64:64:4/rows": 0.329
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 16,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "64:64:8/batch": {
+        "splits": 16,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "64:64:8/rows": {
+        "splits": 16,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "32:64:8/batch": {
+        "splits": 16,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "32:64:8/rows": {
+        "splits": 16,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "64:64:4/batch": {
+        "splits": 16,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "64:64:4/rows": {
+        "splits": 16,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "64:64:8/batch": 6.103515625e-05,
+      "64:64:8/rows": 6.103515625e-05,
+      "32:64:8/batch": 6.103515625e-05,
+      "32:64:8/rows": 6.103515625e-05,
+      "64:64:4/batch": 0.0,
+      "64:64:4/rows": 0.0
+    },
+    "kv_mb": 142.1,
+    "ref_err": 0.00048828125,
+    "best": "64:64:4/batch",
+    "gbps": {
+      "model/batch": 433.2,
+      "model/rows": 410.3,
+      "64:64:8/batch": 391.4,
+      "64:64:8/rows": 343.0,
+      "32:64:8/batch": 413.1,
+      "32:64:8/rows": 396.3,
+      "64:64:4/batch": 478.3,
+      "64:64:4/rows": 431.9
+    }
+  },
+  {
+    "part": "drafter",
+    "sequences": 16,
+    "block": 16,
+    "context": 64,
+    "spread": false,
+    "layers": 6,
+    "ms_step": {
+      "model/batch": 0.1158,
+      "model/rows": 0.1098,
+      "64:64:8/batch": 0.1212,
+      "64:64:8/rows": 0.1217,
+      "32:64:8/batch": 0.1108,
+      "32:64:8/rows": 0.1078,
+      "64:64:4/batch": 0.0988,
+      "64:64:4/rows": 0.098
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "64:64:8/batch": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "64:64:8/rows": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "32:64:8/batch": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "32:64:8/rows": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "64:64:4/batch": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "64:64:4/rows": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "64:64:8/batch": 0.001953125,
+      "64:64:8/rows": 0.001953125,
+      "32:64:8/batch": 0.001953125,
+      "32:64:8/rows": 0.001953125,
+      "64:64:4/batch": 0.0,
+      "64:64:4/rows": 0.0
+    },
+    "kv_mb": 25.2,
+    "ref_err": 0.0078125,
+    "best": "64:64:4/rows",
+    "gbps": {
+      "model/batch": 217.6,
+      "model/rows": 229.5,
+      "64:64:8/batch": 207.9,
+      "64:64:8/rows": 207.1,
+      "32:64:8/batch": 227.4,
+      "32:64:8/rows": 233.8,
+      "64:64:4/batch": 255.1,
+      "64:64:4/rows": 257.1
+    }
+  },
+  {
+    "part": "drafter",
+    "sequences": 16,
+    "block": 16,
+    "context": 8192,
+    "spread": false,
+    "layers": 6,
+    "ms_step": {
+      "model/batch": 3.8017,
+      "model/rows": 2.972,
+      "64:64:8/batch": 3.4385,
+      "64:64:8/rows": 3.4472,
+      "32:64:8/batch": 3.5593,
+      "32:64:8/rows": 3.0854,
+      "64:64:4/batch": 2.0732,
+      "64:64:4/rows": 2.1308
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 1,
+        "block_r": 16,
+        "row_tiles": 4,
+        "programs": 512
+      },
+      "64:64:8/batch": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "64:64:8/rows": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "32:64:8/batch": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "32:64:8/rows": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 2,
+        "programs": 256
+      },
+      "64:64:4/batch": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      },
+      "64:64:4/rows": {
+        "splits": 1,
+        "block_r": 64,
+        "row_tiles": 1,
+        "programs": 128
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "64:64:8/batch": 0.000244140625,
+      "64:64:8/rows": 0.000244140625,
+      "32:64:8/batch": 0.000244140625,
+      "32:64:8/rows": 0.000244140625,
+      "64:64:4/batch": 0.0,
+      "64:64:4/rows": 0.0
+    },
+    "kv_mb": 1884.0,
+    "ref_err": 0.00048828125,
+    "best": "64:64:4/batch",
+    "gbps": {
+      "model/batch": 495.6,
+      "model/rows": 633.9,
+      "64:64:8/batch": 547.9,
+      "64:64:8/rows": 546.5,
+      "32:64:8/batch": 529.3,
+      "32:64:8/rows": 610.6,
+      "64:64:4/batch": 908.7,
+      "64:64:4/rows": 884.2
+    }
+  },
+  {
+    "part": "drafter",
+    "sequences": 64,
+    "block": 6,
+    "context": 2048,
+    "spread": false,
+    "layers": 6,
+    "ms_step": {
+      "model/batch": 2.6956,
+      "model/rows": 2.6009,
+      "64:64:8/batch": 3.005,
+      "64:64:8/rows": 3.0788,
+      "32:64:8/batch": 2.8877,
+      "32:64:8/rows": 2.7707,
+      "64:64:4/batch": 2.4336,
+      "64:64:4/rows": 2.4455
+    },
+    "grid": {
+      "model/batch": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 512
+      },
+      "model/rows": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 512
+      },
+      "64:64:8/batch": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 512
+      },
+      "64:64:8/rows": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 512
+      },
+      "32:64:8/batch": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 512
+      },
+      "32:64:8/rows": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 512
+      },
+      "64:64:4/batch": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 512
+      },
+      "64:64:4/rows": {
+        "splits": 1,
+        "block_r": 32,
+        "row_tiles": 1,
+        "programs": 512
+      }
+    },
+    "max_diff": {
+      "model/batch": 0.0,
+      "model/rows": 0.0,
+      "64:64:8/batch": 0.000244140625,
+      "64:64:8/rows": 0.000244140625,
+      "32:64:8/batch": 0.000244140625,
+      "32:64:8/rows": 0.000244140625,
+      "64:64:4/batch": 0.0,
+      "64:64:4/rows": 0.0
+    },
+    "kv_mb": 3221.2,
+    "ref_err": 0.0009765625,
+    "best": "64:64:4/batch",
+    "gbps": {
+      "model/batch": 1195.0,
+      "model/rows": 1238.5,
+      "64:64:8/batch": 1071.9,
+      "64:64:8/rows": 1046.3,
+      "32:64:8/batch": 1115.5,
+      "32:64:8/rows": 1162.6,
+      "64:64:4/batch": 1323.6,
+      "64:64:4/rows": 1317.2
+    }
+  }
+]

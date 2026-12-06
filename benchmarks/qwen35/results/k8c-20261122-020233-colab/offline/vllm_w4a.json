@@ -1,0 +1,90 @@
+[
+  {
+    "engine": "vllm",
+    "vllm": "0.34.0",
+    "label": "vllm_w4a",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "quantization": "compressed-tensors",
+    "cuda_graphs": true,
+    "text_only": {
+      "language_model_only": true
+    },
+    "load_s": 185.9,
+    "batch": 1,
+    "input_len": 128,
+    "output_len": 256,
+    "method": "engine_step",
+    "prefill_steps": 2,
+    "prefill_s": 0.04141990799985251,
+    "decode_steps": 254,
+    "decode_ms_per_step": 6.382372767717694,
+    "decode_ms_p50": 6.385660499972801,
+    "decode_tok_per_s": 156.68154092441003
+  },
+  {
+    "engine": "vllm",
+    "vllm": "0.34.0",
+    "label": "vllm_w4a",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "quantization": "compressed-tensors",
+    "cuda_graphs": true,
+    "text_only": {
+      "language_model_only": true
+    },
+    "load_s": 185.9,
+    "batch": 16,
+    "input_len": 1024,
+    "output_len": 256,
+    "method": "engine_step",
+    "prefill_steps": 2,
+    "prefill_s": 0.6064427010001054,
+    "decode_steps": 254,
+    "decode_ms_per_step": 8.459928519680327,
+    "decode_ms_p50": 8.470632000012301,
+    "decode_tok_per_s": 1891.268934811826
+  },
+  {
+    "engine": "vllm",
+    "vllm": "0.34.0",
+    "label": "vllm_w4a",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "quantization": "compressed-tensors",
+    "cuda_graphs": true,
+    "text_only": {
+      "language_model_only": true
+    },
+    "load_s": 185.9,
+    "batch": 64,
+    "input_len": 1024,
+    "output_len": 256,
+    "method": "engine_step",
+    "prefill_steps": 5,
+    "prefill_s": 2.4142162869998174,
+    "decode_steps": 254,
+    "decode_ms_per_step": 16.29856402756491,
+    "decode_ms_p50": 16.33501349999733,
+    "decode_tok_per_s": 3926.7262988175
+  },
+  {
+    "engine": "vllm",
+    "vllm": "0.34.0",
+    "label": "vllm_w4a",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "quantization": "compressed-tensors",
+    "cuda_graphs": true,
+    "text_only": {
+      "language_model_only": true
+    },
+    "load_s": 185.9,
+    "batch": 128,
+    "input_len": 1024,
+    "output_len": 256,
+    "method": "engine_step",
+    "prefill_steps": 9,
+    "prefill_s": 4.898721718999923,
+    "decode_steps": 254,
+    "decode_ms_per_step": 26.942945826773016,
+    "decode_ms_p50": 27.12328249992879,
+    "decode_tok_per_s": 4750.7796965841535
+  }
+]

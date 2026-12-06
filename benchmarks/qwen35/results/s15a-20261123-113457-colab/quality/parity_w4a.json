@@ -1,0 +1,20 @@
+{
+  "model": "Qwen3.5-9B-AWQ-4bit",
+  "reference": "dequant",
+  "hf_class": "nano, dequantized weights",
+  "dtype": "bfloat16",
+  "positions": 2048,
+  "top1_agreement": 0.9892578125,
+  "max_abs_logit_diff": 5.57421875,
+  "mean_abs_logit_diff": 0.0241037136875093,
+  "kl_hf_to_nano": 0.0006814399821450934,
+  "hf_forward_s": 1.99,
+  "nano_forward_s": 4.95,
+  "greedy_tokens": 128,
+  "greedy_static_same_as_hf": 128,
+  "paged_triton_cuda_prefill_top1": 0.9869791865348816,
+  "paged_triton_cuda_decode_top1": 0.9921875,
+  "paged_triton_cuda_mean_abs_logit_diff": 0.02752067707479,
+  "paged_triton_cuda_decode_mean_abs_logit_diff": 0.026521939784288406,
+  "greedy_engine_triton_cuda_same_as_static": 128
+}

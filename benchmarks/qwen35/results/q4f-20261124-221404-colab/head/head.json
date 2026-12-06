@@ -1,0 +1,116 @@
+[
+  {
+    "format": "int8_row",
+    "bits": 8,
+    "group": 0,
+    "positions": 16384,
+    "coarse_gb": 1.018,
+    "kept_p50": 3,
+    "kept_p90": 11,
+    "kept_p99": 29,
+    "kept_p999": 64,
+    "kept_max": 131,
+    "share_over": {
+      "16": 0.0433349609375,
+      "64": 0.00091552734375,
+      "256": 0.0,
+      "1024": 0.0,
+      "4096": 0.0
+    },
+    "token_dropped": 0,
+    "bound_use_at_token_p50": 0.010344059206545353,
+    "bound_use_at_token_max": 0.0596514493227005,
+    "residual_over_row_norm_p50": 0.009830563285769114,
+    "seconds": 4.5
+  },
+  {
+    "format": "int8_g128",
+    "bits": 8,
+    "group": 128,
+    "positions": 16384,
+    "coarse_gb": 1.033,
+    "kept_p50": 2,
+    "kept_p90": 8,
+    "kept_p99": 17,
+    "kept_p999": 37,
+    "kept_max": 83,
+    "share_over": {
+      "16": 0.012451171875,
+      "64": 0.0001220703125,
+      "256": 0.0,
+      "1024": 0.0,
+      "4096": 0.0
+    },
+    "token_dropped": 0,
+    "bound_use_at_token_p50": 0.00867984164506197,
+    "bound_use_at_token_max": 0.052199218422174454,
+    "residual_over_row_norm_p50": 0.006689342071131123,
+    "seconds": 4.0
+  },
+  {
+    "format": "int4_g32",
+    "bits": 4,
+    "group": 32,
+    "positions": 16384,
+    "coarse_gb": 0.572,
+    "kept_p50": 225056,
+    "kept_p90": 247855,
+    "kept_p99": 248320,
+    "kept_p999": 248320,
+    "kept_max": 248320,
+    "share_over": {
+      "16": 1.0,
+      "64": 1.0,
+      "256": 0.99810791015625,
+      "1024": 0.99188232421875,
+      "4096": 0.97760009765625
+    },
+    "token_dropped": 0,
+    "bound_use_at_token_p50": 0.009862052276730537,
+    "bound_use_at_token_max": 0.060151953250169754,
+    "residual_over_row_norm_p50": 0.09872921196157528,
+    "seconds": 4.0
+  },
+  {
+    "format": "int4_g128",
+    "bits": 4,
+    "group": 128,
+    "positions": 16384,
+    "coarse_gb": 0.524,
+    "kept_p50": 248317,
+    "kept_p90": 248320,
+    "kept_p99": 248320,
+    "kept_p999": 248320,
+    "kept_max": 248320,
+    "share_over": {
+      "16": 1.0,
+      "64": 1.0,
+      "256": 1.0,
+      "1024": 1.0,
+      "4096": 1.0
+    },
+    "token_dropped": 0,
+    "bound_use_at_token_p50": 0.009812230244278908,
+    "bound_use_at_token_max": 0.057701416313648224,
+    "residual_over_row_norm_p50": 0.12131362832235319,
+    "seconds": 4.0
+  },
+  {
+    "rows": 1,
+    "bf16_ms": 1.3696,
+    "w8a16_ms": 0.7057,
+    "w4a16_ms": 0.3997
+  },
+  {
+    "rows": 16,
+    "bf16_ms": 1.4332,
+    "w8a16_ms": 0.7528,
+    "w4a16_ms": 0.4212
+  },
+  {
+    "rows": 64,
+    "bf16_ms": 1.538,
+    "w8a16_ms": 1.12,
+    "w4a16_ms": 0.8058
+  }
+]

@@ -12,7 +12,7 @@ pytestmark = pytest.mark.skipif(not torch.cuda.is_available(), reason="requires 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent / "src"))
 
 from serving.nano_vllm.kernels import w4a16 as w4a16_mod  # noqa: E402
-from serving.nano_vllm.kernels.cuda_ext import load_cuda_extension  # noqa: E402
+from serving.nano_vllm.kernels.cuda_ext import load_cuda_extension, max_smem_per_block  # noqa: E402
 from serving.nano_vllm.kernels.w4a16 import (  # noqa: E402
     TILED_TRACE_CLK_ENTRY,
     TILED_TRACE_CLK_EXIT,
@@ -24,12 +24,12 @@ from serving.nano_vllm.kernels.w4a16 import (  # noqa: E402
     TILED_TRACE_GT_EXIT,
     TILED_TRACE_TICKET,
     TILED_TRACE_TILES,
-    W4A16_CONFIG,
     W4A16_TILED_TILES,
     dequantize_w4a16,
     pack_w4a16,
     quantize_w4a16,
     tiled_chunk_rows,
+    tiled_stages,
     tiled_launch_config,
     tiled_schedule,
     unpack_w4a16,
@@ -102,6 +102,13 @@ def test_dequantize_kernel_matches_torch(dtype, group_size):
     weight = _weight(300, 1024, dtype, group_size)
     expected = dequantize_w4a16_torch(weight).to(dtype)
     assert torch.equal(dequantize_w4a16(weight), expected)
+
+
+def _tile_fits(rows, tile):
+    """Whether ``tile`` fits this GPU's shared memory per block at ``rows``
+    rows (always on the A100; not 64x256 at 49-64 rows a chunk on sm_120)."""
+    mt = tiled_chunk_rows(rows)[1] // 16
+    return tiled_stages(mt, *W4A16_TILED_TILES[tile], max_smem_per_block(torch.cuda.current_device())) > 0
 
 
 def _check(x, weight, **config):
@@ -216,6 +223,10 @@ def test_tiled_kernel_with_zero_points_in_every_tile_and_dtype(rows, tile, dtype
     """Up to MT 2 the zero points are decoded once per tile, past that once per row."""
     weight = _awq_weight(1024, 2048, dtype)
     x = torch.randn(rows, 2048, device="cuda").to(dtype)
+    if not _tile_fits(rows, tile):
+        with pytest.raises(ValueError, match="shared memory"):
+            w4a16_linear(x, weight, config={"tiled_tile": tile, "tiled_max_rows": 512})
+        return
     _check(x, weight, tiled_tile=tile, tiled_max_rows=512)
     _check(x, weight, tiled_tile=tile, tiled_grid=5, tiled_max_rows=512)
 
@@ -245,6 +256,10 @@ def test_tiled_kernel_schedules_and_tiles(rows, tile, grid):
         grid = n // W4A16_TILED_TILES[tile][1] * tiled_chunk_rows(rows)[0]
     weight = _weight(n, k, torch.bfloat16, layout="tiled")
     x = torch.randn(rows, k, device="cuda").to(torch.bfloat16)
+    if not _tile_fits(rows, tile):
+        with pytest.raises(ValueError, match="shared memory"):
+            w4a16_linear(x, weight, config={"tiled_tile": tile, "tiled_grid": grid, "tiled_max_rows": 512})
+        return
     _check(x, weight, tiled_tile=tile, tiled_grid=grid, tiled_max_rows=512)
 
 
@@ -368,10 +383,17 @@ def test_tiled_trace_build(shape, rows, tile, grid):
     weight = _weight(n, k, torch.bfloat16, layout="tiled")
     x = torch.randn(rows, k, device="cuda").to(torch.bfloat16)
     config = {"tiled_tile": tile, "tiled_grid": grid, "tiled_max_rows": 512}
+    if not _tile_fits(rows, tile):
+        with pytest.raises(ValueError, match="shared memory"):
+            w4a16_tiled_trace(x, weight, config)
+        return
     out, trace = w4a16_tiled_trace(x, weight, config)
     assert torch.equal(out, w4a16_linear(x, weight, config=config))
     sms = torch.cuda.get_device_properties(0).multi_processor_count
-    tile_k, tile_n, grid = tiled_launch_config(rows, n, k, {**W4A16_CONFIG, **config}, sms)
+    profile = w4a16_mod._profile(x.device)  # the launch w4a16_tiled_trace made
+    tile_k, tile_n, grid = tiled_launch_config(
+        rows, n, k, w4a16_mod.w4a16_config(profile, config), sms, w4a16_mod._max_smem(x.device), profile
+    )
     chunks = tiled_chunk_rows(rows)[0]
     schedule = tiled_schedule(n, k, tile_k, tile_n, grid, chunks)
     k_tiles = k // tile_k

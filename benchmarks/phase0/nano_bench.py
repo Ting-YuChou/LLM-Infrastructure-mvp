@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import json
+import os
 import random
 import time
 
@@ -32,6 +33,7 @@ import torch
 from src.serving.nano_vllm import NanoLlamaEngine, NanoVLLMConfig, SamplingOptions, Sequence
 from src.serving.nano_vllm.core import EngineRequest
 from src.serving.nano_vllm import nvtx as engine_nvtx
+from src.serving.nano_vllm.kernels.device import PROFILE_ENV, PROFILES, device_profile
 from src.serving.nano_vllm.kernels.w4a16 import W4A16_CONFIG, W4A16_LAYOUTS
 
 
@@ -135,9 +137,9 @@ def run_paged(
 
     # model_s: launching a step plus waiting for it (with async scheduling the
     # wait overlaps the next step's launch, so it is no longer a model time).
-    def timed_launch(seqs, is_prefill, gather_rows=None):
+    def timed_launch(seqs, is_prefill, *args, **kwargs):  # gather_rows, draft_tokens (Phase 3)
         t0 = time.perf_counter()
-        handle = launch(seqs, is_prefill, gather_rows)
+        handle = launch(seqs, is_prefill, *args, **kwargs)
         record = {"prefill": is_prefill, "seqs": len(seqs), "model_s": time.perf_counter() - t0}
         records.append(record)
         by_handle[id(handle)] = record
@@ -241,8 +243,15 @@ def main() -> None:
         "--temperature", type=float, default=0.0, help="paged path; 0 is greedy (argmax only)"
     )
     parser.add_argument("--top-p", type=float, default=1.0, help="paged path")
+    parser.add_argument(
+        "--device-profile", choices=PROFILES,
+        help="the kernels' launch tables (kernels/device.py), e.g. a100 on another GPU as the control; "
+        "default: the device's own",
+    )
     args = parser.parse_args()
 
+    if args.device_profile:
+        os.environ[PROFILE_ENV] = args.device_profile  # read once, at the first launch
     if args.w4a16_layout:
         W4A16_CONFIG["layout"] = args.w4a16_layout
     runs = [tuple(r.split(":")) for r in args.runs.split(",")]
@@ -260,8 +269,10 @@ def main() -> None:
         num_kvcache_blocks=max_blocks + 64,
         max_num_seqs=max_batch,
         max_num_batched_tokens=max(4096, max_len),
-        # Phase 0/1 methodology: all prompts prefill, then the batch decodes.
+        # Phase 0/1 methodology: all prompts prefill, then the batch decodes;
+        # whole prompts per prefill step, as in every earlier run.
         scheduling="prefill_first",
+        fill_prefill_budget=False,
         async_scheduling=args.async_scheduling,
         attention_backend=args.attention_backend,
         linear_backend=args.linear_backend,
@@ -301,6 +312,7 @@ def main() -> None:
         result["kv_cache_dtype"] = args.kv_cache_dtype
         result["w4a16_layout"] = W4A16_CONFIG["layout"] if engine.model.weight_quant != "none" else None
         result["async_scheduling"] = args.async_scheduling
+        result["device_profile"] = device_profile(0) if args.device == "cuda" else None
         result["cuda_graph_max_bs"] = config.cuda_graph_max_bs
         result["temperature"] = args.temperature if kind == "paged" else 0.0
         result["top_p"] = args.top_p if kind == "paged" else 1.0

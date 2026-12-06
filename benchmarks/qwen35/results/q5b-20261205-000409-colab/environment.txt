@@ -1,0 +1,20 @@
+run_id: q5b-20261205-000409-colab
+name, driver_version, memory.total [MiB], power.limit [W]
+NVIDIA A100-SXM4-40GB, 580.82.07, 40960 MiB, 400.00 W
+vllm 0.34.0 | torch 2.14.0+cu130 cuda 13.0 | transformers 5.22.2
+/content/p0repo/benchmarks/qwen35/run_qwen35.sh: line 1211: /content/p0/q35/venvs/sglang/bin/python: No such file or directory
+NVIDIA Nsight Systems version 2025.3.1.0
+Version 2025.3.1.0 (build 36398880) (public-release)
+bf16: Qwen/Qwen3.5-9B 19G
+w4a: cyankiwi/Qwen3.5-9B-AWQ-4bit 8.5G
+w4b:  
+dflash: z-lab/Qwen3.5-9B-DFlash 
+vllm qwen3_dflash.py:64:_SLIDING_ATTENTION = "sliding_attention"
+vllm qwen3_dflash.py:108:def dflash_has_any_sliding(config: Qwen3Config) -> bool:
+vllm qwen3_dflash.py:109:    """Whether any draft layer uses sliding-window attention, resolved from config
+vllm qwen3_dflash.py:140:    """Resolve ``(sliding_window, causal)`` for one DFlash draft layer.
+vllm qwen3_dflash.py:165:    any_sliding = False
+vllm qwen3_dflash.py:167:        num_sliding = sum(lt == _SLIDING_ATTENTION for lt in layer_types)
+vllm qwen3_dflash.py:168:        any_sliding = num_sliding > 0
+vllm qwen3_dflash.py:171:    if layer_types is None or (use_swa and not any_sliding):
+overlay         236G   37G  200G  16% /

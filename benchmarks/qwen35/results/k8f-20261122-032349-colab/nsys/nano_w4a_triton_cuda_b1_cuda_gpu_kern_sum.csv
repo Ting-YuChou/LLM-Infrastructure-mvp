@@ -1,0 +1,18 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+63.0,246084138,8192,30039.6,28096.0,14240,53184,12463.6,"void <unnamed>::gemm_w4g32_kernel<(int)1, (int)256, (int)128>(const __nv_bfloat16 *, const uint4 *, const uint4 *, __nv_bfloat16 *, float *, int *, int, int, int, int, int, int)"
+22.4,87607782,64,1368871.6,1368803.0,1365219,1372355,1426.8,"void <unnamed>::gemv_bf16_kernel<(int)1, (int)2>(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *, int, int)"
+5.7,22219321,1536,14465.7,14400.0,13888,15680,294.4,_gdn_decode_kernel
+3.3,13023506,4096,3179.6,3168.0,2880,3712,127.8,_add_scaled_rms_norm_kernel
+1.5,5836672,1536,3799.9,3808.0,3520,4192,115.4,_dense_gemm_kernel
+1.5,5803816,512,11335.6,11328.0,11168,11616,78.6,_paged_decode_split_kernel
+1.1,4338215,2048,2118.3,2080.0,1920,2624,173.8,_silu_and_mul_kernel
+0.5,1799870,512,3515.4,3520.0,3456,3584,24.5,_paged_decode_reduce_kernel
+0.3,1319314,512,2576.8,2560.0,2496,2816,61.0,_qk_norm_rope_kernel
+0.2,847185,512,1654.7,1664.0,1600,1697,23.1,_sigmoid_gate_kernel
+0.1,584833,64,9138.0,9024.0,8320,10016,393.4,"void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)2>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &, bool)::[lambda(int) (instance 1)]>(long, T3)"
+0.1,372193,64,5815.5,5760.0,5696,6144,98.3,"void <unnamed>::sample_stats_kernel<__nv_bfloat16, (int)1>(<unnamed>::Args)"
+0.0,192895,64,3014.0,2976.0,2848,3904,188.2,"void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)8>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &, bool)::[lambda(int) (instance 1)]>(long, T3)"
+0.0,179008,64,2797.0,2784.0,2528,3168,146.8,_scaled_rms_norm_kernel
+0.0,151616,64,2369.0,2368.0,2208,2528,48.4,"void at::native::unrolled_elementwise_kernel<void at::native::compare_scalar_kernel<long>(at::TensorIteratorBase &, at::native::<unnamed>::OpType, T1)::[lambda(long) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast>(int, T1, T2, T4, T5, T6, T7)"
+0.0,149792,64,2340.5,2400.0,1920,2560,126.0,"void at::native::vectorized_elementwise_kernel<(int)2, at::native::<unnamed>::where_kernel_impl(at::TensorIterator &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(bool, unsigned long, unsigned long) (instance 1)], std::array<char *, (unsigned long)4>, (bool)0>(int, T2, T3)"
+0.0,108635,64,1697.4,1728.0,1504,1856,89.1,"void at::native::unrolled_elementwise_kernel<at::native::<unnamed>::launch_clamp_scalar(at::TensorIteratorBase &, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(long) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast>(int, T1, T2, T4, T5, T6, T7)"

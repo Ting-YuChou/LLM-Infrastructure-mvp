@@ -1,0 +1,96 @@
+{
+ "label": "vllm_q7_w4_c1",
+ "requests": 2,
+ "output_tokens": 32768,
+ "output_len_min": 16384,
+ "output_len_max": 16384,
+ "tokens_per_chunk": 1.0,
+ "positions": "exact",
+ "window": 1024,
+ "buckets": [
+  {
+   "from": 0,
+   "to": 2048,
+   "tokens": 4094,
+   "ms_per_token": 6.501,
+   "chunk_ms_p50": 6.499,
+   "chunk_ms_p90": 6.583,
+   "chunk_ms_p99": 6.705
+  },
+  {
+   "from": 2048,
+   "to": 4096,
+   "tokens": 4096,
+   "ms_per_token": 6.56,
+   "chunk_ms_p50": 6.559,
+   "chunk_ms_p90": 6.639,
+   "chunk_ms_p99": 6.749
+  },
+  {
+   "from": 4096,
+   "to": 8192,
+   "tokens": 8192,
+   "ms_per_token": 6.648,
+   "chunk_ms_p50": 6.648,
+   "chunk_ms_p90": 6.737,
+   "chunk_ms_p99": 6.836
+  },
+  {
+   "from": 8192,
+   "to": 16384,
+   "tokens": 16384,
+   "ms_per_token": 6.802,
+   "chunk_ms_p50": 6.798,
+   "chunk_ms_p90": 6.918,
+   "chunk_ms_p99": 7.013
+  }
+ ],
+ "per_request": [
+  {
+   "output_len": 16384,
+   "chunks": 16383,
+   "per_chunk": 1.0,
+   "ms_per_token_by_window": [
+    6.481,
+    6.524,
+    6.541,
+    6.578,
+    6.602,
+    6.648,
+    6.657,
+    6.687,
+    6.723,
+    6.729,
+    6.762,
+    6.778,
+    6.799,
+    6.844,
+    6.869,
+    6.916
+   ]
+  },
+  {
+   "output_len": 16384,
+   "chunks": 16383,
+   "per_chunk": 1.0,
+   "ms_per_token_by_window": [
+    6.475,
+    6.525,
+    6.541,
+    6.579,
+    6.602,
+    6.647,
+    6.655,
+    6.686,
+    6.724,
+    6.729,
+    6.761,
+    6.777,
+    6.799,
+    6.841,
+    6.87,
+    6.916
+   ]
+  }
+ ]
+}

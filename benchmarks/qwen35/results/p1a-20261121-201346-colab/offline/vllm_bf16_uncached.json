@@ -1,0 +1,68 @@
+[
+  {
+    "engine": "vllm",
+    "vllm": "0.34.0",
+    "label": "vllm_bf16_uncached",
+    "model": "Qwen3.5-9B",
+    "quantization": null,
+    "cuda_graphs": true,
+    "text_only": {
+      "language_model_only": true
+    },
+    "load_s": 182.2,
+    "batch": 1,
+    "input_len": 1024,
+    "output_len": 16,
+    "method": "engine_step",
+    "prefill_steps": 2,
+    "prefill_s": 0.0783225999998649,
+    "decode_steps": 14,
+    "decode_ms_per_step": 13.682545642820644,
+    "decode_ms_p50": 13.74838499998532,
+    "decode_tok_per_s": 73.08581503067808
+  },
+  {
+    "engine": "vllm",
+    "vllm": "0.34.0",
+    "label": "vllm_bf16_uncached",
+    "model": "Qwen3.5-9B",
+    "quantization": null,
+    "cuda_graphs": true,
+    "text_only": {
+      "language_model_only": true
+    },
+    "load_s": 182.2,
+    "batch": 16,
+    "input_len": 1024,
+    "output_len": 16,
+    "method": "engine_step",
+    "prefill_steps": 4,
+    "prefill_s": 1.055031486999951,
+    "decode_steps": 14,
+    "decode_ms_per_step": 14.968517285719177,
+    "decode_ms_p50": 15.092869999989489,
+    "decode_tok_per_s": 1068.9101461816072
+  },
+  {
+    "engine": "vllm",
+    "vllm": "0.34.0",
+    "label": "vllm_bf16_uncached",
+    "model": "Qwen3.5-9B",
+    "quantization": null,
+    "cuda_graphs": true,
+    "text_only": {
+      "language_model_only": true
+    },
+    "load_s": 182.2,
+    "batch": 64,
+    "input_len": 1024,
+    "output_len": 16,
+    "method": "engine_step",
+    "prefill_steps": 10,
+    "prefill_s": 4.230888776000029,
+    "decode_steps": 14,
+    "decode_ms_per_step": 18.921130071411035,
+    "decode_ms_p50": 19.80153599993173,
+    "decode_tok_per_s": 3382.4618169451246
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "label": "vllm_w4a",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "ppl": 8.699293193527078,
+    "tokens": 131008,
+    "load_s": 200.5,
+    "eval_s": 13.9
+  },
+  {
+    "label": "paged_w4a",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "ppl": 8.688892786502015,
+    "tokens": 131008,
+    "load_s": 189.4,
+    "eval_s": 330.7,
+    "engine": "paged",
+    "backends": "triton_cuda",
+    "kv": "auto",
+    "kv_codec": null,
+    "tail": 256,
+    "tail_ppl": 8.054291842264474,
+    "top1_agreement_vs": "vllm_w4a",
+    "top1_agreement": 0.9871382117271423
+  },
+  {
+    "label": "paged_w4a_kvfp8",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "ppl": 8.687795069474936,
+    "tokens": 131008,
+    "load_s": 17.7,
+    "eval_s": 249.6,
+    "engine": "paged",
+    "backends": "triton_cuda",
+    "kv": "fp8",
+    "kv_codec": "fp8",
+    "tail": 256,
+    "tail_ppl": 8.064884750457281,
+    "top1_agreement_vs": "vllm_w4a",
+    "top1_agreement": 0.9819705486297607
+  },
+  {
+    "label": "paged_w4a_kvint8",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "ppl": 8.689134351366064,
+    "tokens": 131008,
+    "load_s": 17.7,
+    "eval_s": 252.6,
+    "engine": "paged",
+    "backends": "triton_cuda",
+    "kv": "fp8",
+    "kv_codec": "int8",
+    "tail": 256,
+    "tail_ppl": 8.064998906323959,
+    "top1_agreement_vs": "vllm_w4a",
+    "top1_agreement": 0.9859321713447571
+  }
+]

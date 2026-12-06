@@ -1,0 +1,98 @@
+[
+  {
+    "label": "nano_w4a_triton_cuda_sampled",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "batch": 1,
+    "input_len": 128,
+    "output_len": 256,
+    "method": "nano decode CUDA graphs, async scheduling, attention triton, linear cuda, GDN decode kernel, norms kernels, small steps kernels, temperature 0.7, top-p 0.8, top-k 20",
+    "async_scheduling": true,
+    "fused": [
+      "attention",
+      "dense"
+    ],
+    "decode_ms_per_step": 6.2906550000028725,
+    "decode_ms_p50": 6.310557999995581,
+    "decode_tok_per_s": 158.9659582348012,
+    "decode_steps_measured": 255,
+    "host_ms_per_step": 0.41202237647417395,
+    "prefill_s": 0.023252361000004385,
+    "warm_up_s": 0.2,
+    "kv_blocks": 53147,
+    "gpu_gib": 33.51,
+    "graph_replay_ms": 6.254111999995379,
+    "graph_replay_inputs": "a full step's"
+  },
+  {
+    "label": "nano_w4a_triton_cuda_sampled",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "batch": 16,
+    "input_len": 1024,
+    "output_len": 256,
+    "method": "nano decode CUDA graphs, async scheduling, attention triton, linear cuda, GDN decode kernel, norms kernels, small steps kernels, temperature 0.7, top-p 0.8, top-k 20",
+    "async_scheduling": true,
+    "fused": [
+      "attention",
+      "dense"
+    ],
+    "decode_ms_per_step": 8.231047016201973,
+    "decode_ms_p50": 8.255923999968218,
+    "decode_tok_per_s": 1943.859629097688,
+    "decode_steps_measured": 247,
+    "host_ms_per_step": 0.6466965506165675,
+    "prefill_s": 1.5225939820004442,
+    "warm_up_s": 0.8,
+    "kv_blocks": 51573,
+    "gpu_gib": 33.49,
+    "graph_replay_ms": 8.209038266666841,
+    "graph_replay_inputs": "a full step's"
+  },
+  {
+    "label": "nano_w4a_triton_cuda_sampled",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "batch": 64,
+    "input_len": 1024,
+    "output_len": 256,
+    "method": "nano decode CUDA graphs, async scheduling, attention triton, linear cuda, GDN decode kernel, norms kernels, small steps kernels, temperature 0.7, top-p 0.8, top-k 20",
+    "async_scheduling": true,
+    "fused": [
+      "attention",
+      "dense"
+    ],
+    "decode_ms_per_step": 15.983551892370878,
+    "decode_ms_p50": 15.65021200008232,
+    "decode_tok_per_s": 4004.116258448655,
+    "decode_steps_measured": 223,
+    "host_ms_per_step": 1.3529086008807525,
+    "prefill_s": 6.105543900999237,
+    "warm_up_s": 2.3,
+    "kv_blocks": 46771,
+    "gpu_gib": 33.54,
+    "graph_replay_ms": 15.551302866659475,
+    "graph_replay_inputs": "a full step's"
+  },
+  {
+    "label": "nano_w4a_triton_cuda_sampled",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "batch": 128,
+    "input_len": 1024,
+    "output_len": 256,
+    "method": "nano decode CUDA graphs, async scheduling, attention triton, linear cuda, GDN decode kernel, norms kernels, small steps kernels, temperature 0.7, top-p 0.8, top-k 20",
+    "async_scheduling": true,
+    "fused": [
+      "attention",
+      "dense"
+    ],
+    "decode_ms_per_step": 26.518711947077193,
+    "decode_ms_p50": 26.576689999956216,
+    "decode_tok_per_s": 4826.780435469368,
+    "decode_steps_measured": 189,
+    "host_ms_per_step": 2.354613285705401,
+    "prefill_s": 12.73731485399935,
+    "warm_up_s": 4.3,
+    "kv_blocks": 40361,
+    "gpu_gib": 33.64,
+    "graph_replay_ms": 26.422334366664778,
+    "graph_replay_inputs": "a full step's"
+  }
+]

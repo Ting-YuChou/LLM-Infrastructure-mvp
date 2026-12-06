@@ -22,7 +22,7 @@ import heapq
 import itertools
 from collections import deque
 from dataclasses import dataclass
-from typing import Optional
+from typing import Callable, Optional
 
 from .sequence import Sequence
 
@@ -73,6 +73,10 @@ class BlockManager:
         self._clock = itertools.count(1)
         self._leaf_heap: list[tuple[int, int, RadixNode]] = []  # (last_access, tiebreak, node)
         self._tiebreak = itertools.count()
+        # Called with the blocks missing from the free list before the tree
+        # gives up its own: state_pool.StatePool, whose state checkpoints in KV
+        # blocks and the tree's unlocked leaves then go by age. None: the tree's.
+        self.reclaim: Optional[Callable[[int], None]] = None
 
     @property
     def num_blocks(self) -> int:
@@ -259,6 +263,49 @@ class BlockManager:
             node = node.parent
         return blocks
 
+    # --- for blocks that hold something else (state_pool.StatePool) -----------
+
+    def tick(self) -> int:
+        """A time on the clock the tree's leaves are evicted by."""
+        return next(self._clock)
+
+    def allocation_need(self, seq: Sequence, max_blocks: Optional[int] = None) -> tuple[int, int]:
+        """(cached blocks, blocks it takes from the free and evictable ones) of
+        allocating ``seq`` with at most ``max_blocks`` cached: what
+        can_allocate and allocate weigh."""
+        hit_blocks, node, matched = self._match(seq, max_blocks)
+        return len(hit_blocks), self._blocks_needed(seq, hit_blocks, node, matched)
+
+    def blocks_to_append(self, seq: Sequence, lookahead: int = 0) -> int:
+        """The blocks may_append takes."""
+        return self._blocks_to_append(seq, lookahead)
+
+    def oldest_cached(self) -> Optional[int]:
+        """last_access of the least recently used unlocked leaf; None when the tree holds nothing evictable."""
+        while self._leaf_heap:
+            last_access, _, node = self._leaf_heap[0]
+            if not self._stale_leaf(last_access, node):
+                return last_access
+            heapq.heappop(self._leaf_heap)
+        return None
+
+    def evict_oldest(self, limit: int) -> int:
+        """Evict up to ``limit`` blocks from the tail of the least recently used unlocked leaf; returns how many."""
+        if limit <= 0 or self.oldest_cached() is None:
+            return 0
+        take = min(limit, len(self._leaf_heap[0][2].blocks))
+        self._evict(take)
+        return take
+
+    def take_blocks(self, count: int) -> list[int]:
+        """``count`` blocks off the free list (no eviction), for something other than KV until return_blocks."""
+        if count > len(self.free_block_ids):
+            raise RuntimeError("No free KV blocks available")
+        return [self.free_block_ids.popleft() for _ in range(count)]
+
+    def return_blocks(self, blocks: list[int]) -> None:
+        self.free_block_ids.extend(blocks)
+
     # --- internals ------------------------------------------------------------
 
     def _match(
@@ -369,10 +416,24 @@ class BlockManager:
     def _reserve(self, count: int) -> None:
         """Make sure the free list holds ``count`` blocks, evicting if needed."""
         missing = count - len(self.free_block_ids)
+        if missing > 0 and self.reclaim is not None:
+            self.reclaim(missing)
+            missing = count - len(self.free_block_ids)
         if missing > 0:
             if missing > self._evictable:
                 raise RuntimeError("No free KV blocks available")
             self._evict(missing)
+
+    @staticmethod
+    def _stale_leaf(last_access: int, node: RadixNode) -> bool:
+        """A heap entry that no longer names an evictable leaf as it was pushed."""
+        return (
+            node.parent is None
+            or bool(node.children)
+            or bool(node.lock_ref)
+            or not node.blocks
+            or last_access != node.last_access
+        )
 
     def _evict(self, count: int) -> None:
         """Free ``count`` blocks from the tails of the least recently used unlocked leaves."""
@@ -381,13 +442,7 @@ class BlockManager:
             if not self._leaf_heap:
                 raise RuntimeError("prefix cache accounting is inconsistent: no evictable leaf")
             last_access, _, node = heapq.heappop(self._leaf_heap)
-            if (
-                node.parent is None
-                or node.children
-                or node.lock_ref
-                or not node.blocks
-                or last_access != node.last_access
-            ):
+            if self._stale_leaf(last_access, node):
                 continue  # stale entry
             take = min(count, len(node.blocks))
             first_block_key = node.key[:bs]

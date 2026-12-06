@@ -1,0 +1,7146 @@
+{
+  "env": {
+    "device_type": "cuda",
+    "torch": "2.10.0+cu128",
+    "triton": "3.6.0",
+    "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "l2_bytes": 134217728,
+    "peak_GBps": null,
+    "peak_TFLOPs": null,
+    "copy_GBps": 1460.5489049678306
+  },
+  "rows": [
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 1,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=1 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 14.505853740180411,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 909.5097907581628,
+      "pct_peak": null,
+      "pct_copy": 62.27177930602709,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 1,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=1 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 12.747512357990917,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 1034.963970184323,
+      "pct_peak": null,
+      "pct_copy": 70.86130198475747,
+      "x_base": 1.137936040602248
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 1,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=1 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 12.74692648794593,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 1035.0115388581005,
+      "pct_peak": null,
+      "pct_copy": 70.86455888862531,
+      "x_base": 1.1379883420444767
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 1,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=1 N=6144 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 1,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=1 N=6144 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 1,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=1 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 36.887023507094966,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 357.6655079654875,
+      "pct_peak": null,
+      "pct_copy": 24.488430804948997,
+      "x_base": 0.3932508606282724
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 1,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=1 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 39.46634182115881,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 334.29031907200516,
+      "pct_peak": null,
+      "pct_copy": 22.887992174378308,
+      "x_base": 0.36754999502901714
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 4,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=4 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 14.519024186018036,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 912.9164488040708,
+      "pct_peak": null,
+      "pct_copy": 62.5050243575499,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 4,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=4 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 12.906342017941359,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 1026.9878158795452,
+      "pct_peak": null,
+      "pct_copy": 70.31519536157984,
+      "x_base": 1.1249526911525245
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 4,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=4 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 12.904292199669815,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 1027.1509506223945,
+      "pct_peak": null,
+      "pct_copy": 70.3263647748254,
+      "x_base": 1.125131387399112
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 4,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=4 N=6144 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 4,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=4 N=6144 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 4,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=4 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 39.92956004491666,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 331.9509652770997,
+      "pct_peak": null,
+      "pct_copy": 22.727822680091027,
+      "x_base": 0.3636159318982133
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 4,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=4 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 36.24302439573334,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 365.71605766875194,
+      "pct_peak": null,
+      "pct_copy": 25.039631088341206,
+      "x_base": 0.4006018931391186
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 8,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=8 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 14.55229302731956,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 916.4587309342076,
+      "pct_peak": null,
+      "pct_copy": 62.74755523878833,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 8,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=8 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 12.940195275516045,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 1030.631742106237,
+      "pct_peak": null,
+      "pct_copy": 70.56468555080237,
+      "x_base": 1.1245806355684402
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 8,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=8 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 12.941073353697615,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 1030.5618116436517,
+      "pct_peak": null,
+      "pct_copy": 70.55989759318264,
+      "x_base": 1.124504330482106
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 8,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=8 N=6144 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 8,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=8 N=6144 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 8,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=8 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 40.58848793913678,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 328.5802619698091,
+      "pct_peak": null,
+      "pct_copy": 22.497039356381308,
+      "x_base": 0.3585325240285128
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 8,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=8 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 36.47931756042853,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 365.59280413916093,
+      "pct_peak": null,
+      "pct_copy": 25.031192238455947,
+      "x_base": 0.39891900398666924
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 16,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=16 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 15.180195250162264,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 889.3440286847227,
+      "pct_peak": null,
+      "pct_copy": 60.891081815867786,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 16,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=16 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 13.004195399400665,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 1038.1585008036873,
+      "pct_peak": null,
+      "pct_copy": 71.08002322089675,
+      "x_base": 1.1673306024655616
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 16,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=16 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 12.979512534490446,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 1040.132744902812,
+      "pct_peak": null,
+      "pct_copy": 71.2151946001234,
+      "x_base": 1.1695504904228065
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 16,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=16 N=6144 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 16,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=16 N=6144 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 16,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=16 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 41.64839081647919,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 324.15216375318477,
+      "pct_peak": null,
+      "pct_copy": 22.193858942390182,
+      "x_base": 0.364484556367442
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 16,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=16 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 38.642048835754395,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 349.3711230836303,
+      "pct_peak": null,
+      "pct_copy": 23.92053575852877,
+      "x_base": 0.39284136601257175
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 32,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=32 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 14.179999508508821,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 975.1831085538713,
+      "pct_peak": null,
+      "pct_copy": 66.76826125006409,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 32,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=32 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 16.201268608977156,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 853.5193344265537,
+      "pct_peak": null,
+      "pct_copy": 58.43825780317523,
+      "x_base": 0.8752400722898733
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 32,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=32 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 15.700389699238102,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 880.7485842641881,
+      "pct_peak": null,
+      "pct_copy": 60.30257400272311,
+      "x_base": 0.9031622641313762
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 32,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=32 N=6144 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 32,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=32 N=6144 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 32,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=32 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 43.07404960074076,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 321.0307860109395,
+      "pct_peak": null,
+      "pct_copy": 21.98014629424616,
+      "x_base": 0.3292005195690949
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 32,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=32 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 47.71034165126521,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 289.83435291818535,
+      "pct_peak": null,
+      "pct_copy": 19.844207334130253,
+      "x_base": 0.2972101858367805
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 64,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=64 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 20.629658931639135,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 702.0695808880837,
+      "pct_peak": null,
+      "pct_copy": 48.068885505997294,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 64,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=64 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 22.259805260635005,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 650.6551081834051,
+      "pct_peak": null,
+      "pct_copy": 44.548669748085985,
+      "x_base": 0.9267672690794525
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 64,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=64 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 22.233365512475736,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 651.4288622598746,
+      "pct_peak": null,
+      "pct_copy": 44.60164668530717,
+      "x_base": 0.9278693736251168
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 64,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=64 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 37.21443908970531,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 389.1891522289955,
+      "pct_peak": null,
+      "pct_copy": 26.646773066292337,
+      "x_base": 0.5543455560867488
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 64,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=64 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 53.56263242116789,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 270.4022439770185,
+      "pct_peak": null,
+      "pct_copy": 18.513741173423718,
+      "x_base": 0.38515020638691233
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 64,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=64 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 63.100683979871796,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 229.52930279836605,
+      "pct_peak": null,
+      "pct_copy": 15.715276771469803,
+      "x_base": 0.3269324138898351
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 64,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=64 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 55.00156123463701,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 263.32808878303445,
+      "pct_peak": null,
+      "pct_copy": 18.02939209275121,
+      "x_base": 0.37507406096406753
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 128,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=128 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 34.14048799654333,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 462.62302992268695,
+      "pct_peak": null,
+      "pct_copy": 31.674600442966785,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 128,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=128 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 28.746145527537276,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 549.4363056386123,
+      "pct_peak": null,
+      "pct_copy": 37.61848054315675,
+      "x_base": 1.1876544618421472
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 128,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=128 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 28.745950722112887,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 549.4400290559983,
+      "pct_peak": null,
+      "pct_copy": 37.618735475899726,
+      "x_base": 1.1876625103333487
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 128,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=128 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 46.18409639451562,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 341.98300352316875,
+      "pct_peak": null,
+      "pct_copy": 23.41469035100205,
+      "x_base": 0.7392260683181305
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 128,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=128 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 58.317658377856745,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 270.8300785615401,
+      "pct_peak": null,
+      "pct_copy": 18.543033899128854,
+      "x_base": 0.585422819540136
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 128,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=128 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 42.325852847680814,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 373.1567100806906,
+      "pct_peak": null,
+      "pct_copy": 25.54907328412324,
+      "x_base": 0.8066107520480597
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 128,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=128 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 42.126244161187145,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 374.92485538390116,
+      "pct_peak": null,
+      "pct_copy": 25.670133612688517,
+      "x_base": 0.8104327522271386
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 256,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=256 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 47.72136560300501,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 385.89876394569,
+      "pct_peak": null,
+      "pct_copy": 26.421488704220394,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 256,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=256 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 46.39912233120057,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 396.8957832552928,
+      "pct_peak": null,
+      "pct_copy": 27.174426128787157,
+      "x_base": 1.028497161268831
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 256,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=256 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 46.39570596741467,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 396.9250088129693,
+      "pct_peak": null,
+      "pct_copy": 27.17642712701303,
+      "x_base": 1.0285728950114779
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 256,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=256 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 62.64478113593125,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 293.9688776314893,
+      "pct_peak": null,
+      "pct_copy": 20.127287530845408,
+      "x_base": 0.7617771941681094
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 256,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=256 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 72.11980587098657,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 255.3475536656777,
+      "pct_peak": null,
+      "pct_copy": 17.4829855266847,
+      "x_base": 0.6616957024034791
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 256,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=256 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 154.14780523718855,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 119.46726047551397,
+      "pct_peak": null,
+      "pct_copy": 8.179613847175169,
+      "x_base": 0.3095818687108502
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 256,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=256 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 142.89912363378014,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 128.87144113770273,
+      "pct_peak": null,
+      "pct_copy": 8.823493735770608,
+      "x_base": 0.33395142244052284
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 384,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=384 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 65.37912240842493,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 321.7702414018501,
+      "pct_peak": null,
+      "pct_copy": 22.030774889317197,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 384,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=384 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 67.04194952801961,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 313.7894429995318,
+      "pct_peak": null,
+      "pct_copy": 21.484350296811403,
+      "x_base": 0.9751972141129381
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 384,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=384 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 67.1268294497234,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 313.3926653836126,
+      "pct_peak": null,
+      "pct_copy": 21.45718396129401,
+      "x_base": 0.9739641056247492
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 384,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=384 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 77.51395062702457,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 271.3970302097544,
+      "pct_peak": null,
+      "pct_copy": 18.58185160980502,
+      "x_base": 0.8434497516841964
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 384,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=384 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 105.99873124099359,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 198.46516796669164,
+      "pct_peak": null,
+      "pct_copy": 13.588395930573988,
+      "x_base": 0.6167915563044063
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 384,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=384 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 139.69326600795839,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 150.5946320905799,
+      "pct_peak": null,
+      "pct_copy": 10.31082434681616,
+      "x_base": 0.4680191413428637
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 384,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=384 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 123.46322362015887,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 170.39127428522048,
+      "pct_peak": null,
+      "pct_copy": 11.666249155071833,
+      "x_base": 0.5295432963063338
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 512,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=512 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 81.86682840672935,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 288.98757238353335,
+      "pct_peak": null,
+      "pct_copy": 19.786230464490913,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 512,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=512 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 88.06107102370844,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 268.6600983268815,
+      "pct_peak": null,
+      "pct_copy": 18.3944609737528,
+      "x_base": 0.9296596947439871
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 512,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=512 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 88.05356083846674,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 268.68301264273964,
+      "pct_peak": null,
+      "pct_copy": 18.396029857600524,
+      "x_base": 0.929738986443866
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 512,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=512 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 94.48712337307813,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 250.38857312424994,
+      "pct_peak": null,
+      "pct_copy": 17.143456975154482,
+      "x_base": 0.8664337052942324
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 512,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=512 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 112.83873348701292,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 209.66644403823403,
+      "pct_peak": null,
+      "pct_copy": 14.355318286507638,
+      "x_base": 0.725520624672305
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 512,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=512 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 139.2174639352938,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 169.93913932375696,
+      "pct_peak": null,
+      "pct_copy": 11.635292645507134,
+      "x_base": 0.5880499909463933
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 512,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=512 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 125.77356361761326,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 188.10388542323915,
+      "pct_peak": null,
+      "pct_copy": 12.87898575552198,
+      "x_base": 0.6509064866415598
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 768,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=768 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 115.93297632729136,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 249.29383265731298,
+      "pct_peak": null,
+      "pct_copy": 17.068502931286904,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 768,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=768 N=6144 K=4096",
+      "skipped": "gemm_w4a16_tiled takes up to 512 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 768,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=768 N=6144 K=4096",
+      "skipped": "gemm_w4a16_tiled takes up to 512 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 768,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=768 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 130.89560880893615,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 220.79713951433126,
+      "pct_peak": null,
+      "pct_copy": 15.117408171908796,
+      "x_base": 0.885690340433916
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 768,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=768 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 153.88292801089403,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 187.814050418601,
+      "pct_peak": null,
+      "pct_copy": 12.85914150356627,
+      "x_base": 0.753384263126862
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 768,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=768 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 142.69385105226098,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 202.54114516409683,
+      "pct_peak": null,
+      "pct_copy": 13.867467530541738,
+      "x_base": 0.81245951014968
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 768,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=768 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 128.88682760843415,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 224.23839996903408,
+      "pct_peak": null,
+      "pct_copy": 15.353022360724925,
+      "x_base": 0.8994943740837709
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 1024,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=1024 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 149.76809664470395,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 227.98083680665778,
+      "pct_peak": null,
+      "pct_copy": 15.609257316288167,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 1024,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=1024 N=6144 K=4096",
+      "skipped": "gemm_w4a16_tiled takes up to 512 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 1024,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=1024 N=6144 K=4096",
+      "skipped": "gemm_w4a16_tiled takes up to 512 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 1024,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=1024 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 166.00351217316418,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 205.68393736382464,
+      "pct_peak": null,
+      "pct_copy": 14.08264637111586,
+      "x_base": 0.9021983612519927
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 1024,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=1024 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 194.68019648296075,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 175.38638555354268,
+      "pct_peak": null,
+      "pct_copy": 12.008251483876581,
+      "x_base": 0.7693031923656
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 1024,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=1024 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 203.67160657557045,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 167.6436719584234,
+      "pct_peak": null,
+      "pct_copy": 11.478127941365704,
+      "x_base": 0.735341067725775
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 1024,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=1024 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 189.5172654128656,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 180.164355609587,
+      "pct_peak": null,
+      "pct_copy": 12.335386716376691,
+      "x_base": 0.7902609628649525
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 2048,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=2048 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 298.1293608502644,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 184.87201610337846,
+      "pct_peak": null,
+      "pct_copy": 12.657708035284882,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 2048,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=2048 N=6144 K=4096",
+      "skipped": "gemm_w4a16_tiled takes up to 512 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 2048,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=2048 N=6144 K=4096",
+      "skipped": "gemm_w4a16_tiled takes up to 512 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 2048,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=2048 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 317.3474102485471,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 173.67646377461605,
+      "pct_peak": null,
+      "pct_copy": 11.891177569192138,
+      "x_base": 0.939441606335369
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 2048,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=2048 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 365.6844860169946,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 150.71948115796903,
+      "pct_peak": null,
+      "pct_copy": 10.319372439041246,
+      "x_base": 0.8152639016696194
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 2048,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=2048 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 374.4728739668683,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 147.18229231438644,
+      "pct_peak": null,
+      "pct_copy": 10.077190281939119,
+      "x_base": 0.7961307255506084
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "qkv_proj",
+        "M": 2048,
+        "N": 6144,
+        "K": 4096
+      },
+      "label": "qkv_proj M=2048 N=6144 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 357.37481931360753,
+      "timing": "graph",
+      "copies": 82,
+      "calls": 164,
+      "GBps": 154.22400522190736,
+      "pct_peak": null,
+      "pct_copy": 10.559318123298597,
+      "x_base": 0.8342203891781379
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "o_proj",
+        "M": 1,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=1 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 10.169235671438823,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 865.1788870141468,
+      "pct_peak": null,
+      "pct_copy": 59.23655716500659,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "o_proj",
+        "M": 1,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=1 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 9.503089315522978,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 925.8260874838272,
+      "pct_peak": null,
+      "pct_copy": 63.388913875788305,
+      "x_base": 1.0700978738385336
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "o_proj",
+        "M": 1,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=1 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 9.504650666461728,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 925.6739998920219,
+      "pct_peak": null,
+      "pct_copy": 63.378500832357304,
+      "x_base": 1.0699220863868422
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "o_proj",
+        "M": 1,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=1 N=4096 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "o_proj",
+        "M": 1,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=1 N=4096 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "o_proj",
+        "M": 1,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=1 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 27.69821155362013,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 317.64534626966133,
+      "pct_peak": null,
+      "pct_copy": 21.748354005075758,
+      "x_base": 0.3671441259574651
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "o_proj",
+        "M": 1,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=1 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 26.583414736802013,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 330.9660586162312,
+      "pct_peak": null,
+      "pct_copy": 22.660388672402647,
+      "x_base": 0.38254060932813716
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "o_proj",
+        "M": 4,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=4 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 10.169366026312355,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 870.0011364630028,
+      "pct_peak": null,
+      "pct_copy": 59.56672409282762,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "o_proj",
+        "M": 4,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=4 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 9.747642327130325,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 907.6410174976777,
+      "pct_peak": null,
+      "pct_copy": 62.14382924190197,
+      "x_base": 1.0432641745592428
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "o_proj",
+        "M": 4,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=4 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 9.747902552286785,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 907.6167875646721,
+      "pct_peak": null,
+      "pct_copy": 62.14217028115624,
+      "x_base": 1.0432363240979157
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "o_proj",
+        "M": 4,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=4 N=4096 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "o_proj",
+        "M": 4,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=4 N=4096 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "o_proj",
+        "M": 4,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=4 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 33.6154786551871,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 263.1930394551973,
+      "pct_peak": null,
+      "pct_copy": 18.020145615116824,
+      "x_base": 0.30252033982991205
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "o_proj",
+        "M": 4,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=4 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 26.51616325223349,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 333.6591314452243,
+      "pct_peak": null,
+      "pct_copy": 22.84477639265173,
+      "x_base": 0.3835157420618074
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "o_proj",
+        "M": 8,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=8 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 10.172357404135106,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 876.1878536018477,
+      "pct_peak": null,
+      "pct_copy": 59.99031258875554,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "o_proj",
+        "M": 8,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=8 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 9.952910547334003,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 895.5064910522498,
+      "pct_peak": null,
+      "pct_copy": 61.31300965043507,
+      "x_base": 1.0220485109112012
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "o_proj",
+        "M": 8,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=8 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 9.953170772490463,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 895.4830780794323,
+      "pct_peak": null,
+      "pct_copy": 61.311406624837105,
+      "x_base": 1.0220217895035473
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "o_proj",
+        "M": 8,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=8 N=4096 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "o_proj",
+        "M": 8,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=8 N=4096 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "o_proj",
+        "M": 8,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=8 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 34.481692120311706,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 258.48197846270403,
+      "pct_peak": null,
+      "pct_copy": 17.697591472871444,
+      "x_base": 0.2950074888622708
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "o_proj",
+        "M": 8,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=8 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 26.599154239747584,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 335.0819322924675,
+      "pct_peak": null,
+      "pct_copy": 22.942191880924927,
+      "x_base": 0.3824316108868745
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "o_proj",
+        "M": 16,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=16 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 10.478959335544246,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 863.0597476720033,
+      "pct_peak": null,
+      "pct_copy": 59.09146518383872,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "o_proj",
+        "M": 16,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=16 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 10.29567456826931,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 878.4240352616623,
+      "pct_peak": null,
+      "pct_copy": 60.143418154218544,
+      "x_base": 1.0178021135050062
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "o_proj",
+        "M": 16,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=16 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 10.296325373455762,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 878.3685122573559,
+      "pct_peak": null,
+      "pct_copy": 60.139616637944926,
+      "x_base": 1.0177377807581063
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "o_proj",
+        "M": 16,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=16 N=4096 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "o_proj",
+        "M": 16,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=16 N=4096 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "o_proj",
+        "M": 16,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=16 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 35.082276274518264,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 257.79307845451905,
+      "pct_peak": null,
+      "pct_copy": 17.65042427389291,
+      "x_base": 0.29869667673632555
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "o_proj",
+        "M": 16,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=16 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 26.85060152193395,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 336.82552670606225,
+      "pct_peak": null,
+      "pct_copy": 23.061571273676797,
+      "x_base": 0.39026907188593535
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "o_proj",
+        "M": 32,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=32 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 11.520390103502972,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 807.7948677423967,
+      "pct_peak": null,
+      "pct_copy": 55.30762201764061,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "o_proj",
+        "M": 32,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=32 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 12.161951239516096,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 765.1824790879754,
+      "pct_peak": null,
+      "pct_copy": 52.3900621530252,
+      "x_base": 0.9472485028612357
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "o_proj",
+        "M": 32,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=32 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 12.162341819546086,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 765.157906106878,
+      "pct_peak": null,
+      "pct_copy": 52.38837970466529,
+      "x_base": 0.9472180830330361
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "o_proj",
+        "M": 32,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=32 N=4096 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "o_proj",
+        "M": 32,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=32 N=4096 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "o_proj",
+        "M": 32,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=32 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 35.31460258049694,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 263.5202244960121,
+      "pct_peak": null,
+      "pct_copy": 18.042547127295013,
+      "x_base": 0.3262217117477996
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "o_proj",
+        "M": 32,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=32 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 30.611382267339444,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 304.0082253955934,
+      "pct_peak": null,
+      "pct_copy": 20.81465566552113,
+      "x_base": 0.3763433484607637
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "o_proj",
+        "M": 64,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=64 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 16.908617523627555,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 581.384018312752,
+      "pct_peak": null,
+      "pct_copy": 39.80585767003518,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "o_proj",
+        "M": 64,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=64 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 17.73645528932897,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 554.248289167137,
+      "pct_peak": null,
+      "pct_copy": 37.947944590006365,
+      "x_base": 0.9533256362561082
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "o_proj",
+        "M": 64,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=64 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 17.721885588110947,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 554.7039535451523,
+      "pct_peak": null,
+      "pct_copy": 37.97914274957948,
+      "x_base": 0.9541093942605641
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "o_proj",
+        "M": 64,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=64 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 36.3971372930015,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 270.08717528700276,
+      "pct_peak": null,
+      "pct_copy": 18.49216923639757,
+      "x_base": 0.4645589950525799
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "o_proj",
+        "M": 64,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=64 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 41.065235448077445,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 239.38496620650037,
+      "pct_peak": null,
+      "pct_copy": 16.39006851412298,
+      "x_base": 0.41175016626914696
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "o_proj",
+        "M": 64,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=64 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 38.736389904487424,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 253.77687554877681,
+      "pct_peak": null,
+      "pct_copy": 17.375445264831196,
+      "x_base": 0.4365047327672828
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "o_proj",
+        "M": 64,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=64 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 30.910829218422492,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 318.0244674297252,
+      "pct_peak": null,
+      "pct_copy": 21.77431144879944,
+      "x_base": 0.5470127444381278
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "o_proj",
+        "M": 128,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=128 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 23.849755767884297,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 456.14622245521934,
+      "pct_peak": null,
+      "pct_copy": 31.231150213711345,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "o_proj",
+        "M": 128,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=128 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 23.56552883861511,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 461.6478617773864,
+      "pct_peak": null,
+      "pct_copy": 31.60783320621191,
+      "x_base": 1.012061130951725
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "o_proj",
+        "M": 128,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=128 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 23.565138258585115,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 461.655513352935,
+      "pct_peak": null,
+      "pct_copy": 31.608357089768464,
+      "x_base": 1.0120779053437334
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "o_proj",
+        "M": 128,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=128 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 51.25593557590392,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 212.24812068622836,
+      "pct_peak": null,
+      "pct_copy": 14.532078998813343,
+      "x_base": 0.4653071980817842
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "o_proj",
+        "M": 128,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=128 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 47.1197395789914,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 230.87937448725742,
+      "pct_peak": null,
+      "pct_copy": 15.807712682674097,
+      "x_base": 0.5061521133388828
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "o_proj",
+        "M": 128,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=128 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 30.010276693638748,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 362.50835375689843,
+      "pct_peak": null,
+      "pct_copy": 24.820007910990345,
+      "x_base": 0.7947196225931402
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "o_proj",
+        "M": 128,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=128 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 30.566504331139043,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 355.9116830025359,
+      "pct_peak": null,
+      "pct_copy": 24.368350952984695,
+      "x_base": 0.7802578767107435
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "o_proj",
+        "M": 256,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=256 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 36.5507641458899,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 355.01659960395534,
+      "pct_peak": null,
+      "pct_copy": 24.307066911379785,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "o_proj",
+        "M": 256,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=256 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 34.24832685206964,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 378.8835599487351,
+      "pct_peak": null,
+      "pct_copy": 25.94117585929656,
+      "x_base": 1.0672277306790865
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "o_proj",
+        "M": 256,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=256 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 34.24793530285843,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 378.8878916422438,
+      "pct_peak": null,
+      "pct_copy": 25.94147243912993,
+      "x_base": 1.0672399320621022
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "o_proj",
+        "M": 256,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=256 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 55.92325257091987,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 232.0345724445147,
+      "pct_peak": null,
+      "pct_copy": 15.886806094289968,
+      "x_base": 0.6535879525164873
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "o_proj",
+        "M": 256,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=256 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 61.34595134393956,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 211.5237878902326,
+      "pct_peak": null,
+      "pct_copy": 14.482485808641343,
+      "x_base": 0.5958137961047497
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "o_proj",
+        "M": 256,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=256 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 47.50673170012187,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 273.1429322881985,
+      "pct_peak": null,
+      "pct_copy": 18.701389002391167,
+      "x_base": 0.7693807348527016
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "o_proj",
+        "M": 256,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=256 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 37.76012978902677,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 343.6462764429086,
+      "pct_peak": null,
+      "pct_copy": 23.528570339140924,
+      "x_base": 0.9679724182651428
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "o_proj",
+        "M": 384,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=384 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 47.96851941240512,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 314.2327548284074,
+      "pct_peak": null,
+      "pct_copy": 21.514702709343958,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "o_proj",
+        "M": 384,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=384 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 48.822244008382164,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 308.73795963602385,
+      "pct_peak": null,
+      "pct_copy": 21.13848831668009,
+      "x_base": 0.9825136141667214
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "o_proj",
+        "M": 384,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=384 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 48.829268633834715,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 308.69354429682045,
+      "pct_peak": null,
+      "pct_copy": 21.135447313461892,
+      "x_base": 0.9823722688151597
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "o_proj",
+        "M": 384,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=384 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 62.897040591976506,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 239.6500671276866,
+      "pct_peak": null,
+      "pct_copy": 16.40821928745789,
+      "x_base": 0.7626514532469791
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "o_proj",
+        "M": 384,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=384 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 78.34328674688572,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 192.40040373464657,
+      "pct_peak": null,
+      "pct_copy": 13.173157234258055,
+      "x_base": 0.6122862775387956
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "o_proj",
+        "M": 384,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=384 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 149.99518355702966,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 100.49176008554295,
+      "pct_peak": null,
+      "pct_copy": 6.880410491133561,
+      "x_base": 0.31980039808522925
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "o_proj",
+        "M": 384,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=384 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 142.5455605111471,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 105.74359486152686,
+      "pct_peak": null,
+      "pct_copy": 7.239990013470718,
+      "x_base": 0.33651359776058387
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "o_proj",
+        "M": 512,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=512 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 58.99668321376893,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 291.0406325349606,
+      "pct_peak": null,
+      "pct_copy": 19.92679817464729,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "o_proj",
+        "M": 512,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=512 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 62.28657078936817,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 275.6682826233044,
+      "pct_peak": null,
+      "pct_copy": 18.874293197965603,
+      "x_base": 0.9471814303804826
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "o_proj",
+        "M": 512,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=512 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 62.28201563765363,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 275.6884443158472,
+      "pct_peak": null,
+      "pct_copy": 18.875673616825548,
+      "x_base": 0.9472507048744503
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "o_proj",
+        "M": 512,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=512 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 71.326961362265,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 240.7284941355134,
+      "pct_peak": null,
+      "pct_copy": 16.482056391039887,
+      "x_base": 0.8271301915432597
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "o_proj",
+        "M": 512,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=512 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 81.2291401188548,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 211.38266359678505,
+      "pct_peak": null,
+      "pct_copy": 14.47282339384869,
+      "x_base": 0.7262994921212357
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "o_proj",
+        "M": 512,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=512 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 70.45216288993029,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 243.7175992286557,
+      "pct_peak": null,
+      "pct_copy": 16.68671267354952,
+      "x_base": 0.8374005962874607
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "o_proj",
+        "M": 512,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=512 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 60.34523684804032,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 284.53665768581044,
+      "pct_peak": null,
+      "pct_copy": 19.48148786514461,
+      "x_base": 0.9776526913355684
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "o_proj",
+        "M": 768,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=768 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 81.5157076207603,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 262.0934863179531,
+      "pct_peak": null,
+      "pct_copy": 17.944862060180437,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "o_proj",
+        "M": 768,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=768 N=4096 K=4096",
+      "skipped": "gemm_w4a16_tiled takes up to 512 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "o_proj",
+        "M": 768,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=768 N=4096 K=4096",
+      "skipped": "gemm_w4a16_tiled takes up to 512 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "o_proj",
+        "M": 768,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=768 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 97.17684644993727,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 219.85418111922885,
+      "pct_peak": null,
+      "pct_copy": 15.05284625331127,
+      "x_base": 0.838838783091761
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "o_proj",
+        "M": 768,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=768 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 112.47596508119165,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 189.94934592984112,
+      "pct_peak": null,
+      "pct_copy": 13.005339655779952,
+      "x_base": 0.7247389036574841
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "o_proj",
+        "M": 768,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=768 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 133.92480989781822,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 159.52784264768297,
+      "pct_peak": null,
+      "pct_copy": 10.922458132355155,
+      "x_base": 0.6086677120016452
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "o_proj",
+        "M": 768,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=768 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 125.2503433847815,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 170.57626687988719,
+      "pct_peak": null,
+      "pct_copy": 11.678915118808995,
+      "x_base": 0.6508222286491937
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "o_proj",
+        "M": 1024,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=1024 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 106.08169121470878,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 240.9373352491962,
+      "pct_peak": null,
+      "pct_copy": 16.496355201094957,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "o_proj",
+        "M": 1024,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=1024 N=4096 K=4096",
+      "skipped": "gemm_w4a16_tiled takes up to 512 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "o_proj",
+        "M": 1024,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=1024 N=4096 K=4096",
+      "skipped": "gemm_w4a16_tiled takes up to 512 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "o_proj",
+        "M": 1024,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=1024 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 120.4433169791369,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 212.20803811329208,
+      "pct_peak": null,
+      "pct_copy": 14.52933464887751,
+      "x_base": 0.8807602935170258
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "o_proj",
+        "M": 1024,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=1024 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 136.43928465804436,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 187.32903843682723,
+      "pct_peak": null,
+      "pct_copy": 12.8259339895882,
+      "x_base": 0.7775010802832899
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "o_proj",
+        "M": 1024,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=1024 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 136.70087829837954,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 186.97056169757602,
+      "pct_peak": null,
+      "pct_copy": 12.801390015878594,
+      "x_base": 0.7760132380653935
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "o_proj",
+        "M": 1024,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=1024 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 127.07265218098958,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 201.1372200180119,
+      "pct_peak": null,
+      "pct_copy": 13.77134441262972,
+      "x_base": 0.8348113413389423
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "o_proj",
+        "M": 2048,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=2048 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 197.68780809107835,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 214.1571420554925,
+      "pct_peak": null,
+      "pct_copy": 14.662784746684634,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "o_proj",
+        "M": 2048,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=2048 N=4096 K=4096",
+      "skipped": "gemm_w4a16_tiled takes up to 512 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "o_proj",
+        "M": 2048,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=2048 N=4096 K=4096",
+      "skipped": "gemm_w4a16_tiled takes up to 512 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "o_proj",
+        "M": 2048,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=2048 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 220.40533050289,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 192.08363020714185,
+      "pct_peak": null,
+      "pct_copy": 13.151468571425387,
+      "x_base": 0.8969284347162658
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "o_proj",
+        "M": 2048,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=2048 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 254.57769099289808,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 166.29994495936035,
+      "pct_peak": null,
+      "pct_copy": 11.386126434638161,
+      "x_base": 0.7765323321146519
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "o_proj",
+        "M": 2048,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=2048 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 244.46061762367805,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 173.1823162828309,
+      "pct_peak": null,
+      "pct_copy": 11.857344570508944,
+      "x_base": 0.8086693472868435
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "o_proj",
+        "M": 2048,
+        "N": 4096,
+        "K": 4096
+      },
+      "label": "o_proj M=2048 N=4096 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 235.07550867592414,
+      "timing": "graph",
+      "copies": 123,
+      "calls": 123,
+      "GBps": 180.0964134395,
+      "pct_peak": null,
+      "pct_copy": 12.330734891993686,
+      "x_base": 0.8409545052335138
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 1,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=1 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 44.9789630042182,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 1368.157464951534,
+      "pct_peak": null,
+      "pct_copy": 93.67419744028828,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 1,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=1 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 43.54711152889111,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 1413.143187675553,
+      "pct_peak": null,
+      "pct_copy": 96.75425334057391,
+      "x_base": 1.032880515493597
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 1,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=1 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 43.54400104946561,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 1413.2441327587933,
+      "pct_peak": null,
+      "pct_copy": 96.76116478892715,
+      "x_base": 1.0329542972664016
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 1,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=1 N=28672 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 1,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=1 N=28672 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 1,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=1 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 321.76355079368307,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 191.2531852915148,
+      "pct_peak": null,
+      "pct_copy": 13.094610159303583,
+      "x_base": 0.13978886947657726
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 1,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=1 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 155.23763056154604,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 396.41357432083663,
+      "pct_peak": null,
+      "pct_copy": 27.14141053219768,
+      "x_base": 0.2897426535145787
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 4,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=4 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 44.809482715747976,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 1377.719809702327,
+      "pct_peak": null,
+      "pct_copy": 94.32890641430949,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 4,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=4 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 43.6810365429631,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 1413.3115165268516,
+      "pct_peak": null,
+      "pct_copy": 96.76577838096976,
+      "x_base": 1.0258337773572515
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 4,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=4 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 43.67733443224871,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 1413.4313094532315,
+      "pct_peak": null,
+      "pct_copy": 96.77398029231777,
+      "x_base": 1.025920727494381
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 4,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=4 N=28672 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 4,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=4 N=28672 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 4,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=4 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 345.0714040685583,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 178.90474629921695,
+      "pct_peak": null,
+      "pct_copy": 12.249144529888744,
+      "x_base": 0.12985568258459715
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 4,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=4 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 155.93451040762443,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 395.9028173982805,
+      "pct_peak": null,
+      "pct_copy": 27.106440328815996,
+      "x_base": 0.28736090938825953
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 8,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=8 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 44.900591726656316,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 1380.7625604896862,
+      "pct_peak": null,
+      "pct_copy": 94.53723567853403,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 8,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=8 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 43.659556795049596,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 1420.0111167191153,
+      "pct_peak": null,
+      "pct_copy": 97.22448265095181,
+      "x_base": 1.0284252755343462
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 8,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=8 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 43.65748167037964,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 1420.078612598107,
+      "pct_peak": null,
+      "pct_copy": 97.22910391893963,
+      "x_base": 1.0284741585797903
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 8,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=8 N=28672 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 8,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=8 N=28672 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 8,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=8 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 345.9580739339193,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 179.20395756348765,
+      "pct_peak": null,
+      "pct_copy": 12.269630750052475,
+      "x_base": 0.1297862229838656
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 8,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=8 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 156.40355039525915,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 396.3916154289503,
+      "pct_peak": null,
+      "pct_copy": 27.139907063754293,
+      "x_base": 0.28708166543013036
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 16,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=16 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 45.546220408545594,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 1372.7010373020867,
+      "pct_peak": null,
+      "pct_copy": 93.98528406909601,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 16,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=16 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 43.630370387324575,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 1432.9776127264693,
+      "pct_peak": null,
+      "pct_copy": 98.11226504312305,
+      "x_base": 1.0439109272787106
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 16,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=16 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 43.63570389924226,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 1432.8024625056112,
+      "pct_peak": null,
+      "pct_copy": 98.10027296122409,
+      "x_base": 1.043783331964
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 16,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=16 N=28672 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 16,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=16 N=28672 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 16,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=16 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 346.5964529249403,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 180.3865661993366,
+      "pct_peak": null,
+      "pct_copy": 12.350600899824697,
+      "x_base": 0.1314099438242352
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 16,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=16 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 158.20399920145672,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 395.19445978344334,
+      "pct_peak": null,
+      "pct_copy": 27.057940917914536,
+      "x_base": 0.2878955060456285
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 32,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=32 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 47.79214770705612,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 1330.133150526199,
+      "pct_peak": null,
+      "pct_copy": 91.07077113282256,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 32,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=32 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 46.041925748189286,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 1380.6963754660078,
+      "pct_peak": null,
+      "pct_copy": 94.53270416141378,
+      "x_base": 1.038013656692795
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 32,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=32 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 46.040888185854314,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 1380.727490386064,
+      "pct_peak": null,
+      "pct_copy": 94.53483451938743,
+      "x_base": 1.038037049027648
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 32,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=32 N=28672 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 32,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=32 N=28672 K=4096",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 32,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=32 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 375.1768889250579,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 169.43986124022206,
+      "pct_peak": null,
+      "pct_copy": 11.601108368497531,
+      "x_base": 0.1273856389288485
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 32,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=32 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 192.30992705733686,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 330.5597426650094,
+      "pct_peak": null,
+      "pct_copy": 22.632569271775953,
+      "x_base": 0.24851628014401447
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 64,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=64 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 54.91392480002509,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 1195.8182235040317,
+      "pct_peak": null,
+      "pct_copy": 81.87457601978555,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 64,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=64 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 55.524592046384456,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 1182.6664470608387,
+      "pct_peak": null,
+      "pct_copy": 80.97410795613773,
+      "x_base": 0.9890018598272776
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 64,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=64 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 55.542815614629674,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 1182.2784148289315,
+      "pct_peak": null,
+      "pct_copy": 80.9475403944089,
+      "x_base": 0.9886773688433804
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 64,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=64 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 98.68903513307924,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 665.3937989306502,
+      "pct_peak": null,
+      "pct_copy": 45.55778972326202,
+      "x_base": 0.5564339009493333
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 64,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=64 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 197.15496345802592,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 333.0733898260718,
+      "pct_peak": null,
+      "pct_copy": 22.804672181340475,
+      "x_base": 0.27853178959765934
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 64,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=64 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 404.659112294515,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 162.27750717795982,
+      "pct_peak": null,
+      "pct_copy": 11.110720539791448,
+      "x_base": 0.1357041597028419
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 64,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=64 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 198.8435497990361,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 330.24491901480985,
+      "pct_peak": null,
+      "pct_copy": 22.61101411199125,
+      "x_base": 0.27616648795258675
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 128,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=128 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 96.53777987868698,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 723.6687656147724,
+      "pct_peak": null,
+      "pct_copy": 49.547725731971404,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 128,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=128 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 99.19852239114267,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 704.2582320383217,
+      "pct_peak": null,
+      "pct_copy": 48.21873678059643,
+      "x_base": 0.973177599339995
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 128,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=128 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 101.53703777878373,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 688.0383506184736,
+      "pct_peak": null,
+      "pct_copy": 47.10820351706251,
+      "x_base": 0.9507641939388806
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 128,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=128 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 107.90785153706868,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 647.4169859271186,
+      "pct_peak": null,
+      "pct_copy": 44.326963905489926,
+      "x_base": 0.8946316556541223
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 128,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=128 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 202.1884388393826,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 345.5260666783104,
+      "pct_peak": null,
+      "pct_copy": 23.657274706999342,
+      "x_base": 0.4774643913017008
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 128,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=128 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 406.2545211226852,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 171.96455022072848,
+      "pct_peak": null,
+      "pct_copy": 11.773967282835772,
+      "x_base": 0.23762881361148824
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 128,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=128 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 202.16607164453578,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 345.5642948972949,
+      "pct_peak": null,
+      "pct_copy": 23.65989209412376,
+      "x_base": 0.4775172168771586
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 256,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=256 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 178.3340683689824,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 438.7831484789364,
+      "pct_peak": null,
+      "pct_copy": 30.04234551725612,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 256,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=256 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 192.38785461143212,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 406.7303736924681,
+      "pct_peak": null,
+      "pct_copy": 27.847775059707885,
+      "x_base": 0.9269507616744607
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 256,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=256 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 194.12755966186523,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 403.08539465646805,
+      "pct_peak": null,
+      "pct_copy": 27.5982127873593,
+      "x_base": 0.9186437447604441
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 256,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=256 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 189.34310807122125,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 413.27083302428065,
+      "pct_peak": null,
+      "pct_copy": 28.295583367226115,
+      "x_base": 0.9418566653184027
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 256,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=256 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 242.82740663599083,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 322.2452732335121,
+      "pct_peak": null,
+      "pct_copy": 22.063299088270497,
+      "x_base": 0.7344066752576787
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 256,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=256 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 453.68385314941406,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 172.47689874082764,
+      "pct_peak": null,
+      "pct_copy": 11.809046458778218,
+      "x_base": 0.3930800427015654
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 256,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=256 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 263.1702246489348,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 297.33600791800944,
+      "pct_peak": null,
+      "pct_copy": 20.35782621907881,
+      "x_base": 0.6776377099912326
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 384,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=384 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 258.28029491283274,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 335.4440648646454,
+      "pct_peak": null,
+      "pct_copy": 22.966986160044655,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 384,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=384 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 288.37718787016695,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 300.43497074049554,
+      "pct_peak": null,
+      "pct_copy": 20.57000417573233,
+      "x_base": 0.895633586069629
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 384,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=384 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 288.70978178801363,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 300.08886939485393,
+      "pct_peak": null,
+      "pct_copy": 20.54630751316496,
+      "x_base": 0.8946018154053268
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 384,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=384 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 270.7810401916504,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 319.958117963798,
+      "pct_peak": null,
+      "pct_copy": 21.906703491783812,
+      "x_base": 0.9538344883010642
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 384,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=384 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 407.3916894418222,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 212.66656695600676,
+      "pct_peak": null,
+      "pct_copy": 14.560728930928256,
+      "x_base": 0.6339851833175811
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 384,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=384 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 433.6724281311035,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 199.77888004862575,
+      "pct_peak": null,
+      "pct_copy": 13.678342393678765,
+      "x_base": 0.5955654041136137
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 384,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=384 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 260.0389674857811,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 333.1754191984222,
+      "pct_peak": null,
+      "pct_copy": 22.811657868160232,
+      "x_base": 0.9932368883404196
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 512,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=512 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 341.8734691761158,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 277.960147738305,
+      "pct_peak": null,
+      "pct_copy": 19.031211265358298,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 512,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=512 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 382.72223649201567,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 248.29286343800527,
+      "pct_peak": null,
+      "pct_copy": 16.999969161831938,
+      "x_base": 0.8932678495759364
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 512,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=512 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 382.955409862377,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 248.14168321620005,
+      "pct_peak": null,
+      "pct_copy": 16.989618243674318,
+      "x_base": 0.8927239578596765
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 512,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=512 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 362.84192403157556,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 261.8969686417231,
+      "pct_peak": null,
+      "pct_copy": 17.93140700396414,
+      "x_base": 0.942210495902797
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 512,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=512 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 444.9561436971029,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 213.5653172702079,
+      "pct_peak": null,
+      "pct_copy": 14.622264036746637,
+      "x_base": 0.7683307085851611
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 512,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=512 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 542.84252943816,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 175.05481764362275,
+      "pct_peak": null,
+      "pct_copy": 11.985549888004497,
+      "x_base": 0.6297838703425717
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 512,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=512 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 363.54460539641207,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 261.3907580787275,
+      "pct_peak": null,
+      "pct_copy": 17.896748078044315,
+      "x_base": 0.940389333527131
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 768,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=768 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 513.5555443940339,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 217.70656985491766,
+      "pct_peak": null,
+      "pct_copy": 14.905804873388526,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 768,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=768 N=28672 K=4096",
+      "skipped": "gemm_w4a16_tiled takes up to 512 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 768,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=768 N=28672 K=4096",
+      "skipped": "gemm_w4a16_tiled takes up to 512 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 768,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=768 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 526.2481371561686,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 212.4556993288151,
+      "pct_peak": null,
+      "pct_copy": 14.546291370742875,
+      "x_base": 0.9758809735066709
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 768,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=768 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 634.8927109329788,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 176.09970011421728,
+      "pct_peak": null,
+      "pct_copy": 12.057090284018662,
+      "x_base": 0.8088855574343589
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 768,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=768 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 657.9038478710033,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 169.94035885608886,
+      "pct_peak": null,
+      "pct_copy": 11.635376143726724,
+      "x_base": 0.7805936172222051
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 768,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=768 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 502.80680479826754,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 222.36058647785674,
+      "pct_peak": null,
+      "pct_copy": 15.224453335422846,
+      "x_base": 1.021377474396113
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 1024,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=1024 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 682.6875827930592,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 188.34622928681057,
+      "pct_peak": null,
+      "pct_copy": 12.895578412073712,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 1024,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=1024 N=28672 K=4096",
+      "skipped": "gemm_w4a16_tiled takes up to 512 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 1024,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=1024 N=28672 K=4096",
+      "skipped": "gemm_w4a16_tiled takes up to 512 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 1024,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=1024 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 699.6961522985387,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 183.76781346817842,
+      "pct_peak": null,
+      "pct_copy": 12.582106141267897,
+      "x_base": 0.9756914920146331
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 1024,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=1024 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 825.6702423095703,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 155.73000625568218,
+      "pct_peak": null,
+      "pct_copy": 10.66243011281517,
+      "x_base": 0.8268283726484328
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 1024,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=1024 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 793.0134667290581,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 162.1430623749185,
+      "pct_peak": null,
+      "pct_copy": 11.101515452403818,
+      "x_base": 0.8608776665659159
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 1024,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=1024 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 639.8521352697302,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 200.95522842288602,
+      "pct_peak": null,
+      "pct_copy": 13.758883919557091,
+      "x_base": 1.066945853834295
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 2048,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=2048 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 1362.2946562590423,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 143.64770139918184,
+      "pct_peak": null,
+      "pct_copy": 9.835185998263151,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 2048,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=2048 N=28672 K=4096",
+      "skipped": "gemm_w4a16_tiled takes up to 512 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 2048,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=2048 N=28672 K=4096",
+      "skipped": "gemm_w4a16_tiled takes up to 512 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 2048,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=2048 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 1405.7689242892793,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 139.2053079413006,
+      "pct_peak": null,
+      "pct_copy": 9.531026826134704,
+      "x_base": 0.9690743853566002
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 2048,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=2048 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 1619.3561553955078,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 120.84463034767359,
+      "pct_peak": null,
+      "pct_copy": 8.273918794272436,
+      "x_base": 0.8412569722355603
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 2048,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=2048 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 1419.2947105125145,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 137.8786904161259,
+      "pct_peak": null,
+      "pct_copy": 9.440196760762541,
+      "x_base": 0.959839169531683
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "gate_up_proj",
+        "M": 2048,
+        "N": 28672,
+        "K": 4096
+      },
+      "label": "gate_up_proj M=2048 N=28672 K=4096",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 1258.5927468759041,
+      "timing": "graph",
+      "copies": 18,
+      "calls": 108,
+      "GBps": 155.4835720178315,
+      "pct_peak": null,
+      "pct_copy": 10.645557398932569,
+      "x_base": 1.082395127129525
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "down_proj",
+        "M": 1,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=1 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 24.387809208461213,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 1261.8291268788257,
+      "pct_peak": null,
+      "pct_copy": 86.39417157391374,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "down_proj",
+        "M": 1,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=1 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 24.175389607747398,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 1272.9163210729896,
+      "pct_peak": null,
+      "pct_copy": 87.15328303923013,
+      "x_base": 1.0087866050624368
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "down_proj",
+        "M": 1,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=1 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 24.19398058028448,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 1271.938195448372,
+      "pct_peak": null,
+      "pct_copy": 87.0863133115277,
+      "x_base": 1.0080114401817235
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "down_proj",
+        "M": 1,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=1 N=4096 K=14336",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "down_proj",
+        "M": 1,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=1 N=4096 K=14336",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "down_proj",
+        "M": 1,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=1 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 131.77508399600075,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 233.52857814102356,
+      "pct_peak": null,
+      "pct_copy": 15.989096794137623,
+      "x_base": 0.18507147534204085
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "down_proj",
+        "M": 1,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=1 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 80.63207807995025,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 381.65019100074505,
+      "pct_peak": null,
+      "pct_copy": 26.130599920524475,
+      "x_base": 0.30245790247746845
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "down_proj",
+        "M": 4,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=4 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 24.432458196367534,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 1264.0496405143394,
+      "pct_peak": null,
+      "pct_copy": 86.54620439034055,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "down_proj",
+        "M": 4,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=4 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 24.396343458266486,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 1265.920856247631,
+      "pct_peak": null,
+      "pct_copy": 86.67432168425155,
+      "x_base": 1.0014803340575538
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "down_proj",
+        "M": 4,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=4 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 24.387657074701217,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 1266.3717513084794,
+      "pct_peak": null,
+      "pct_copy": 86.70519330103306,
+      "x_base": 1.0018370408247537
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "down_proj",
+        "M": 4,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=4 N=4096 K=14336",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "down_proj",
+        "M": 4,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=4 N=4096 K=14336",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "down_proj",
+        "M": 4,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=4 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 120.04312333606538,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 257.27287945965463,
+      "pct_peak": null,
+      "pct_copy": 17.614807596279785,
+      "x_base": 0.20353067728809354
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "down_proj",
+        "M": 4,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=4 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 83.28381038847424,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 370.82645301582,
+      "pct_peak": null,
+      "pct_copy": 25.389526619376547,
+      "x_base": 0.29336383725003984
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "down_proj",
+        "M": 8,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=8 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 24.511542774382093,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 1265.9870611013494,
+      "pct_peak": null,
+      "pct_copy": 86.67885455908328,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "down_proj",
+        "M": 8,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=8 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 24.596876189822243,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 1261.594999321101,
+      "pct_peak": null,
+      "pct_copy": 86.37814146653915,
+      "x_base": 0.996530721430575
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "down_proj",
+        "M": 8,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=8 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 24.595504715329128,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 1261.665347353485,
+      "pct_peak": null,
+      "pct_copy": 86.38295801408128,
+      "x_base": 0.9965862891646738
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "down_proj",
+        "M": 8,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=8 N=4096 K=14336",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "down_proj",
+        "M": 8,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=8 N=4096 K=14336",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "down_proj",
+        "M": 8,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=8 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 171.93707057407926,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 180.48054381983982,
+      "pct_peak": null,
+      "pct_copy": 12.357035304053378,
+      "x_base": 0.14256112828106648
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "down_proj",
+        "M": 8,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=8 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 97.70560037522088,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 317.5999725791547,
+      "pct_peak": null,
+      "pct_copy": 21.74524738602642,
+      "x_base": 0.25087142067854756
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "down_proj",
+        "M": 16,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=16 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 24.856685456775484,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 1260.2729376157047,
+      "pct_peak": null,
+      "pct_copy": 86.28762332634544,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "down_proj",
+        "M": 16,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=16 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 25.044571785699752,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 1250.818271841526,
+      "pct_peak": null,
+      "pct_copy": 85.64028685291274,
+      "x_base": 0.9924979220833974
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "down_proj",
+        "M": 16,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=16 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 25.046095393952868,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 1250.7421818557557,
+      "pct_peak": null,
+      "pct_copy": 85.63507716869665,
+      "x_base": 0.9924375462842357
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "down_proj",
+        "M": 16,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=16 N=4096 K=14336",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "down_proj",
+        "M": 16,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=16 N=4096 K=14336",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "down_proj",
+        "M": 16,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=16 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 173.3735584077381,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 180.68619164133065,
+      "pct_peak": null,
+      "pct_copy": 12.371115477664226,
+      "x_base": 0.1433706828484064
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "down_proj",
+        "M": 16,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=16 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 98.40823128109886,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 318.32914373308915,
+      "pct_peak": null,
+      "pct_copy": 21.79517184603281,
+      "x_base": 0.2525874627882848
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "down_proj",
+        "M": 32,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=32 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 26.092495237077983,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 1223.188189171216,
+      "pct_peak": null,
+      "pct_copy": 83.74852666766111,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "down_proj",
+        "M": 32,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=32 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 27.099734260922386,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 1177.7249065509357,
+      "pct_peak": null,
+      "pct_copy": 80.63577347838796,
+      "x_base": 0.9628321438820588
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "down_proj",
+        "M": 32,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=32 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 27.085714113144647,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 1178.334522275387,
+      "pct_peak": null,
+      "pct_copy": 80.67751228784361,
+      "x_base": 0.9633305264938665
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "down_proj",
+        "M": 32,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=32 N=4096 K=14336",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "down_proj",
+        "M": 32,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=32 N=4096 K=14336",
+      "skipped": "gemm_w4a16_large is timed from 64 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "down_proj",
+        "M": 32,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=32 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 144.7384380158924,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 220.50833515624643,
+      "pct_peak": null,
+      "pct_copy": 15.097634485652724,
+      "x_base": 0.18027343389053987
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "down_proj",
+        "M": 32,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=32 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 87.91116532825288,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 363.0486739747816,
+      "pct_peak": null,
+      "pct_copy": 24.85700223661993,
+      "x_base": 0.2968052481121233
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "down_proj",
+        "M": 64,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=64 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 34.547048523312526,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 957.9886391066625,
+      "pct_peak": null,
+      "pct_copy": 65.59100046894785,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "down_proj",
+        "M": 64,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=64 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 37.10521856943767,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 891.9413838801588,
+      "pct_peak": null,
+      "pct_copy": 61.06891599770186,
+      "x_base": 0.9310563272565595
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "down_proj",
+        "M": 64,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=64 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 37.100038074311755,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 892.0659308680229,
+      "pct_peak": null,
+      "pct_copy": 61.07744340732439,
+      "x_base": 0.9311863360925516
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "down_proj",
+        "M": 64,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=64 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 65.46575228373209,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 505.54188786468916,
+      "pct_peak": null,
+      "pct_copy": 34.613143465800206,
+      "x_base": 0.5277117778099266
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "down_proj",
+        "M": 64,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=64 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.0078125,
+      "us": 107.39931833176385,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 308.15540092875807,
+      "pct_peak": null,
+      "pct_copy": 21.098602031100448,
+      "x_base": 0.32166916010206253
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "down_proj",
+        "M": 64,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=64 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 191.64129892985028,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 172.69596994390326,
+      "pct_peak": null,
+      "pct_copy": 11.824045696553172,
+      "x_base": 0.18026932981683855
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "down_proj",
+        "M": 64,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=64 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 116.4719263712565,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 284.1515636524023,
+      "pct_peak": null,
+      "pct_copy": 19.455121474255655,
+      "x_base": 0.29661266538335723
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "down_proj",
+        "M": 128,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=128 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 59.73866780598958,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 593.5012832081464,
+      "pct_peak": null,
+      "pct_copy": 40.635495407886985,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "down_proj",
+        "M": 128,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=128 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 55.68060874938965,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 636.7562567352256,
+      "pct_peak": null,
+      "pct_copy": 43.597051394129835,
+      "x_base": 1.0728810109613685
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "down_proj",
+        "M": 128,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=128 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 55.663542520432244,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 636.9514837649015,
+      "pct_peak": null,
+      "pct_copy": 43.61041808311997,
+      "x_base": 1.0732099521704264
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "down_proj",
+        "M": 128,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=128 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 79.0723028637114,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 448.38678925426024,
+      "pct_peak": null,
+      "pct_copy": 30.699881923100424,
+      "x_base": 0.7554942203840304
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "down_proj",
+        "M": 128,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=128 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 115.55534998575845,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 306.82245352006316,
+      "pct_peak": null,
+      "pct_copy": 21.007338575001096,
+      "x_base": 0.5169701603028508
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "down_proj",
+        "M": 128,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=128 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 147.1855254400344,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 240.88629567344847,
+      "pct_peak": null,
+      "pct_copy": 16.492860653560527,
+      "x_base": 0.4058732516488383
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "down_proj",
+        "M": 128,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=128 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 102.23253340948196,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 346.8071739745382,
+      "pct_peak": null,
+      "pct_copy": 23.744988804888862,
+      "x_base": 0.5843410684807394
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "down_proj",
+        "M": 256,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=256 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 97.90019080752418,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 410.35229521649137,
+      "pct_peak": null,
+      "pct_copy": 28.095758643941448,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "down_proj",
+        "M": 256,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=256 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 99.5920771644229,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 403.3811638818909,
+      "pct_peak": null,
+      "pct_copy": 27.618463340039654,
+      "x_base": 0.98301183783821
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "down_proj",
+        "M": 256,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=256 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 99.71733547392347,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 402.87446319206526,
+      "pct_peak": null,
+      "pct_copy": 27.58377085640544,
+      "x_base": 0.981777043502386
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "down_proj",
+        "M": 256,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=256 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 116.96030298868814,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 343.4803687528528,
+      "pct_peak": null,
+      "pct_copy": 23.517211069383407,
+      "x_base": 0.8370377667112631
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "down_proj",
+        "M": 256,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=256 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 141.73927307128906,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 283.4328632389299,
+      "pct_peak": null,
+      "pct_copy": 19.40591391872446,
+      "x_base": 0.6907061725812886
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "down_proj",
+        "M": 256,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=256 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 184.94049253917876,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 217.2242944118332,
+      "pct_peak": null,
+      "pct_copy": 14.872784723125564,
+      "x_base": 0.5293604957107189
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "down_proj",
+        "M": 256,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=256 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 111.26156307402113,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 361.07319446225074,
+      "pct_peak": null,
+      "pct_copy": 24.721746271837684,
+      "x_base": 0.8799102592365364
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "down_proj",
+        "M": 384,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=384 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 140.13576961698988,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 320.34761804710087,
+      "pct_peak": null,
+      "pct_copy": 21.933371553495274,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "down_proj",
+        "M": 384,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=384 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 144.1979453677223,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 311.32315987942496,
+      "pct_peak": null,
+      "pct_copy": 21.315490280435494,
+      "x_base": 0.9718291703784449
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "down_proj",
+        "M": 384,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=384 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 145.28685978480746,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 308.9898155035652,
+      "pct_peak": null,
+      "pct_copy": 21.155732235502985,
+      "x_base": 0.9645453816301959
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "down_proj",
+        "M": 384,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=384 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 150.01950491042365,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 299.24215539042757,
+      "pct_peak": null,
+      "pct_copy": 20.488335198677824,
+      "x_base": 0.9341169983240823
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "down_proj",
+        "M": 384,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=384 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 213.16510155087425,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 210.59807479455537,
+      "pct_peak": null,
+      "pct_copy": 14.419104631021849,
+      "x_base": 0.6574048406490445
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "down_proj",
+        "M": 384,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=384 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 259.36258406866165,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 173.0864926458151,
+      "pct_peak": null,
+      "pct_copy": 11.850783774311715,
+      "x_base": 0.5403083491020872
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "down_proj",
+        "M": 384,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=384 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 178.19504510788693,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 251.92709467774688,
+      "pct_peak": null,
+      "pct_copy": 17.24879556041266,
+      "x_base": 0.786417880093948
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "down_proj",
+        "M": 512,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=512 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 180.47680627732052,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 274.88713382797874,
+      "pct_peak": null,
+      "pct_copy": 18.820809963500217,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "down_proj",
+        "M": 512,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=512 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 192.02392214820497,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 258.3571434485657,
+      "pct_peak": null,
+      "pct_copy": 17.689044342836034,
+      "x_base": 0.9398662638399171
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "down_proj",
+        "M": 512,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=512 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 192.96259198869978,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 257.100360690145,
+      "pct_peak": null,
+      "pct_copy": 17.602995683037932,
+      "x_base": 0.9352942682687925
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "down_proj",
+        "M": 512,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=512 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 185.4253678094773,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 267.5510507870452,
+      "pct_peak": null,
+      "pct_copy": 18.318527361666,
+      "x_base": 0.9733123811988801
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "down_proj",
+        "M": 512,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=512 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 221.8712397984096,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 223.6015449549745,
+      "pct_peak": null,
+      "pct_copy": 15.309418547672626,
+      "x_base": 0.8134303771921961
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "down_proj",
+        "M": 512,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=512 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 260.8877726963588,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 190.16127696310554,
+      "pct_peak": null,
+      "pct_copy": 13.019850024624402,
+      "x_base": 0.6917794744155115
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "down_proj",
+        "M": 512,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=512 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 183.51603916713168,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 270.3346924070136,
+      "pct_peak": null,
+      "pct_copy": 18.509116092416495,
+      "x_base": 0.983438870500887
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "down_proj",
+        "M": 768,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=768 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 260.7731864565894,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 226.43407783733022,
+      "pct_peak": null,
+      "pct_copy": 15.503354736506926,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "down_proj",
+        "M": 768,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=768 N=4096 K=14336",
+      "skipped": "gemm_w4a16_tiled takes up to 512 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "down_proj",
+        "M": 768,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=768 N=4096 K=14336",
+      "skipped": "gemm_w4a16_tiled takes up to 512 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "down_proj",
+        "M": 768,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=768 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 266.6767211187454,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 221.4214114838589,
+      "pct_peak": null,
+      "pct_copy": 15.160150456498123,
+      "x_base": 0.9778625796905339
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "down_proj",
+        "M": 768,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=768 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 322.1622830345517,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 183.28630975609005,
+      "pct_peak": null,
+      "pct_copy": 12.54913882942708,
+      "x_base": 0.8094466676864891
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "down_proj",
+        "M": 768,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=768 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 357.8683399018787,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 164.99904969573424,
+      "pct_peak": null,
+      "pct_copy": 11.297057505881218,
+      "x_base": 0.7286847071414279
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "down_proj",
+        "M": 768,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=768 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 280.8923358008975,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 210.21554693416215,
+      "pct_peak": null,
+      "pct_copy": 14.392913939351608,
+      "x_base": 0.9283741605589091
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "down_proj",
+        "M": 1024,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=1024 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 335.7410975864955,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 203.9819387388417,
+      "pct_peak": null,
+      "pct_copy": 13.966114934257167,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "down_proj",
+        "M": 1024,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=1024 N=4096 K=14336",
+      "skipped": "gemm_w4a16_tiled takes up to 512 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "down_proj",
+        "M": 1024,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=1024 N=4096 K=14336",
+      "skipped": "gemm_w4a16_tiled takes up to 512 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "down_proj",
+        "M": 1024,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=1024 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 349.236570085798,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 196.099509232882,
+      "pct_peak": null,
+      "pct_copy": 13.42642540526236,
+      "x_base": 0.9613572184150503
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "down_proj",
+        "M": 1024,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=1024 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 414.4670577276321,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 165.2365820711501,
+      "pct_peak": null,
+      "pct_copy": 11.313320732303007,
+      "x_base": 0.8100549641441673
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "down_proj",
+        "M": 1024,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=1024 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 477.3459843226841,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 143.4706109388873,
+      "pct_peak": null,
+      "pct_copy": 9.82306107319613,
+      "x_base": 0.703349579996751
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "down_proj",
+        "M": 1024,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=1024 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 409.3831561860584,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 167.28856320819062,
+      "pct_peak": null,
+      "pct_copy": 11.453814565139483,
+      "x_base": 0.8201145858426728
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "vllm_awq_marlin",
+      "shape": {
+        "layer": "down_proj",
+        "M": 2048,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=2048 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 669.8189508347284,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 158.60085156983294,
+      "pct_peak": null,
+      "pct_copy": 10.858989454606878,
+      "x_base": 1.0
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled",
+      "shape": {
+        "layer": "down_proj",
+        "M": 2048,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=2048 N=4096 K=14336",
+      "skipped": "gemm_w4a16_tiled takes up to 512 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_tiled_512",
+      "shape": {
+        "layer": "down_proj",
+        "M": 2048,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=2048 N=4096 K=14336",
+      "skipped": "gemm_w4a16_tiled takes up to 512 rows",
+      "by_design": true
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_128x256",
+      "shape": {
+        "layer": "down_proj",
+        "M": 2048,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=2048 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 707.7944074358259,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 150.0914034978893,
+      "pct_peak": null,
+      "pct_copy": 10.276369588678383,
+      "x_base": 0.9463467693412927
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cuda_large_256x128",
+      "shape": {
+        "layer": "down_proj",
+        "M": 2048,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=2048 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 826.0354904901413,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 128.60689065183442,
+      "pct_peak": null,
+      "pct_copy": 8.805380649316023,
+      "x_base": 0.8108839856714639
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "dequant_cublas",
+      "shape": {
+        "layer": "down_proj",
+        "M": 2048,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=2048 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 717.6426478794642,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 148.03169281244155,
+      "pct_peak": null,
+      "pct_copy": 10.135346533685706,
+      "x_base": 0.9333600125549278
+    },
+    {
+      "kernel": "w4a16_linear",
+      "impl": "cublas_bf16",
+      "shape": {
+        "layer": "down_proj",
+        "M": 2048,
+        "N": 4096,
+        "K": 14336
+      },
+      "label": "down_proj M=2048 N=4096 K=14336",
+      "ok": true,
+      "max_abs_err": 0.015625,
+      "us": 656.6444033668155,
+      "timing": "graph",
+      "copies": 35,
+      "calls": 105,
+      "GBps": 161.78293069324388,
+      "pct_peak": null,
+      "pct_copy": 11.076858169073581,
+      "x_base": 1.0200634428624733
+    }
+  ]
+}

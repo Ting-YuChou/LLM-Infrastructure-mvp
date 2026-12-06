@@ -1,0 +1,175 @@
+{
+  "label": "nano_awq_full_b32",
+  "window_ms": 468.159256,
+  "gpu_busy_frac": 0.9770935213550493,
+  "per_step_source": "median of 63 NVTX step ranges",
+  "steps": 63,
+  "batch": 1,
+  "per_step": {
+    "wall_ms": 7.54227,
+    "gpu_busy_ms": 7.370874,
+    "gpu_idle_ms": 0.171396,
+    "kernels": 330,
+    "launch_calls": 2,
+    "launch_api_ms": 0.19028
+  },
+  "kernel_time_by_category": {
+    "gemm": {
+      "ms": 241.504639,
+      "frac": 0.5283016706384855
+    },
+    "attention": {
+      "ms": 200.410827,
+      "frac": 0.43840720889067686
+    },
+    "norm": {
+      "ms": 7.407541,
+      "frac": 0.016204311030327986
+    },
+    "rope": {
+      "ms": 4.095099,
+      "frac": 0.008958203254762289
+    },
+    "activation": {
+      "ms": 2.476623,
+      "frac": 0.005417718160029622
+    },
+    "elementwise/copy": {
+      "ms": 0.774852,
+      "frac": 0.0016950217096971451
+    },
+    "sampling": {
+      "ms": 0.464387,
+      "frac": 0.001015866316020515
+    }
+  },
+  "top_kernels": [
+    {
+      "name": "_paged_decode_split_kernel",
+      "category": "attention",
+      "count": 1984,
+      "total_ms": 197.849114,
+      "avg_us": 99.72233568548387,
+      "frac": 0.43280335273619397
+    },
+    {
+      "name": "gemm_w4a16_tiled_kernel",
+      "category": "gemm",
+      "count": 7936,
+      "total_ms": 196.247244,
+      "avg_us": 24.728735383064514,
+      "frac": 0.4292991939728268
+    },
+    {
+      "name": "Kernel2",
+      "category": "gemm",
+      "count": 62,
+      "total_ms": 45.257395,
+      "avg_us": 729.9579838709677,
+      "frac": 0.09900247666565877
+    },
+    {
+      "name": "_fused_add_rms_norm_kernel",
+      "category": "norm",
+      "count": 3968,
+      "total_ms": 7.301556,
+      "avg_us": 1.840109879032258,
+      "frac": 0.015972464334568986
+    },
+    {
+      "name": "_rope_cache_write_kernel",
+      "category": "rope",
+      "count": 1984,
+      "total_ms": 4.095099,
+      "avg_us": 2.0640619959677418,
+      "frac": 0.008958203254762289
+    },
+    {
+      "name": "_paged_decode_reduce_kernel",
+      "category": "attention",
+      "count": 1984,
+      "total_ms": 2.561713,
+      "avg_us": 1.291185987903226,
+      "frac": 0.005603856154482924
+    },
+    {
+      "name": "_silu_and_mul_kernel",
+      "category": "activation",
+      "count": 1984,
+      "total_ms": 2.476623,
+      "avg_us": 1.2482978830645162,
+      "frac": 0.005417718160029622
+    },
+    {
+      "name": "sample_stats_kernel",
+      "category": "sampling",
+      "count": 62,
+      "total_ms": 0.464387,
+      "avg_us": 7.490112903225807,
+      "frac": 0.001015866316020515
+    },
+    {
+      "name": "vectorized_gather_kernel",
+      "category": "elementwise/copy",
+      "count": 310,
+      "total_ms": 0.427298,
+      "avg_us": 1.3783806451612903,
+      "frac": 0.0009347325508744517
+    },
+    {
+      "name": "vectorized_elementwise_kernel",
+      "category": "elementwise/copy",
+      "count": 186,
+      "total_ms": 0.2112,
+      "avg_us": 1.135483870967742,
+      "frac": 0.0004620089837646893
+    },
+    {
+      "name": "index_elementwise_kernel",
+      "category": "elementwise/copy",
+      "count": 62,
+      "total_ms": 0.136354,
+      "avg_us": 2.1992580645161293,
+      "frac": 0.000298280175058004
+    },
+    {
+      "name": "_rms_norm_kernel",
+      "category": "norm",
+      "count": 62,
+      "total_ms": 0.105985,
+      "avg_us": 1.7094354838709678,
+      "frac": 0.00023184669575899904
+    }
+  ],
+  "cuda_api": {
+    "cudaEventSynchronize": {
+      "calls": 63,
+      "total_ms": 439.200468
+    },
+    "cudaGraphLaunch": {
+      "calls": 61,
+      "total_ms": 11.405511
+    },
+    "cudaMemcpyAsync": {
+      "calls": 246,
+      "total_ms": 0.7339
+    },
+    "cudaLaunchKernel": {
+      "calls": 62,
+      "total_ms": 0.3032
+    },
+    "cudaEventRecordWithFlags": {
+      "calls": 62,
+      "total_ms": 0.05935
+    },
+    "cudaStreamIsCapturing": {
+      "calls": 123,
+      "total_ms": 0.0397
+    }
+  },
+  "timeline_slice_ns": [
+    233471195,
+    256098005
+  ],
+  "nvtx_phases": {}
+}

@@ -1,0 +1,96 @@
+{
+ "label": "sglang_q7_w4_c1",
+ "requests": 2,
+ "output_tokens": 32768,
+ "output_len_min": 16384,
+ "output_len_max": 16384,
+ "tokens_per_chunk": 1.0,
+ "positions": "exact",
+ "window": 1024,
+ "buckets": [
+  {
+   "from": 0,
+   "to": 2048,
+   "tokens": 4094,
+   "ms_per_token": 6.251,
+   "chunk_ms_p50": 6.25,
+   "chunk_ms_p90": 6.309,
+   "chunk_ms_p99": 6.404
+  },
+  {
+   "from": 2048,
+   "to": 4096,
+   "tokens": 4096,
+   "ms_per_token": 6.304,
+   "chunk_ms_p50": 6.301,
+   "chunk_ms_p90": 6.372,
+   "chunk_ms_p99": 6.472
+  },
+  {
+   "from": 4096,
+   "to": 8192,
+   "tokens": 8192,
+   "ms_per_token": 6.395,
+   "chunk_ms_p50": 6.394,
+   "chunk_ms_p90": 6.468,
+   "chunk_ms_p99": 6.571
+  },
+  {
+   "from": 8192,
+   "to": 16384,
+   "tokens": 16384,
+   "ms_per_token": 6.541,
+   "chunk_ms_p50": 6.539,
+   "chunk_ms_p90": 6.636,
+   "chunk_ms_p99": 6.732
+  }
+ ],
+ "per_request": [
+  {
+   "output_len": 16384,
+   "chunks": 16383,
+   "per_chunk": 1.0,
+   "ms_per_token_by_window": [
+    6.239,
+    6.264,
+    6.29,
+    6.319,
+    6.348,
+    6.382,
+    6.418,
+    6.436,
+    6.455,
+    6.486,
+    6.509,
+    6.525,
+    6.55,
+    6.578,
+    6.596,
+    6.633
+   ]
+  },
+  {
+   "output_len": 16384,
+   "chunks": 16383,
+   "per_chunk": 1.0,
+   "ms_per_token_by_window": [
+    6.238,
+    6.263,
+    6.29,
+    6.318,
+    6.347,
+    6.38,
+    6.417,
+    6.436,
+    6.454,
+    6.485,
+    6.508,
+    6.524,
+    6.549,
+    6.577,
+    6.596,
+    6.631
+   ]
+  }
+ ]
+}

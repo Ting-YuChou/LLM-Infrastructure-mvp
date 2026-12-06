@@ -164,6 +164,19 @@ class SpecPolicy:
     cycles. Without ``times`` (no graphs: the CPU, enforce_eager) every step
     runs the longest length.
 
+    With many sequences and long contexts that time does grow with Q:
+    Qwen3.5 with its DFlash drafter, 16 sequences at about 8k tokens, took
+    3.9 ms over its table time at Q = 6 and 12.9 ms at Q = 16. One time for
+    every cycle length then makes long cycles look cheaper than they are,
+    more so the more often they run, as their steps raise the time charged
+    to every length.
+    ``cost_per_length`` times each cycle length apart as well: after ``n``
+    of its steps at a size, its own time is ``n / (n + LENGTH_PRIOR_STEPS)``
+    of its estimate, the rest that of all the size's cycles. A length that
+    rarely runs leans on the shared time (which a size learns fast, from
+    every cycle), one that runs often on its own. Its first steps are
+    averaged evenly, then at ``rate`` as the shared time is.
+
     A step with prompt rows next to its decode rows (``mixed``) is not one
     graph, and a cycle there costs more over a plain step than it does
     alone (it waits for the cycle in flight where a plain step overlaps the
@@ -179,6 +192,13 @@ class SpecPolicy:
     the same time would have brought elsewhere. One mixed step in
     ``MIXED_PROBE_EVERY`` runs the other kind (in ``MIXED_PROBE_FIRST``
     while that kind has few samples).
+
+    That charge counts the decode rows alone. Every prompt waiting (in the
+    step or behind it) waits for the step too, its first token no sooner
+    than the step ends; ``prompt_weight`` charges each one's wait as that
+    many decode rows': the step takes the Q with the largest ``tokens -
+    rate * milliseconds * (1 + prompt_weight * waiting / sequences)``. 0
+    leaves the prompts out (throughput alone).
     """
 
     # A draft's acceptance rate before any cycle has run it.
@@ -199,6 +219,11 @@ class SpecPolicy:
     # cycle are discarded. Measured at 64 sequences with a prompt every few
     # steps: cycles the step times put 5% ahead ended 3% behind.
     PLAIN_MARGIN = 1.1
+    # cost_per_length: a cycle length's own time weighs n / (n + this) after
+    # n of its steps at a size, the size's shared time the rest. Measured in
+    # a replay of Q7c's long reasoning: 4 lost up to 0.3% where
+    # sizes see few steps, 16 nothing.
+    LENGTH_PRIOR_STEPS = 16
     MIXED_PROBE_EVERY = 16
     MIXED_PROBE_FIRST = 4  # ... while the other kind has fewer samples than this
     # A mixed sample's weight fades by this with every later one of its kind.
@@ -213,15 +238,25 @@ class SpecPolicy:
         times: Optional[dict[tuple[int, int], float]] = None,
         rate: float = 1 / 64,
         probe_every: int = 64,
+        prompt_weight: float = 0.0,
+        cost_per_length: bool = False,
     ):
         if not verify_lens or min(verify_lens) < 1:
             raise ValueError("verify lengths must be positive")
+        if prompt_weight < 0:
+            raise ValueError("prompt_weight must be 0 or positive")
+        self.prompt_weight = prompt_weight
+        self.cost_per_length = cost_per_length
         self.verify_lens = tuple(sorted(set(verify_lens)))
         self.rates = [self.PRIOR_RATE] * (self.verify_lens[-1] - 1)
         self.rate = rate
         self.probe_every = probe_every
         self.times: dict[tuple[int, int], float] = {}
+        # Measured milliseconds over the table, per (size, cycle or not); with
+        # cost_per_length also per (size, cycle length), and its steps.
         self.extra: dict[tuple[int, bool], float] = {}
+        self.length_extra: dict[tuple[int, int], float] = {}
+        self._length_steps: dict[tuple[int, int], int] = {}
         # The same for steps with prompt rows, net of the prompts' share
         # (``prompt_ms`` per prompt token), and what they are fitted from:
         # per key the samples so far and the decayed sums of 1, x, y, x^2
@@ -241,7 +276,7 @@ class SpecPolicy:
     def set_times(self, times: dict[tuple[int, int], float]) -> None:
         """``times[(sequences, Q)]``: milliseconds of one step of a graph."""
         self.times = dict(times)
-        self.extra = {}
+        self.extra, self.length_extra, self._length_steps = {}, {}, {}
         self.mixed, self._mixed_samples, self._mixed_sums, self.prompt_ms = {}, {}, {}, 0.0
         self._sizes = {
             length: sorted(size for size, q in self.times if q == length)
@@ -268,13 +303,23 @@ class SpecPolicy:
         """Milliseconds of a step of ``batch`` sequences at ``length``."""
         bucket = self.bucket(batch, length)
         base = self.times[(bucket, length)]
+        extra = self._extra(batch, bucket, length)
+        # Past the largest graph the step runs eagerly, in proportion.
+        return max(base + extra, 0.1 * base) * max(1.0, batch / bucket)
+
+    def _extra(self, batch: int, bucket: int, length: int) -> float:
+        """A step's milliseconds over its table time: its size and kind's,
+        with cost_per_length weighed against its length's own."""
         cycle = length > 1
         extra = self.extra.get((bucket, cycle))
         if extra is None:
             other = self.extra.get((self.bucket(batch, 1 if cycle else self.verify_lens[-1]), not cycle))
             extra = 0.0 if other is None else other * (self.CYCLE_EXTRA if cycle else 1 / self.CYCLE_EXTRA)
-        # Past the largest graph the step runs eagerly, in proportion.
-        return max(base + extra, 0.1 * base) * max(1.0, batch / bucket)
+        steps = self._length_steps.get((bucket, length), 0) if cycle else 0
+        if steps:
+            weight = steps / (steps + self.LENGTH_PRIOR_STEPS)
+            extra += weight * (self.length_extra[(bucket, length)] - extra)
+        return extra
 
     def mixed_cost(self, batch: int, length: int) -> float:
         """Milliseconds of a step of ``batch`` sequences at ``length`` with
@@ -287,16 +332,17 @@ class SpecPolicy:
         base = self.times[(bucket, length)]
         return max(base + extra, 0.1 * base) * max(1.0, batch / bucket)
 
-    def choose(self, batch: int, mixed: bool = False) -> int:
+    def choose(self, batch: int, mixed: int = 0) -> int:
         """The verify length for a step with ``batch`` decode rows;
-        ``mixed``: prompt rows will run next to them."""
+        ``mixed``: prompt rows will run next to them, of this many prompts
+        waiting for their first token (True: one; 0 or False: none)."""
         lens = [length for length in self.verify_lens if self._sizes.get(length)]
         if not lens or batch <= 0:
             return self.verify_lens[-1]
         value = {length: self.expected_tokens(length) / self.cost(batch, length) for length in lens}
         best = max(lens, key=lambda length: value[length] / (self.PLAIN_MARGIN if length > 1 else 1.0))
         if mixed:
-            return self._choose_mixed(batch, lens, value[best])
+            return self._choose_mixed(batch, lens, value[best], int(mixed))
         if self._plain_left:
             self._plain_left -= 1
             return 1
@@ -312,11 +358,12 @@ class SpecPolicy:
                 return longer
         return best
 
-    def _choose_mixed(self, batch: int, lens: list[int], rate: float) -> int:
+    def _choose_mixed(self, batch: int, lens: list[int], rate: float, waiting: int = 0) -> int:
         """``rate``: tokens per sequence and millisecond of the best step
-        without prompt rows."""
+        without prompt rows; ``waiting``: prompts the step holds back."""
+        charged = rate * (1.0 + self.prompt_weight * waiting / batch)
         score = {
-            length: self.expected_tokens(length) - rate * self.mixed_cost(batch, length)
+            length: self.expected_tokens(length) - charged * self.mixed_cost(batch, length)
             for length in lens
         }
         best = max(lens, key=score.get)
@@ -378,6 +425,12 @@ class SpecPolicy:
         # cost: a sample counts for at most three times the current estimate.
         extra = min(milliseconds - base, 3.0 * (base + max(previous or 0.0, 0.0)))
         self.extra[key] = extra if previous is None else previous + rate * (extra - previous)
+        if self.cost_per_length and length > 1:
+            key = (bucket, length)
+            own = self.length_extra.get(key)
+            steps = self._length_steps[key] = self._length_steps.get(key, 0) + 1
+            extra = min(milliseconds - base, 3.0 * (base + max(own or 0.0, 0.0)))
+            self.length_extra[key] = extra if own is None else own + max(rate, 1.0 / steps) * (extra - own)
 
     def _fit_mixed(self) -> None:
         """Least squares of the mixed steps' milliseconds over the table on

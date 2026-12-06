@@ -1,0 +1,126 @@
+18478293 calls, 31.247 s
+Tue Nov 24 08:20:36 2026    /content/p0/results/s17-20261123-230530-colab/serve/nano_pyprof_pyprof.prof.large
+
+         18478293 function calls (18476335 primitive calls) in 31.247 seconds
+
+   Ordered by: internal time
+   List reduced from 285 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+   139886    2.860    0.000    3.048    0.000 {built-in method cuda_utils.launch}
+   139886    2.566    0.000   10.793    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/runtime/jit.py:726(run)
+    73080    2.121    0.000    8.626    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/runtime/autotuner.py:217(run)
+    32546    1.895    0.000    1.895    0.000 {built-in method torch._C._nn.linear}
+   171104    1.322    0.000    1.322    0.000 {built-in method torch.empty}
+  1424178    1.044    0.000    1.044    0.000 {built-in method triton._C.libtriton.native_specialize_impl}
+    64512    0.713    0.000    1.148    0.000 /content/p0repo/src/serving/nano_vllm/kernels/w4a16_g32.py:280(_view)
+    16360    0.689    0.000    0.689    0.000 {method 'index_select' of 'torch._C.TensorBase' objects}
+    33280    0.666    0.000    8.359    0.000 /content/p0repo/src/serving/nano_vllm/kernels/w4a16_g32.py:284(linear)
+   139886    0.652    0.000   14.340    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/runtime/jit.py:374(<lambda>)
+    15102    0.561    0.000    0.561    0.000 {method 'index_copy_' of 'torch._C.TensorBase' objects}
+   125588    0.523    0.000    0.967    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/runtime/jit.py:1153(__call__)
+   139886    0.519    0.000    0.818    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/runtime/jit.py:592(compute_cache_key)
+   139886    0.510    0.000    3.790    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/backends/nvidia/driver.py:297(__call__)
+     6240    0.482    0.000   19.237    0.003 /content/p0repo/src/serving/nano_vllm/qwen35.py:2103(_gdn_paged)
+   585957    0.463    0.000    0.463    0.000 {method 'get' of 'dict' objects}
+    32256    0.458    0.000    0.458    0.000 {built-in method nano_vllm_w4a16_g32_sm80_163k.dequantize_w4g32}
+     1297    0.414    0.000    0.414    0.000 {built-in method torch.tensor}
+  2043303    0.401    0.000    0.401    0.000 {built-in method builtins.isinstance}
+    14616    0.396    0.000    9.979    0.001 /content/p0repo/src/serving/nano_vllm/kernels/fla_gdn.py:603(fla_chunk_rule)
+   395714    0.389    0.000    0.389    0.000 {method 'stride' of 'torch._C.TensorBase' objects}
+    96524    0.362    0.000    1.695    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/torch/cuda/_utils.py:605(_get_device_index)
+   139886    0.354    0.000    0.457    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/compiler/compiler.py:493(launch_metadata)
+   504515    0.300    0.000    0.612    0.000 /content/p0repo/src/serving/nano_vllm/model_runner.py:663(<genexpr>)
+    74533    0.281    0.000    0.281    0.000 {method 'view' of 'torch._C.TensorBase' objects}
+    16640    0.263    0.000    2.317    0.000 /content/p0repo/src/serving/nano_vllm/kernels/scaled_rmsnorm.py:120(add_scaled_rms_norm)
+  1116620    0.261    0.000    0.261    0.000 {built-in method builtins.hasattr}
+      260    0.256    0.001   28.924    0.111 /content/p0repo/src/serving/nano_vllm/qwen35.py:2020(forward_batch)
+   230460    0.244    0.000    0.425    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/language/core.py:359(_unwrap_if_constexpr)
+    64520    0.241    0.000    1.644    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/torch/cuda/__init__.py:1297(current_stream)
+    64520    0.235    0.000    0.235    0.000 {function Event.record at 0x7fb5b4e11da0}
+     6240    0.228    0.000   14.363    0.002 /content/p0repo/src/serving/nano_vllm/kernels/gdn_prefill.py:467(gdn_prefill)
+    64008    0.224    0.000    0.224    0.000 {function Event.wait at 0x7fb5b4e11e40}
+   204154    0.209    0.000    0.631    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/torch/cuda/__init__.py:1265(current_device)
+    64520    0.204    0.000    0.378    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/torch/cuda/streams.py:37(__new__)
+    15120    0.202    0.000   10.191    0.001 /content/p0repo/src/serving/nano_vllm/kernels/gdn_prefill.py:404(_launch_rule)
+    98816    0.193    0.000    0.302    0.000 /content/p0repo/src/serving/nano_vllm/kernels/w4a16_g32.py:122(shape)
+   279772    0.188    0.000    0.188    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/knobs.py:431(__call__)
+    96524    0.187    0.000    1.237    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/torch/_utils.py:878(_get_device_index)
+     6760    0.183    0.000    0.183    0.000 {method 'copy_' of 'torch._C.TensorBase' objects}
+   204154    0.153    0.000    0.153    0.000 {built-in method torch._C._cuda_getDevice}
+    65563    0.152    0.000    0.152    0.000 {built-in method __new__ of type object at 0xa44b40}
+    64268    0.147    0.000    0.247    0.000 <frozen os>:680(__getitem__)
+   666871    0.144    0.000    0.144    0.000 {method 'append' of 'list' objects}
+     6120    0.142    0.000    0.989    0.000 /content/p0repo/src/serving/nano_vllm/kernels/gdn.py:160(gdn_decode)
+
+
+Tue Nov 24 08:20:36 2026    /content/p0/results/s17-20261123-230530-colab/serve/nano_pyprof_pyprof.prof.large
+
+         18478293 function calls (18476335 primitive calls) in 31.247 seconds
+
+   Ordered by: cumulative time
+   List reduced from 285 to 60 due to restriction <60>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      260    0.256    0.001   28.924    0.111 /content/p0repo/src/serving/nano_vllm/qwen35.py:2020(forward_batch)
+     6240    0.482    0.000   19.237    0.003 /content/p0repo/src/serving/nano_vllm/qwen35.py:2103(_gdn_paged)
+     6240    0.228    0.000   14.363    0.002 /content/p0repo/src/serving/nano_vllm/kernels/gdn_prefill.py:467(gdn_prefill)
+   139886    0.652    0.000   14.340    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/runtime/jit.py:374(<lambda>)
+   139886    2.566    0.000   10.793    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/runtime/jit.py:726(run)
+    15120    0.202    0.000   10.191    0.001 /content/p0repo/src/serving/nano_vllm/kernels/gdn_prefill.py:404(_launch_rule)
+    14616    0.396    0.000    9.979    0.001 /content/p0repo/src/serving/nano_vllm/kernels/fla_gdn.py:603(fla_chunk_rule)
+    73080    2.121    0.000    8.626    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/runtime/autotuner.py:217(run)
+    33540    0.100    0.000    8.500    0.000 /content/p0repo/src/serving/nano_vllm/qwen35.py:1873(_linear)
+    33280    0.666    0.000    8.359    0.000 /content/p0repo/src/serving/nano_vllm/kernels/w4a16_g32.py:284(linear)
+     8320    0.055    0.000    5.256    0.001 /content/p0repo/src/serving/nano_vllm/qwen35.py:1889(_mlp_normed)
+   139886    0.510    0.000    3.790    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/backends/nvidia/driver.py:297(__call__)
+   139886    2.860    0.000    3.048    0.000 {built-in method cuda_utils.launch}
+     2080    0.027    0.000    2.531    0.001 /content/p0repo/src/serving/nano_vllm/qwen35.py:2213(_attention_paged)
+    16640    0.032    0.000    2.348    0.000 /content/p0repo/src/serving/nano_vllm/qwen35.py:1898(_add_norm)
+    16640    0.263    0.000    2.317    0.000 /content/p0repo/src/serving/nano_vllm/kernels/scaled_rmsnorm.py:120(add_scaled_rms_norm)
+    32546    1.895    0.000    1.895    0.000 {built-in method torch._C._nn.linear}
+    96524    0.362    0.000    1.695    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/torch/cuda/_utils.py:605(_get_device_index)
+    64520    0.241    0.000    1.644    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/torch/cuda/__init__.py:1297(current_stream)
+     6240    0.099    0.000    1.357    0.000 /content/p0repo/src/serving/nano_vllm/kernels/gdn_prefill.py:317(gdn_prefill_inputs)
+   171104    1.322    0.000    1.322    0.000 {built-in method torch.empty}
+    96524    0.187    0.000    1.237    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/torch/_utils.py:878(_get_device_index)
+      260    0.035    0.000    1.192    0.005 /content/p0repo/src/serving/nano_vllm/model_runner.py:627(prepare)
+    12456    0.071    0.000    1.163    0.000 /content/p0repo/src/serving/nano_vllm/kernels/gdn_prefill.py:354(_launch_conv_state)
+    64512    0.713    0.000    1.148    0.000 /content/p0repo/src/serving/nano_vllm/kernels/w4a16_g32.py:280(_view)
+  1424178    1.044    0.000    1.044    0.000 {built-in method triton._C.libtriton.native_specialize_impl}
+    32004    0.073    0.000    0.999    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/torch/cuda/__init__.py:847(__enter__)
+    64268    0.056    0.000    0.993    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/torch/_utils.py:852(_get_current_device_index)
+     6120    0.142    0.000    0.989    0.000 /content/p0repo/src/serving/nano_vllm/kernels/gdn.py:160(gdn_decode)
+     2080    0.069    0.000    0.983    0.000 /content/p0repo/src/serving/nano_vllm/qwen35.py:2249(_paged_attention)
+     8320    0.123    0.000    0.972    0.000 /content/p0repo/src/serving/nano_vllm/kernels/silu_mul.py:72(silu_and_mul)
+   125588    0.523    0.000    0.967    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/runtime/jit.py:1153(__call__)
+    64268    0.100    0.000    0.937    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/torch/_utils.py:836(_get_device_attr)
+    32004    0.039    0.000    0.897    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/torch/cuda/__init__.py:876(stream)
+    32004    0.062    0.000    0.858    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/torch/cuda/__init__.py:832(__init__)
+   139886    0.519    0.000    0.818    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/runtime/jit.py:592(compute_cache_key)
+    52793    0.125    0.000    0.737    0.000 {method 'extend' of 'list' objects}
+    32256    0.087    0.000    0.708    0.000 /content/p0repo/src/serving/nano_vllm/kernels/w4a16_g32.py:237(_dequantize_into)
+    16360    0.689    0.000    0.689    0.000 {method 'index_select' of 'torch._C.TensorBase' objects}
+    64268    0.040    0.000    0.639    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/torch/_utils.py:819(_get_available_device_type)
+   204154    0.209    0.000    0.631    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/torch/cuda/__init__.py:1265(current_device)
+   504515    0.300    0.000    0.612    0.000 /content/p0repo/src/serving/nano_vllm/model_runner.py:663(<genexpr>)
+    64268    0.083    0.000    0.599    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/torch/cuda/__init__.py:209(is_available)
+     2040    0.024    0.000    0.586    0.000 /content/p0repo/src/serving/nano_vllm/kernels/paged_attention.py:591(paged_decode_attention)
+    15102    0.561    0.000    0.561    0.000 {method 'index_copy_' of 'torch._C.TensorBase' objects}
+     2040    0.056    0.000    0.541    0.000 /content/p0repo/src/serving/nano_vllm/kernels/paged_attention.py:633(_paged_decode_attention_triton)
+     1042    0.034    0.000    0.515    0.000 /content/p0repo/src/serving/nano_vllm/metadata.py:171(_pack)
+     6240    0.039    0.000    0.491    0.000 /content/p0repo/src/serving/nano_vllm/kernels/gdn_prefill.py:452(_launch_norm)
+   585957    0.463    0.000    0.463    0.000 {method 'get' of 'dict' objects}
+    32256    0.458    0.000    0.458    0.000 {built-in method nano_vllm_w4a16_g32_sm80_163k.dequantize_w4g32}
+   139886    0.354    0.000    0.457    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/compiler/compiler.py:493(launch_metadata)
+      260    0.028    0.000    0.445    0.002 /content/p0repo/src/serving/nano_vllm/metadata.py:69(build_batch)
+    64268    0.057    0.000    0.436    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/torch/cuda/__init__.py:205(_nvml_based_avail)
+   230460    0.244    0.000    0.425    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/triton/language/core.py:359(_unwrap_if_constexpr)
+     1297    0.414    0.000    0.414    0.000 {built-in method torch.tensor}
+  2043303    0.401    0.000    0.401    0.000 {built-in method builtins.isinstance}
+   395714    0.389    0.000    0.389    0.000 {method 'stride' of 'torch._C.TensorBase' objects}
+    64268    0.047    0.000    0.379    0.000 <frozen os>:779(getenv)
+    64520    0.204    0.000    0.378    0.000 /content/p0/q35/venvs/vllm/lib/python3.12/site-packages/torch/cuda/streams.py:37(__new__)
+      615    0.009    0.000    0.349    0.001 /usr/lib/python3.12/multiprocessing/connection.py:390(_recv)
+
+

@@ -8,12 +8,14 @@ Kernel and the registrations at the bottom. For every shape:
      reference (bf16 tolerance unless the kernel sets its own);
   2. it is timed by replaying a CUDA graph of many calls, so CPU launch
      overhead stays out of the number. Inputs under 2x the L2 (40 MB on an
-     A100) are rotated through copies adding up to ~512 MiB, as
+     A100) are rotated through copies adding up to ~512 MiB (8x the L2 where
+     that is more: 1 GiB behind an RTX PRO 6000 Blackwell's 128 MiB), as
      phase0/bandwidth.py does, so the kernel reads HBM rather than L2. "Inputs"
      means what a call reads: Kernel.rotate_bytes where that differs from the
      input tensors (W4A16 reads a 4-bit weight built from a bf16 one);
   3. us/call becomes GB/s (or TFLOPs), % of peak (1,555 GB/s and 312 TFLOPs on
-     an A100 40GB) and % of the copy bandwidth measured on this GPU.
+     an A100 40GB; on another GPU only with --peak-gbps / --peak-tflops) and
+     % of the copy bandwidth measured on this GPU.
 Writes <out>/kbench.json and <out>/kbench.md; exits 1 if any check failed or,
 on the GPU, any implementation could not run.
 
@@ -259,7 +261,8 @@ def time_us(fns: list[Callable[[], object]]) -> tuple[float, str, int]:
 def copies_for(input_bytes: int, l2_bytes: int) -> int:
     if input_bytes >= 2 * l2_bytes:
         return 1
-    return min(MAX_COPIES, math.ceil(ROTATE_BYTES / max(input_bytes, 1)))
+    rotate = max(ROTATE_BYTES, 8 * l2_bytes)  # ROTATE_BYTES on an A100 (40 MiB of L2)
+    return min(MAX_COPIES, math.ceil(rotate / max(input_bytes, 1)))
 
 
 def timing_copies(kernel: Kernel, shape: dict, input_bytes: int, l2_bytes: int) -> int:
@@ -303,12 +306,13 @@ def bench_kernel(kernel: Kernel, device: str, env: dict) -> list[dict]:
                         gbps = kernel.bytes(shape) / (us * 1e-6) / 1e9
                         row.update(
                             GBps=gbps,
-                            pct_peak=100 * gbps / env["peak_GBps"],
+                            pct_peak=100 * gbps / env["peak_GBps"] if env["peak_GBps"] else None,
                             pct_copy=100 * gbps / env["copy_GBps"],
                         )
                     else:
                         tflops = kernel.flops(shape) / (us * 1e-6) / 1e12
-                        row.update(TFLOPs=tflops, pct_peak=100 * tflops / env["peak_TFLOPs"])
+                        peak = env["peak_TFLOPs"]
+                        row.update(TFLOPs=tflops, pct_peak=100 * tflops / peak if peak else None)
                     if impl == baseline:
                         base_us = us
                     if base_us:
@@ -367,7 +371,7 @@ def markdown(rows: list[dict], env: dict) -> str:
     lines = [f"# kbench on {env['device']}", ""]
     if env["device_type"] == "cuda":
         lines += [
-            f"Peak {env['peak_GBps']:,.0f} GB/s HBM and {env['peak_TFLOPs']:.0f} TFLOPs bf16; "
+            f"Peak {fmt(env['peak_GBps'], ',.0f')} GB/s and {fmt(env['peak_TFLOPs'], '.0f')} TFLOPs bf16; "
             f"measured copy {env['copy_GBps']:,.0f} GB/s. Time per call from CUDA-graph replay, "
             "inputs rotated past L2. x base: speed relative to the first impl.",
             "",
@@ -419,7 +423,10 @@ def main() -> None:
     parser.add_argument("--ncu-mode", action="store_true", help="plain calls for ncu, no timing")
     parser.add_argument("--ncu-reps", type=int, default=3)
     parser.add_argument("--bandwidth-json", type=Path, help="phase0 bandwidth.json for copy_GBps")
-    parser.add_argument("--peak-gbps", type=float, help="default: 2,039 on an 80GB A100, else 1,555")
+    parser.add_argument(
+        "--peak-gbps", type=float, help="default: 2,039 on an 80GB A100, 1,555 on a 40GB one, none elsewhere"
+    )
+    parser.add_argument("--peak-tflops", type=float, help="default: 312 (dense bf16) on an A100, none elsewhere")
     parser.add_argument("--awq-model", type=Path, help="AWQ checkpoint whose layer 0 awq_dequant checks")
     args = parser.parse_args()
     global AWQ_MODEL
@@ -461,8 +468,10 @@ def main() -> None:
         env.update(
             device=props.name,
             l2_bytes=getattr(props, "L2_cache_size", 40 * 1024**2),
-            peak_GBps=args.peak_gbps or (2039.0 if "80GB" in props.name else 1555.0),
-            peak_TFLOPs=PEAK_TFLOPS,
+            # The A100's peaks; another GPU's must be given, or "% peak" stays empty.
+            peak_GBps=args.peak_gbps
+            or (2039.0 if "80GB" in props.name else 1555.0 if "A100" in props.name else None),
+            peak_TFLOPs=args.peak_tflops or (PEAK_TFLOPS if "A100" in props.name else None),
             copy_GBps=(
                 json.loads(args.bandwidth_json.read_text())["copy_GBps"]
                 if args.bandwidth_json

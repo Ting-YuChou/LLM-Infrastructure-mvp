@@ -136,6 +136,54 @@ def test_causal_block_attention_matches_dense_softmax_up_to_each_query():
         torch.testing.assert_close(out[rows], expected, rtol=1e-5, atol=1e-6)
 
 
+def _reference_visible(q_len, context_len, causal, window):
+    """The DFlash reference's mask (z-lab dflash/model.py, _attention_mask):
+    the queries are the last q_len of context_len positions."""
+    query_pos = (context_len - q_len + torch.arange(q_len)).view(-1, 1)
+    key_pos = torch.arange(context_len).view(1, -1)
+    visible = torch.ones(q_len, context_len, dtype=torch.bool)
+    if causal:
+        visible &= key_pos <= query_pos
+    if window:
+        visible &= query_pos - key_pos < window
+        if not causal:
+            visible &= key_pos - query_pos < window
+    return visible
+
+
+@pytest.mark.parametrize("causal", [True, False])
+@pytest.mark.parametrize("window", [1, 3, 6])
+def test_windowed_block_attention_matches_the_dflash_reference_mask(causal, window):
+    cache, block_tables, written, query = _setup()
+    context_lens, q_lens = _lens()
+    out = paged_block_attention(
+        query, cache.keys[0], cache.values[0], block_tables, context_lens, q_lens, Q_MAX, SCALE,
+        causal=causal, window=window,
+    )
+    for seq, ((q_len, context_len), (key, value)) in enumerate(zip(SHAPES, written)):
+        rows = slice(seq * Q_MAX, seq * Q_MAX + q_len)
+        expected = _dense(query[rows], key, value, _reference_visible(q_len, context_len, causal, window))
+        torch.testing.assert_close(out[rows], expected, rtol=1e-5, atol=1e-6)
+    assert not out[_padding_rows()].any()
+
+
+@pytest.mark.parametrize("causal", [True, False])
+def test_a_window_past_every_context_changes_nothing(causal):
+    cache, block_tables, _, query = _setup()
+    context_lens, q_lens = _lens()
+    longest = max(context for _, context in SHAPES)
+    wide = paged_block_attention_reference(
+        query, cache.keys[0], cache.values[0], block_tables, context_lens, q_lens, Q_MAX, SCALE,
+        causal=causal, window=longest,
+    )
+    assert torch.equal(wide, _block(cache, block_tables, query, causal=causal))
+    with pytest.raises(ValueError, match="window"):
+        paged_block_attention(
+            query, cache.keys[0], cache.values[0], block_tables, context_lens, q_lens, Q_MAX, SCALE,
+            causal=causal, window=-1,
+        )
+
+
 @pytest.mark.parametrize("causal", [True, False])
 def test_rows_past_q_len_and_empty_sequences_return_zero(causal):
     cache, block_tables, _, query = _setup()

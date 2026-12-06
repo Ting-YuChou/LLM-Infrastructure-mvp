@@ -1,0 +1,30 @@
+[
+  {
+    "label": "vllm_bf16",
+    "model": "Qwen3.5-9B",
+    "ppl": 8.308654398931024,
+    "tokens": 131008,
+    "load_s": 199.8,
+    "eval_s": 11.2
+  },
+  {
+    "label": "vllm_w4a",
+    "model": "Qwen3.5-9B-AWQ-4bit",
+    "ppl": 8.694558936387478,
+    "tokens": 131008,
+    "load_s": 53.6,
+    "eval_s": 13.4,
+    "top1_agreement_vs": "vllm_bf16",
+    "top1_agreement": 0.8986168503761292
+  },
+  {
+    "label": "nano_bf16",
+    "model": "Qwen3.5-9B",
+    "ppl": 8.305349079772565,
+    "tokens": 131008,
+    "load_s": 7.0,
+    "eval_s": 26.6,
+    "top1_agreement_vs": "vllm_bf16",
+    "top1_agreement": 0.9872145056724548
+  }
+]

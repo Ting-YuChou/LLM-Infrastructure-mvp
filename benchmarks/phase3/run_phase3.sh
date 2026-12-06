@@ -282,6 +282,12 @@ nano_kv_blocks() {  # vLLM's KV capacity in 16-token blocks, so both hold the sa
   echo $(( ${tokens:-144000} / 16 ))
 }
 
+cuda_arch() {  # the cuda129 step's TORCH_CUDA_ARCH_LIST (the GPU's compute capability)
+  local arch
+  arch="$(sed -n 's/^export TORCH_CUDA_ARCH_LIST=//p' "${CUDA_ENV}" 2>/dev/null)"
+  echo "${arch:-8.0}"
+}
+
 nano_cmd() {  # extra KEY=VALUE,...: the nano server command with the benchmark settings
   local extra=() model="${MODEL}"
   [[ -n "$1" ]] && IFS=, read -r -a extra <<< "$1"
@@ -290,7 +296,7 @@ nano_cmd() {  # extra KEY=VALUE,...: the nano server command with the benchmark 
   # flashinfer's JIT in the vLLM and SGLang servers finds no curand.h.
   local cuda
   cuda="$(sed -n 's/^export CUDA_HOME=//p' "${CUDA_ENV}" 2>/dev/null)"
-  echo env ${cuda:+CUDA_HOME="${cuda}" PATH="${cuda}/bin:${BASE_PATH}" TORCH_CUDA_ARCH_LIST=8.0} \
+  echo env ${cuda:+CUDA_HOME="${cuda}" PATH="${cuda}/bin:${BASE_PATH}" TORCH_CUDA_ARCH_LIST="$(cuda_arch)"} \
     TORCH_EXTENSIONS_DIR="${ROOT}/torch_ext" \
     PYTHONPATH="${REPO_DIR}" MODEL_NAME="${model}" DTYPE=bfloat16 HOST=127.0.0.1 \
     PORT="${NANO_PORT}" MAX_MODEL_LEN=8192 MAX_NEW_TOKENS=4096 \
@@ -398,7 +404,7 @@ parity() {  # in the study venv: the drafter's remote code needs its transformer
 nano_env() {  # the nano server's build environment (see nano_cmd), for an in-process run
   local cuda
   cuda="$(sed -n 's/^export CUDA_HOME=//p' "${CUDA_ENV}" 2>/dev/null)"
-  echo env ${cuda:+CUDA_HOME="${cuda}" PATH="${cuda}/bin:${BASE_PATH}" TORCH_CUDA_ARCH_LIST=8.0} \
+  echo env ${cuda:+CUDA_HOME="${cuda}" PATH="${cuda}/bin:${BASE_PATH}" TORCH_CUDA_ARCH_LIST="$(cuda_arch)"} \
     TORCH_EXTENSIONS_DIR="${ROOT}/torch_ext" PYTHONPATH="${REPO_DIR}"
 }
 

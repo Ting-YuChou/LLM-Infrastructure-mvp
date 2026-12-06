@@ -1,0 +1,1 @@
+{"engine": "vllm_q7t_mtp2", "startup_s": 86, "args": "env /content/p0/q35/venvs/vllm/bin/vllm serve /content/p0/q35/models/Qwen3.5-9B-AWQ-4bit --served-model-name /content/p0/q35/models/Qwen3.5-9B --host 127.0.0.1 --port 8000 --max-model-len 20480 --seed 0 --language-model-only --generation-config vllm --speculative-config {method: mtp, num_speculative_tokens: 2}"}

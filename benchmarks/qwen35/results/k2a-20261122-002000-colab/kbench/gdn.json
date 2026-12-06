@@ -1,0 +1,101 @@
+[
+  {
+    "kernel": "gdn_decode",
+    "batch": 1,
+    "num_warps": 4,
+    "default": false,
+    "ms_per_step": 0.4666818800001238,
+    "us_per_launch": 19.44507833333849,
+    "state_gb_per_s": 215.70003103607385,
+    "share_of_bandwidth": 0.13871384632544942,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_decode",
+    "batch": 1,
+    "num_warps": 8,
+    "default": true,
+    "ms_per_step": 0.5667119600002479,
+    "us_per_launch": 23.612998333343665,
+    "state_gb_per_s": 177.62691297349002,
+    "share_of_bandwidth": 0.11422952602796786,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_decode",
+    "batch": 1,
+    "num_warps": 16,
+    "default": false,
+    "ms_per_step": 0.5865327200012871,
+    "us_per_launch": 24.43886333338696,
+    "state_gb_per_s": 171.62434859521412,
+    "share_of_bandwidth": 0.110369356009784,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_decode",
+    "batch": 16,
+    "num_warps": 4,
+    "default": false,
+    "ms_per_step": 1.5970129399988764,
+    "us_per_launch": 66.54220583328652,
+    "state_gb_per_s": 1008.5157706994743,
+    "share_of_bandwidth": 0.6485631965913018,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_decode",
+    "batch": 16,
+    "num_warps": 8,
+    "default": true,
+    "ms_per_step": 1.7670550999991974,
+    "us_per_launch": 73.6272958332999,
+    "state_gb_per_s": 911.467184017483,
+    "share_of_bandwidth": 0.5861525299147801,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_decode",
+    "batch": 16,
+    "num_warps": 16,
+    "default": false,
+    "ms_per_step": 1.714780279999104,
+    "us_per_launch": 71.449178333296,
+    "state_gb_per_s": 939.2531246048861,
+    "share_of_bandwidth": 0.6040213019967113,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_decode",
+    "batch": 64,
+    "num_warps": 4,
+    "default": false,
+    "ms_per_step": 5.307207719999951,
+    "us_per_launch": 221.133654999998,
+    "state_gb_per_s": 1213.9059339475143,
+    "share_of_bandwidth": 0.7806469028601378,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_decode",
+    "batch": 64,
+    "num_warps": 8,
+    "default": true,
+    "ms_per_step": 5.778034079999088,
+    "us_per_launch": 240.75141999996202,
+    "state_gb_per_s": 1114.9901254997471,
+    "share_of_bandwidth": 0.7170354504821524,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_decode",
+    "batch": 64,
+    "num_warps": 16,
+    "default": false,
+    "ms_per_step": 5.722119499998826,
+    "us_per_launch": 238.4216458332844,
+    "state_gb_per_s": 1125.8854247978084,
+    "share_of_bandwidth": 0.7240420738249571,
+    "finite": true
+  }
+]

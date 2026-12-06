@@ -1,0 +1,50 @@
+[
+  {
+    "label": "nano_bf16_torch_torch",
+    "model": "Qwen3.5-9B",
+    "batch": 1,
+    "input_len": 128,
+    "output_len": 32,
+    "method": "nano eager, attention torch, linear torch",
+    "decode_ms_per_step": 58.77725506448887,
+    "decode_ms_p50": 58.056835000115825,
+    "decode_tok_per_s": 17.013383814926815,
+    "decode_steps_measured": 31,
+    "prefill_s": 0.08990264200019737,
+    "warm_up_s": 0.2,
+    "kv_blocks": 34292,
+    "gpu_gib": 33.53
+  },
+  {
+    "label": "nano_bf16_triton_triton",
+    "model": "Qwen3.5-9B",
+    "batch": 1,
+    "input_len": 128,
+    "output_len": 32,
+    "method": "nano eager, attention triton, linear triton",
+    "decode_ms_per_step": 65.08429309677365,
+    "decode_ms_p50": 64.89003900014723,
+    "decode_tok_per_s": 15.36469019511517,
+    "decode_steps_measured": 31,
+    "prefill_s": 0.08450793900010467,
+    "warm_up_s": 0.2,
+    "kv_blocks": 34604,
+    "gpu_gib": 33.69
+  },
+  {
+    "label": "nano_bf16_triton_cuda",
+    "model": "Qwen3.5-9B",
+    "batch": 1,
+    "input_len": 128,
+    "output_len": 32,
+    "method": "nano eager, attention triton, linear cuda",
+    "decode_ms_per_step": 51.86169299999634,
+    "decode_ms_p50": 51.16755800008832,
+    "decode_tok_per_s": 19.282054675694265,
+    "decode_steps_measured": 31,
+    "prefill_s": 0.08358561900013228,
+    "warm_up_s": 0.2,
+    "kv_blocks": 34604,
+    "gpu_gib": 33.69
+  }
+]

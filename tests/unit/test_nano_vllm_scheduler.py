@@ -100,6 +100,7 @@ def test_scheduler_preempts_youngest_when_decode_needs_block_without_capacity():
     assert younger.status == SequenceStatus.WAITING
     assert younger.block_table == []
     assert list(scheduler.waiting) == [younger]
+    assert scheduler.num_preemptions == 1
 
 
 def _tree(node):
@@ -293,6 +294,42 @@ def test_mixed_policy_decodes_first_and_fills_the_budget_with_prefill_chunks():
     assert scheduled == [a, b] and not has_prefill
 
 
+@pytest.mark.parametrize("policy", ["mixed", "prefill_first"])
+def test_fill_prefill_budget_cuts_the_last_prompt_instead_of_stopping(policy):
+    def steps(fill):
+        manager = BlockManager(num_blocks=16, block_size=4, enable_prefix_cache=False)
+        scheduler = Scheduler(
+            manager, max_num_seqs=4, max_num_batched_tokens=8, policy=policy,
+            fill_prefill_budget=fill,
+        )
+        a, b, c = _seq([1] * 5, max_tokens=4), _seq([2] * 6, max_tokens=4), _seq([3] * 2, max_tokens=4)
+        for seq in (a, b, c):
+            scheduler.add(seq)
+        scheduled, _ = scheduler.schedule()
+        first = [(seq, seq.num_scheduled_tokens) for seq in scheduled]
+        appended = scheduler.postprocess(scheduled, [7] * len(scheduled))
+        return first, appended, scheduler, (a, b, c)
+
+    first, appended, scheduler, (a, b, c) = steps(fill=False)
+    assert first == [(a, 5)]  # b's 6 tokens do not fit in the 3 left: the step stops
+    assert list(scheduler.waiting) == [b, c] and not b.block_table
+
+    first, appended, scheduler, (a, b, c) = steps(fill=True)
+    assert first == [(a, 5), (b, 3)]  # b's first 3 tokens use up the budget
+    assert appended == [(a, 7)]  # b's partial chunk samples nothing
+    assert list(scheduler.waiting) == [b, c] and b.num_cached_tokens == 3
+
+    scheduled, has_prefill = scheduler.schedule()
+    assert has_prefill
+    rows = [(seq, seq.is_prefill, seq.num_scheduled_tokens) for seq in scheduled]
+    if policy == "mixed":  # a decodes, b finishes its prompt, c fits whole
+        assert rows == [(a, False, 1), (b, True, 3), (c, True, 2)]
+    else:  # prefill steps stall a; b finishes, c fits whole
+        assert rows == [(b, True, 3), (c, True, 2)]
+    assert scheduler.postprocess(scheduled, [8] * len(scheduled))[-2:] == [(b, 8), (c, 8)]
+    assert not scheduler.waiting
+
+
 def test_decode_frees_a_partial_prefill_before_preempting_running_sequences():
     manager = BlockManager(num_blocks=5, block_size=2, enable_prefix_cache=False)
     scheduler = Scheduler(manager, max_num_seqs=2, max_num_batched_tokens=3, policy="mixed")
@@ -310,3 +347,125 @@ def test_decode_frees_a_partial_prefill_before_preempting_running_sequences():
     assert scheduled == [a] and a.status == SequenceStatus.RUNNING
     assert b.block_table == [] and b.num_cached_tokens == 0
     assert list(scheduler.waiting) == [b]
+
+
+def _shared(budget=8, policy="mixed", **kwargs):
+    manager = BlockManager(num_blocks=32, block_size=4, enable_prefix_cache=False)
+    return Scheduler(
+        manager, max_num_seqs=4, max_num_batched_tokens=budget, policy=policy, fill_prefill_budget=True,
+        share_prefill_budget=True, **kwargs,
+    )
+
+
+def _chunks(scheduler):
+    scheduled, _ = scheduler.schedule()
+    chunks = [(seq.seq_id, seq.is_prefill, seq.num_scheduled_tokens) for seq in scheduled]
+    scheduler.postprocess(scheduled, [7] * len(scheduled))
+    return chunks
+
+
+def test_a_long_first_prompt_shares_the_step_with_the_prompts_behind_it():
+    scheduler = _shared()
+    a, b, c = _seq([1] * 20), _seq([2] * 3), _seq([3] * 10)
+    for seq in (a, b, c):
+        scheduler.add(seq)
+    # Half for a; b whole; c's first token uses the budget up.
+    assert _chunks(scheduler) == [(a.seq_id, True, 4), (b.seq_id, True, 3), (c.seq_id, True, 1)]
+    # b decodes; a takes half of the 7 left, c the rest.
+    assert _chunks(scheduler) == [(b.seq_id, False, 1), (a.seq_id, True, 3), (c.seq_id, True, 4)]
+    assert (a.num_cached_tokens, c.num_cached_tokens) == (7, 5)
+
+
+def test_a_prompt_with_nothing_behind_it_takes_the_whole_budget():
+    scheduler = _shared()
+    a = _seq([1] * 20)
+    scheduler.add(a)
+    assert _chunks(scheduler) == [(a.seq_id, True, 8)]
+    # A short first prompt is not cut either.
+    scheduler = _shared()
+    a, b = _seq([1] * 4), _seq([2] * 20)
+    scheduler.add(a)
+    scheduler.add(b)
+    assert _chunks(scheduler) == [(a.seq_id, True, 4), (b.seq_id, True, 4)]
+
+
+def test_what_the_prompts_behind_leave_goes_back_to_the_first():
+    scheduler = _shared()
+    a, b = _seq([1] * 20), _seq([2] * 2)
+    scheduler.add(a)
+    scheduler.add(b)
+    assert _chunks(scheduler) == [(a.seq_id, True, 6), (b.seq_id, True, 2)]
+    assert list(scheduler.waiting) == [a] and a.num_cached_tokens == 6
+
+    # The part that comes back may finish the first prompt: it then runs, and samples.
+    scheduler = _shared()
+    a, b = _seq([1] * 9), _seq([2] * 1)
+    scheduler.add(a)
+    scheduler.add(b)
+    assert _chunks(scheduler) == [(a.seq_id, True, 7), (b.seq_id, True, 1)]
+    c = _seq([3] * 1)
+    scheduler.add(c)
+    scheduled, has_prefill = scheduler.schedule()  # b decodes: 7 left, a's last 2 fit whole
+    assert has_prefill and [(seq, seq.num_scheduled_tokens) for seq in scheduled] == [(b, 1), (a, 2), (c, 1)]
+    scheduler.postprocess(scheduled, [7, 7, 7])
+    scheduler = _shared(budget=8)
+    a, b = _seq([1] * 6), _seq([2] * 1)
+    scheduler.add(a)
+    scheduler.add(b)
+    scheduled, has_prefill = scheduler.schedule()  # a fits in the budget: not cut
+    assert has_prefill and [(seq, seq.num_scheduled_tokens) for seq in scheduled] == [(a, 6), (b, 1)]
+    assert not scheduler.waiting and a.status == b.status == SequenceStatus.RUNNING
+    assert scheduler.postprocess(scheduled, [8, 9]) == [(a, 8), (b, 9)]
+
+
+def test_a_prompt_that_cannot_be_admitted_leaves_the_first_its_budget():
+    """The one behind has no room (max_num_seqs): nothing is given up for it."""
+    manager = BlockManager(num_blocks=32, block_size=4, enable_prefix_cache=False)
+    scheduler = Scheduler(
+        manager, max_num_seqs=1, max_num_batched_tokens=8, policy="mixed", fill_prefill_budget=True,
+        share_prefill_budget=True,
+    )
+    a, b = _seq([1] * 20), _seq([2] * 3)
+    scheduler.add(a)
+    scheduler.add(b)
+    assert _chunks(scheduler) == [(a.seq_id, True, 8)]
+
+
+def test_sharing_is_off_by_default():
+    manager = BlockManager(num_blocks=32, block_size=4, enable_prefix_cache=False)
+    scheduler = Scheduler(manager, max_num_seqs=4, max_num_batched_tokens=8, policy="mixed", fill_prefill_budget=True)
+    a, b = _seq([1] * 20), _seq([2] * 3)
+    scheduler.add(a)
+    scheduler.add(b)
+    assert _chunks(scheduler) == [(a.seq_id, True, 8)]
+
+
+def _backlog(threshold, big, policy="mixed"):
+    manager = BlockManager(num_blocks=64, block_size=4, enable_prefix_cache=False)
+    return Scheduler(
+        manager, max_num_seqs=8, max_num_batched_tokens=8, policy=policy, fill_prefill_budget=True,
+        backlog_prefill_tokens=threshold, backlog_max_num_batched_tokens=big,
+    )
+
+
+@pytest.mark.parametrize("policy", ["mixed", "prefill_first"])
+def test_a_backlog_of_prompts_gets_the_larger_budget_until_it_shrinks(policy):
+    """NanoVLLMConfig.backlog_prefill_tokens: 30 prompt tokens waiting (>= 24)
+    take steps of 20; once fewer than 24 are left, steps of 8 again."""
+    scheduler = _backlog(24, 20, policy)
+    for _ in range(3):
+        scheduler.add(_seq([1] * 10, max_tokens=8))
+    first = _chunks(scheduler)
+    assert sum(n for _, prefill, n in first if prefill) == 20 and scheduler.backlog_steps == 1
+    # 10 tokens left: the usual budget, beside the two decode rows.
+    second = _chunks(scheduler)
+    assert sum(n for _, prefill, n in second if prefill) == (6 if policy == "mixed" else 8)
+    assert scheduler.backlog_steps == 1
+
+
+def test_without_a_backlog_setting_the_budget_never_grows():
+    for threshold, big in ((0, 20), (24, 0), (24, 8)):
+        scheduler = _backlog(threshold, big)
+        for _ in range(3):
+            scheduler.add(_seq([1] * 10))
+        assert sum(n for _, _, n in _chunks(scheduler)) == 8 and scheduler.backlog_steps == 0

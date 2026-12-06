@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="22" time="486.110" timestamp="2026-11-23T20:55:32.159855+00:00" hostname="dd25f3632c85"><testcase classname="tests.gpu.test_nano_vllm_qwen35_chunk_gpu" name="test_the_chunked_rule_is_the_rule_token_by_token[shape0-dtype0]" time="51.543" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_chunk_gpu" name="test_the_chunked_rule_is_the_rule_token_by_token[shape0-dtype1]" time="48.763" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_chunk_gpu" name="test_the_chunked_rule_is_the_rule_token_by_token[shape0-dtype2]" time="48.643" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_chunk_gpu" name="test_the_chunked_rule_is_the_rule_token_by_token[shape1-dtype0]" time="21.131" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_chunk_gpu" name="test_the_chunked_rule_is_the_rule_token_by_token[shape1-dtype1]" time="21.430" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_chunk_gpu" name="test_the_chunked_rule_is_the_rule_token_by_token[shape1-dtype2]" time="21.395" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_chunk_gpu" name="test_the_chunked_rule_is_the_rule_token_by_token[shape2-dtype0]" time="34.182" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_chunk_gpu" name="test_the_chunked_rule_is_the_rule_token_by_token[shape2-dtype1]" time="34.584" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_chunk_gpu" name="test_the_chunked_rule_is_the_rule_token_by_token[shape2-dtype2]" time="34.576" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_chunk_gpu" name="test_the_chunked_rule_is_the_rule_token_by_token[shape3-dtype0]" time="12.108" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_chunk_gpu" name="test_the_chunked_rule_is_the_rule_token_by_token[shape3-dtype1]" time="12.406" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_chunk_gpu" name="test_the_chunked_rule_is_the_rule_token_by_token[shape3-dtype2]" time="12.327" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_chunk_gpu" name="test_cuts_at_chunk_boundaries_leave_the_bits_of_one_launch[dtype0]" time="0.384" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_chunk_gpu" name="test_cuts_at_chunk_boundaries_leave_the_bits_of_one_launch[dtype1]" time="0.392" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_chunk_gpu" name="test_the_kernel_rejects_what_it_cannot_take" time="0.086" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_chunk_gpu" name="test_every_build_passes_the_check_at_load_at_the_9b_sizes[dtype0]" time="1.874" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_chunk_gpu" name="test_every_build_passes_the_check_at_load_at_the_9b_sizes[dtype1]" time="1.433" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_chunk_gpu" name="test_snapshots_through_the_chunked_rule[dtype0]" time="1.174" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_chunk_gpu" name="test_snapshots_through_the_chunked_rule[dtype1]" time="0.510" /><testcase classname="tests.gpu.test_nano_vllm_qwen35_chunk_gpu" name="test_a_model_with_the_chunked_rule[float32]" time="112.418"><failure message="AssertionError: assert False&#10;[+2 more lines; full report in element text]">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_chunk_gpu0/toy')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7c84e1dffe30&gt;
+dtype = 'float32'
+
+    @pytest.mark.parametrize("dtype", ["float32", "bfloat16"])
+    def test_a_model_with_the_chunked_rule(checkpoint, monkeypatch, dtype):
+        """tiny_qwen35.GROUPED_PREFILL (five prefill sequences, then eight beside
+        a decode row, some continuing) with the chunked rule for every prefill
+        step: the chunk argument and phases reach gdn_prefill, and the logits and
+        states are the token-by-token kernel's up to rounding."""
+        model = NanoQwen35ForCausalLM.from_pretrained(
+            checkpoint, device="cuda", dtype=dtype, attention_backend="torch", linear_backend="torch"
+        )
+        assert model.gdn_prefill_build is not None and model.gdn_chunk_build is None  # NANO_GDN_CHUNK unset
+        model.gdn_backend = model.gdn_prefill_backend = model.norm_backend = "triton"
+        model.fuse_backend = "torch"
+        model.gdn_rule_tiers = ()
+        want_cache, prompts, want = grouped_prefill(model, SIZES["vocab_size"], block_size=BLOCK_SIZE)
+        # Before watching: the check at load calls gdn_prefill too.
+        model.gdn_chunk_build = qwen35.verified_gdn_chunk_build(model.config, model.dtype, DEVICE)
+        model.gdn_chunk_min_tokens = 0
+        assert model.gdn_chunk_build is not None
+        seen = []
+    
+        def watching(proj, *args, **kwargs):
+            seen.append((kwargs.get("chunk"), kwargs.get("phases")))
+            return gdn_prefill(proj, *args, **kwargs)
+    
+        monkeypatch.setattr(qwen35, "gdn_prefill", watching)
+        cache, _, got = grouped_prefill(model, SIZES["vocab_size"], block_size=BLOCK_SIZE)
+        layers = len(model.config.linear_layers)
+        assert len(seen) == 2 * layers and all(chunk == model.gdn_chunk_build for chunk, _ in seen)
+        assert seen[0][1].tolist() == [0] * 5  # the first batch's sequences all start at 0
+    
+        def close(a, b):
+            if dtype == "float32":
+                torch.testing.assert_close(a.float(), b.float(), atol=5e-3, rtol=5e-3)
+            else:
+                assert (a.float() - b.float()).abs().mean() &lt; 0.05 * b.float().std()
+    
+        for slot in prompts:
+            close(got[slot], want[slot])
+            assert (got[slot].argmax(-1) == want[slot].argmax(-1)).float().mean() &gt; 0.9
+        for layer in range(layers):
+            close(cache.recurrent_states[layer][:-1], want_cache.recurrent_states[layer][:-1])
+&gt;           assert torch.equal(cache.conv_states[layer][:-1], want_cache.conv_states[layer][:-1])
+E           AssertionError: assert False
+E            +  where False = &lt;built-in method equal of type object at 0x7c8552ff2640&gt;(tensor([[[-4.5743e+00, -2.0770e+00,  1.9983e+00],\n         [-5.8241e+00, -7.5689e+00, -2.3380e+00],\n         [ 6.7770e...\n         [ 0.0000e+00,  0.0000e+00,  7.4836e+00],\n         [ 0.0000e+00,  0.0000e+00, -5.5386e+00]]], device='cuda:0'), tensor([[[-4.5743e+00, -2.0770e+00,  1.9983e+00],\n         [-5.8241e+00, -7.5689e+00, -2.3380e+00],\n         [ 6.7769e...\n         [ 0.0000e+00,  0.0000e+00,  7.4836e+00],\n         [ 0.0000e+00,  0.0000e+00, -5.5386e+00]]], device='cuda:0'))
+E            +    where &lt;built-in method equal of type object at 0x7c8552ff2640&gt; = torch.equal
+
+tests/gpu/test_nano_vllm_qwen35_chunk_gpu.py:290: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_chunk_gpu" name="test_a_model_with_the_chunked_rule[bfloat16]" time="12.277"><failure message="AssertionError: assert False&#10;[+2 more lines; full report in element text]">checkpoint = PosixPath('/tmp/pytest-of-root/pytest-0/qwen35_chunk_gpu0/toy')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7c84e1c48200&gt;
+dtype = 'bfloat16'
+
+    @pytest.mark.parametrize("dtype", ["float32", "bfloat16"])
+    def test_a_model_with_the_chunked_rule(checkpoint, monkeypatch, dtype):
+        """tiny_qwen35.GROUPED_PREFILL (five prefill sequences, then eight beside
+        a decode row, some continuing) with the chunked rule for every prefill
+        step: the chunk argument and phases reach gdn_prefill, and the logits and
+        states are the token-by-token kernel's up to rounding."""
+        model = NanoQwen35ForCausalLM.from_pretrained(
+            checkpoint, device="cuda", dtype=dtype, attention_backend="torch", linear_backend="torch"
+        )
+        assert model.gdn_prefill_build is not None and model.gdn_chunk_build is None  # NANO_GDN_CHUNK unset
+        model.gdn_backend = model.gdn_prefill_backend = model.norm_backend = "triton"
+        model.fuse_backend = "torch"
+        model.gdn_rule_tiers = ()
+        want_cache, prompts, want = grouped_prefill(model, SIZES["vocab_size"], block_size=BLOCK_SIZE)
+        # Before watching: the check at load calls gdn_prefill too.
+        model.gdn_chunk_build = qwen35.verified_gdn_chunk_build(model.config, model.dtype, DEVICE)
+        model.gdn_chunk_min_tokens = 0
+        assert model.gdn_chunk_build is not None
+        seen = []
+    
+        def watching(proj, *args, **kwargs):
+            seen.append((kwargs.get("chunk"), kwargs.get("phases")))
+            return gdn_prefill(proj, *args, **kwargs)
+    
+        monkeypatch.setattr(qwen35, "gdn_prefill", watching)
+        cache, _, got = grouped_prefill(model, SIZES["vocab_size"], block_size=BLOCK_SIZE)
+        layers = len(model.config.linear_layers)
+        assert len(seen) == 2 * layers and all(chunk == model.gdn_chunk_build for chunk, _ in seen)
+        assert seen[0][1].tolist() == [0] * 5  # the first batch's sequences all start at 0
+    
+        def close(a, b):
+            if dtype == "float32":
+                torch.testing.assert_close(a.float(), b.float(), atol=5e-3, rtol=5e-3)
+            else:
+                assert (a.float() - b.float()).abs().mean() &lt; 0.05 * b.float().std()
+    
+        for slot in prompts:
+            close(got[slot], want[slot])
+            assert (got[slot].argmax(-1) == want[slot].argmax(-1)).float().mean() &gt; 0.9
+        for layer in range(layers):
+            close(cache.recurrent_states[layer][:-1], want_cache.recurrent_states[layer][:-1])
+&gt;           assert torch.equal(cache.conv_states[layer][:-1], want_cache.conv_states[layer][:-1])
+E           AssertionError: assert False
+E            +  where False = &lt;built-in method equal of type object at 0x7c8552ff2640&gt;(tensor([[[-4.5312, -2.0469,  1.9766],\n         [-5.8125, -7.5625, -2.3438],\n         [ 0.1240,  1.4609, -3.1250],\n    ...],\n         [ 0.0000,  0.0000,  7.7188],\n         [ 0.0000,  0.0000, -5.6875]]], device='cuda:0', dtype=torch.bfloat16), tensor([[[-4.5312, -2.0000,  1.9844],\n         [-5.8125, -7.5625, -2.3750],\n         [ 0.0811,  1.4688, -3.1250],\n    ...],\n         [ 0.0000,  0.0000,  7.7188],\n         [ 0.0000,  0.0000, -5.7500]]], device='cuda:0', dtype=torch.bfloat16))
+E            +    where &lt;built-in method equal of type object at 0x7c8552ff2640&gt; = torch.equal
+
+tests/gpu/test_nano_vllm_qwen35_chunk_gpu.py:290: AssertionError</failure></testcase><testcase classname="tests.gpu.test_nano_vllm_qwen35_chunk_gpu" name="test_a_model_loads_the_chunked_rule_only_when_asked" time="0.138" /></testsuite></testsuites>

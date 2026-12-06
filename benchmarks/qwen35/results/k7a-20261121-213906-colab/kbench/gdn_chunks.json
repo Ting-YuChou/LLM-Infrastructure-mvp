@@ -1,0 +1,54 @@
+[
+  {
+    "sequences": 1,
+    "tokens": 1024,
+    "conv1d_ms": 0.185,
+    "conv_taps_ms": 0.221,
+    "conv_taps_max_diff": 0.062,
+    "inputs_ms": 0.415,
+    "chunks_ms": 3.037,
+    "chunks_tf32_ms": 2.468,
+    "chunks_tf32_max_diff": 0.001,
+    "two_solves_ms": 0.576,
+    "one_solve_ms": 0.553
+  },
+  {
+    "sequences": 2,
+    "tokens": 1024,
+    "conv1d_ms": 0.355,
+    "conv_taps_ms": 0.433,
+    "conv_taps_max_diff": 0.062,
+    "inputs_ms": 0.787,
+    "chunks_ms": 4.407,
+    "chunks_tf32_ms": 2.909,
+    "chunks_tf32_max_diff": 0.0,
+    "two_solves_ms": 0.867,
+    "one_solve_ms": 0.843
+  },
+  {
+    "sequences": 8,
+    "tokens": 1024,
+    "conv1d_ms": 1.088,
+    "conv_taps_ms": 1.39,
+    "conv_taps_max_diff": 0.062,
+    "inputs_ms": 2.436,
+    "chunks_ms": 12.466,
+    "chunks_tf32_ms": 9.296,
+    "chunks_tf32_max_diff": 0.001,
+    "two_solves_ms": 3.321,
+    "one_solve_ms": 3.295
+  },
+  {
+    "sequences": 64,
+    "tokens": 128,
+    "conv1d_ms": 1.118,
+    "conv_taps_ms": 1.392,
+    "conv_taps_max_diff": 0.062,
+    "inputs_ms": 2.438,
+    "chunks_ms": 11.996,
+    "chunks_tf32_ms": 9.274,
+    "chunks_tf32_max_diff": 0.0,
+    "two_solves_ms": 3.321,
+    "one_solve_ms": 3.294
+  }
+]

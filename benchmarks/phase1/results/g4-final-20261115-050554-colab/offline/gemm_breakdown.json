@@ -1,0 +1,78 @@
+{
+ "nano_b1": {
+  "qkv": {
+   "n": 1984,
+   "median_us": 12.16
+  },
+  "o_proj": {
+   "n": 1984,
+   "median_us": 9.312
+  },
+  "gate_up": {
+   "n": 1984,
+   "median_us": 43.072
+  },
+  "down": {
+   "n": 1984,
+   "median_us": 23.712
+  },
+  "sum_us": 88.256
+ },
+ "vllm_awq_b1": {
+  "qkv": {
+   "n": 1024,
+   "median_us": 13.921
+  },
+  "o_proj": {
+   "n": 1024,
+   "median_us": 9.952
+  },
+  "gate_up": {
+   "n": 1024,
+   "median_us": 44.704
+  },
+  "down": {
+   "n": 1024,
+   "median_us": 24.033
+  },
+  "sum_us": 92.61
+ },
+ "nano_b64": {
+  "qkv": {
+   "n": 1984,
+   "median_us": 21.665
+  },
+  "o_proj": {
+   "n": 1984,
+   "median_us": 17.408
+  },
+  "gate_up": {
+   "n": 1984,
+   "median_us": 55.552
+  },
+  "down": {
+   "n": 1984,
+   "median_us": 35.744
+  },
+  "sum_us": 130.369
+ },
+ "vllm_awq_b64": {
+  "qkv": {
+   "n": 1024,
+   "median_us": 20.48
+  },
+  "o_proj": {
+   "n": 1024,
+   "median_us": 17.472
+  },
+  "gate_up": {
+   "n": 1024,
+   "median_us": 55.296
+  },
+  "down": {
+   "n": 1024,
+   "median_us": 35.232
+  },
+  "sum_us": 128.48
+ }
+}

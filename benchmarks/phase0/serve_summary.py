@@ -59,7 +59,7 @@ def main() -> None:
         summary["in_tok"] = slim.get("total_input_tokens")
         summary["out_tok"] = slim.get("total_output_tokens")
     for metric in ("ttft", "tpot", "itl", "e2el"):
-        for stat in ("median", "p90", "p99", "p99.9", "p100"):
+        for stat in ("mean", "median", "p90", "p99", "p99.9", "p100"):
             value = slim.get(f"{stat}_{metric}_ms")
             if value is not None:
                 summary[f"{metric}_{'p50' if stat == 'median' else stat}_ms"] = round(value, 2)

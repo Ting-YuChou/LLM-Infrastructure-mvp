@@ -49,6 +49,17 @@ class Scheduler:
     only up to that cycle's drafts, so the row's KV slots reach as many
     positions further, and a row whose sequence the cycle in flight turns
     out to finish is discarded when it lands.
+
+    A step's prefill chunks: the first waiting prompt gets as much of the
+    budget as it needs. With ``fill_prefill_budget`` every later prompt
+    does too, so the last one may be a partial chunk and the budget is
+    used up (vLLM's chunked prefill); without it the step stops at the
+    first later prompt that does not fit whole. With
+    ``share_prefill_budget`` a first prompt longer than the budget takes
+    at most half of it while others wait behind it, and what they leave
+    goes back to it: a short prompt is not held up for the steps a long one takes, and
+    two long ones advance side by side (a kernel that walks a sequence
+    token by token takes two in the time of one).
     """
 
     def __init__(
@@ -59,6 +70,10 @@ class Scheduler:
         policy: str = "prefill_first",
         num_draft_tokens: int = 0,
         chain_cycles: bool = False,
+        fill_prefill_budget: bool = False,
+        share_prefill_budget: bool = False,
+        backlog_prefill_tokens: int = 0,
+        backlog_max_num_batched_tokens: int = 0,
     ) -> None:
         if policy not in SCHEDULING_POLICIES:
             raise ValueError(f"scheduling policy must be one of {SCHEDULING_POLICIES}")
@@ -66,6 +81,14 @@ class Scheduler:
         self.max_num_seqs = max(1, max_num_seqs)
         self.max_num_batched_tokens = max(1, max_num_batched_tokens)
         self.policy = policy
+        self.fill_prefill_budget = fill_prefill_budget
+        self.share_prefill_budget = share_prefill_budget
+        # NanoVLLMConfig.backlog_prefill_tokens: past that many prompt tokens
+        # waiting, a step's budget is the larger backlog one (0: never).
+        self.backlog_prefill_tokens = backlog_prefill_tokens
+        self.backlog_max_num_batched_tokens = backlog_max_num_batched_tokens
+        self.backlog_steps = 0  # steps scheduled on the backlog budget
+        self.num_preemptions = 0  # running sequences sent back to recompute (preempt())
         self.num_draft_tokens = num_draft_tokens  # the most a step drafts per row
         self.step_draft_tokens = num_draft_tokens  # what the step being scheduled does
         # KV slots a sequence may need past its last token: a cycle's
@@ -119,17 +142,32 @@ class Scheduler:
         if not 0 <= draft_tokens <= self.num_draft_tokens:
             raise ValueError(f"a step drafts 0 to {self.num_draft_tokens} tokens per row")
         self.step_draft_tokens = draft_tokens
+        budget = self._step_budget()
         if self.policy == "mixed":
             decodes = self._schedule_decode()
             prefills = self._schedule_prefill(
-                token_budget=self.max_num_batched_tokens - len(decodes) * (draft_tokens + 1),
+                token_budget=budget - len(decodes) * (draft_tokens + 1),
                 seq_budget=self.max_num_seqs - len(decodes),
             )
             return decodes + prefills, bool(prefills)
-        prefill_batch = self._schedule_prefill()
+        prefill_batch = self._schedule_prefill(token_budget=budget)
         if prefill_batch:
             return prefill_batch, True
         return self._schedule_decode(), False
+
+    def _step_budget(self) -> int:
+        """max_num_batched_tokens, or the backlog budget while the waiting
+        prompts have at least backlog_prefill_tokens tokens left to compute
+        (cached prefixes not known yet count as computed later)."""
+        if self.backlog_prefill_tokens <= 0 or self.backlog_max_num_batched_tokens <= self.max_num_batched_tokens:
+            return self.max_num_batched_tokens
+        waiting = 0
+        for seq in self.waiting:
+            waiting += seq.num_tokens - seq.num_cached_tokens
+            if waiting >= self.backlog_prefill_tokens:
+                self.backlog_steps += 1
+                return self.backlog_max_num_batched_tokens
+        return self.max_num_batched_tokens
 
     def postprocess(
         self, seqs: list[Sequence], token_ids: list[int], is_prefill: bool = False
@@ -243,6 +281,7 @@ class Scheduler:
             self.waiting.remove(seq)
 
     def preempt(self, seq: Sequence) -> None:
+        self.num_preemptions += 1
         seq.status = SequenceStatus.WAITING
         seq.is_prefill = True
         self.block_manager.deallocate(seq)
@@ -272,6 +311,7 @@ class Scheduler:
         seq_budget = self.max_num_seqs if seq_budget is None else seq_budget
         scheduled: list[Sequence] = []
         num_batched_tokens = 0
+        held: Optional[Sequence] = None  # the first prompt, cut to half the budget
         for seq in list(self.waiting):
             if len(scheduled) >= seq_budget:
                 break
@@ -296,13 +336,21 @@ class Scheduler:
                 cached_blocks = 0
                 num_tokens = seq.num_tokens - seq.num_cached_tokens
 
-            if remaining < num_tokens and scheduled:
+            if remaining < num_tokens and scheduled and not self.fill_prefill_budget:
                 break
 
             if not seq.block_table:
                 self.block_manager.allocate(seq, cached_blocks)
 
             seq.num_scheduled_tokens = min(num_tokens, remaining)
+            half = max(1, token_budget // 2)
+            if (
+                # Only a prompt this step would not finish anyway: the cut then costs it no step now.
+                self.share_prefill_budget and not scheduled and num_tokens > remaining > half
+                and any(other is not seq and not other.num_inflight for other in self.waiting)
+            ):
+                seq.num_scheduled_tokens = half
+                held = seq
             seq.is_prefill = True
             num_batched_tokens += seq.num_scheduled_tokens
             if seq.num_cached_tokens + seq.num_scheduled_tokens == seq.num_tokens:
@@ -310,6 +358,18 @@ class Scheduler:
                 self.waiting.remove(seq)
                 self.running.append(seq)
             scheduled.append(seq)
+        if held is not None:
+            # What the prompts behind it did not take.
+            spare = min(
+                token_budget - num_batched_tokens,
+                held.num_tokens - held.num_cached_tokens - held.num_scheduled_tokens,
+            )
+            if spare > 0:
+                held.num_scheduled_tokens += spare
+                if held.num_cached_tokens + held.num_scheduled_tokens == held.num_tokens:
+                    held.status = SequenceStatus.RUNNING
+                    self.waiting.remove(held)
+                    self.running.append(held)
         return scheduled
 
     def _schedule_decode(self) -> list[Sequence]:

@@ -624,7 +624,13 @@ __global__ void __launch_bounds__(kThreads) gemm_w4a16_wide_kernel(
 // separate launches would each read all of it from DRAM.
 constexpr int kTiledThreads = 256;
 constexpr int kTiledWarps = kTiledThreads / 32;
-constexpr int kTiledStages = 4;
+constexpr int kTiledStages = 4;  // at most; fewer where the shared memory per block is smaller
+// The opt-in dynamic shared memory per block: the A100's 163 KB unless the
+// build says otherwise (cuda_ext.py passes the device's, e.g. 99 KB on sm_120).
+#ifndef NANO_MAX_SMEM_BYTES
+#define NANO_MAX_SMEM_BYTES (163 * 1024)
+#endif
+constexpr int kMaxSmemBytes = NANO_MAX_SMEM_BYTES;
 constexpr int kTiledMaxChunkRows = 64;  // 16 MT for the largest MT built
 constexpr int kTiledMaxRows = 512;      // rows per launch: up to 8 chunks
 
@@ -676,13 +682,20 @@ struct TiledShape {
   static constexpr int kZWords = kGroups * kCols * 4;               // and of zero points (8 bytes a lane)
   static constexpr int kStageBytes = kABytes + 16 * (kBWords + kSWords + kZWords);
   static constexpr int kTileStride = TILE_N + 8;  // fp32 slice tile row; the pad spreads banks
-  static constexpr int kTileOffset = kTiledStages * kStageBytes;
   // The fp32 slice tile, and when they fit (kParallel) one per warp of a
   // column but the last: those warps store their sums at once and the last
   // adds them and its own into the first. Then the last-arrival flag and the
   // trace build's stamps.
   static constexpr int kPartFloats = kRows * kTileStride;
-  static constexpr int kMaxSmem = 163 * 1024;  // A100's opt-in limit per block
+  static constexpr int kMaxSmem = kMaxSmemBytes;
+  // As many stages (up to kTiledStages, at least 2) as fit next to one slice
+  // tile; every shape takes 4 on the A100. kFits is false when not even 2 do.
+  static constexpr int kFixedBytes = kPartFloats * 4 + 16 + kTraceEvents * 8;
+  static constexpr int kStages = kTiledStages * kStageBytes + kFixedBytes <= kMaxSmem ? kTiledStages
+                                 : 3 * kStageBytes + kFixedBytes <= kMaxSmem          ? 3
+                                                                                      : 2;
+  static constexpr bool kFits = kStages * kStageBytes + kFixedBytes <= kMaxSmem;
+  static constexpr int kTileOffset = kStages * kStageBytes;
   // Not at MT 3-4: at the 255-register limit the main loop came out 5% slower
   // per tile with it (trace, run down-d2c), more than the barriers saved.
   static constexpr bool kParallel = MT <= 2 && kWarpsPerCol >= 3 &&
@@ -693,7 +706,7 @@ struct TiledShape {
   // Otherwise, at the last slice end, one fp32 tile per warp laid over the drained stages.
   static constexpr bool kSpreadFits = !kParallel && kWarpsPerCol * kPartFloats * 4 <= kTileOffset;
   static_assert(kStageBytes % 128 == 0, "stages start on 128-byte lines");
-  static_assert(kSmemBytes <= kMaxSmem, "shared memory per block");
+  static_assert(!kFits || kSmemBytes <= kMaxSmem, "shared memory per block");
   static_assert(kKRows % kWarpsPerCol == 0 && kRowsPerWarp >= 1, "the warps of a column split the k16 rows");
   static_assert(kAChunks >= 8, "the x swizzle spans 8 chunks");
   static_assert(kBWords % kTiledThreads == 0 && kSWords + kZWords <= kTiledThreads, "whole cp.async rounds");
@@ -784,7 +797,7 @@ __global__ void __launch_bounds__(kTiledThreads, 1) gemm_w4a16_tiled_kernel(
   // Rows m .. 16 MT - 1 of x are never loaded: zero them once in every stage.
   {
     const int pad = (Sh::kRows - m) * Sh::kAChunks;
-    for (int i = tid; i < kTiledStages * pad; i += kTiledThreads)
+    for (int i = tid; i < Sh::kStages * pad; i += kTiledThreads)
       reinterpret_cast<uint4*>(stage(i / pad))[m * Sh::kAChunks + i % pad] = make_uint4(0, 0, 0, 0);
   }
 
@@ -1090,8 +1103,8 @@ __global__ void __launch_bounds__(kTiledThreads, 1) gemm_w4a16_tiled_kernel(
   // and fetches that stage's first row, so stage changes leave no bubble.
   zero_acc();
 #pragma unroll
-  for (int s = 0; s < kTiledStages - 1; ++s) load_next(s);
-  cp_async_wait<kTiledStages - 2>();
+  for (int s = 0; s < Sh::kStages - 1; ++s) load_next(s);
+  cp_async_wait<Sh::kStages - 2>();
   __syncthreads();
   mark(kTraceClkFirst);
   uint32_t a_cur[MT][4], a_nxt[MT][4];
@@ -1111,7 +1124,7 @@ __global__ void __launch_bounds__(kTiledThreads, 1) gemm_w4a16_tiled_kernel(
   int slice = begin / k_tiles;
   int kr = begin - slice * k_tiles;
   for (int t = begin; t < end; ++t) {
-    const int s_next = s + 1 == kTiledStages ? 0 : s + 1;
+    const int s_next = s + 1 == Sh::kStages ? 0 : s + 1;
     // A warp's rows of a stage share one group.
     uint32_t zp_tile[8];
     if constexpr (kTileZeros) zero_pairs<T>(zw_cur, zp_tile);
@@ -1120,8 +1133,8 @@ __global__ void __launch_bounds__(kTiledThreads, 1) gemm_w4a16_tiled_kernel(
       if (rr + 1 < R) {
         fetch(s, row0 + rr + 1, a_nxt, b_nxt);
       } else {
-        load_next(s == 0 ? kTiledStages - 1 : s - 1);  // the stage of tile t - 1, read by everyone
-        cp_async_wait<kTiledStages - 2>();             // tile t + 1 has landed
+        load_next(s == 0 ? Sh::kStages - 1 : s - 1);  // the stage of tile t - 1, read by everyone
+        cp_async_wait<Sh::kStages - 2>();             // tile t + 1 has landed
         __syncthreads();
         // Past the last tile this reads a stale stage, unused: unconditional,
         // the double buffer needs no register copies around the branch.
@@ -1196,11 +1209,15 @@ struct LargeShape {
   static constexpr int kSWords = kCols * 8;  // a stage's k rows share one scale group
   static constexpr int kZWords = kCols * 4;
   static constexpr int kStageBytes = kABytes + 16 * (kBWords + kSWords + kZWords);
-  static constexpr int kFlagOffset = kLargeStages * kStageBytes;
+  static constexpr int kStages = kLargeStages * kStageBytes + 16 <= kMaxSmemBytes ? kLargeStages
+                                 : 3 * kStageBytes + 16 <= kMaxSmemBytes          ? 3
+                                                                                  : 2;
+  static constexpr bool kFits = kStages * kStageBytes + 16 <= kMaxSmemBytes;
+  static constexpr int kFlagOffset = kStages * kStageBytes;
   static constexpr int kSmemBytes = kFlagOffset + 16;
   static_assert(WM * WN == kTiledWarps, "eight warps");
   static_assert(kStageBytes % 128 == 0, "stages start on 128-byte lines");
-  static_assert(kSmemBytes <= 163 * 1024, "shared memory per block");
+  static_assert(!kFits || kSmemBytes <= kMaxSmemBytes, "shared memory per block");
   static_assert((kRows * kAChunks) % kTiledThreads == 0 && kBWords % kTiledThreads == 0 &&
                     kSWords + kZWords <= kTiledThreads,
                 "whole cp.async rounds");
@@ -1251,7 +1268,7 @@ __global__ void __launch_bounds__(kTiledThreads, 1) gemm_w4a16_large_kernel(
   // Rows m .. kRows - 1 of x are never loaded: zero them once in every stage.
   {
     const int pad = (Sh::kRows - m) * Sh::kAChunks;
-    for (int i = tid; i < kLargeStages * pad; i += kTiledThreads)
+    for (int i = tid; i < Sh::kStages * pad; i += kTiledThreads)
       reinterpret_cast<uint4*>(stage(i / pad))[m * Sh::kAChunks + i % pad] = make_uint4(0, 0, 0, 0);
   }
 
@@ -1427,8 +1444,8 @@ __global__ void __launch_bounds__(kTiledThreads, 1) gemm_w4a16_large_kernel(
   // warp running ahead never overwrites a stage still being read.
   zero_acc();
 #pragma unroll
-  for (int s = 0; s < kLargeStages - 1; ++s) load_next(s);
-  cp_async_wait<kLargeStages - 2>();
+  for (int s = 0; s < Sh::kStages - 1; ++s) load_next(s);
+  cp_async_wait<Sh::kStages - 2>();
   __syncthreads();
   int s = 0;
   int slice = begin / k_tiles;
@@ -1443,13 +1460,13 @@ __global__ void __launch_bounds__(kTiledThreads, 1) gemm_w4a16_large_kernel(
       uint4 bw;
       fetch(s, rr, af, bw);
       if (rr + 1 == Sh::kKRows) {
-        load_next(s == 0 ? kLargeStages - 1 : s - 1);  // the stage of tile t - 1, read by everyone
-        cp_async_wait<kLargeStages - 2>();             // tile t + 1 has landed
+        load_next(s == 0 ? Sh::kStages - 1 : s - 1);  // the stage of tile t - 1, read by everyone
+        cp_async_wait<Sh::kStages - 2>();             // tile t + 1 has landed
         __syncthreads();
       }
       mma_row(af, bw, sc, zp);
     }
-    s = s + 1 == kLargeStages ? 0 : s + 1;
+    s = s + 1 == Sh::kStages ? 0 : s + 1;
     if (kr == k_tiles - 1 && t != end - 1) {
       finish_slice(slice);
       zero_acc();
@@ -1704,6 +1721,10 @@ void launch_tiled(const torch::Tensor& x, const torch::Tensor& qweight, const to
                   const torch::Tensor& zeros, const torch::Tensor& counters, torch::Tensor& out, int grid,
                   const c10::optional<torch::Tensor>& trace, cudaStream_t stream) {
   using Sh = TiledShape<MT, TILE_K, TILE_N>;
+  if constexpr (!Sh::kFits) {
+    TORCH_CHECK(false, "gemm_w4a16_tiled: ", TILE_K, "x", TILE_N, " tiles at MT ", MT, " need more than the ",
+                kMaxSmemBytes, " bytes of shared memory per block this build targets");
+  } else {
   const int m = static_cast<int>(x.size(0));
   const int k = static_cast<int>(x.size(1));
   const int n = static_cast<int>(out.size(1));
@@ -1741,6 +1762,7 @@ void launch_tiled(const torch::Tensor& x, const torch::Tensor& qweight, const to
     TORCH_CHECK(false, "gemm_w4a16_tiled: the trace build is bf16 only");
   }
   C10_CUDA_KERNEL_LAUNCH_CHECK();
+  }
 }
 
 // m16 tiles per chunk of rows: up to 64 rows one chunk, past that the
@@ -1778,6 +1800,7 @@ void launch_large(const torch::Tensor& x, const torch::Tensor& qweight, const to
                   const torch::Tensor& zeros, const torch::Tensor& counters, torch::Tensor& out, int grid,
                   cudaStream_t stream) {
   using Sh = LargeShape<WM, WN>;
+  static_assert(Sh::kFits, "gemm_w4a16_large: shared memory per block");
   const auto kernel = gemm_w4a16_large_kernel<T, WM, WN>;
   static bool configured = false;  // once per instantiation; the first call runs before any capture
   if (!configured) {

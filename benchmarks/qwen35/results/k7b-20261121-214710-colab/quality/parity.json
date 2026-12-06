@@ -1,0 +1,19 @@
+{
+  "model": "Qwen3.5-9B",
+  "hf_class": "Qwen3_5ForConditionalGeneration",
+  "dtype": "bfloat16",
+  "positions": 2048,
+  "top1_agreement": 0.98779296875,
+  "max_abs_logit_diff": 8.4140625,
+  "mean_abs_logit_diff": 0.02290443144738674,
+  "kl_hf_to_nano": 0.0006425683386623859,
+  "hf_forward_s": 2.37,
+  "nano_forward_s": 4.74,
+  "greedy_tokens": 128,
+  "greedy_static_same_as_hf": 113,
+  "paged_triton_cuda_prefill_top1": 0.9947916865348816,
+  "paged_triton_cuda_decode_top1": 1.0,
+  "paged_triton_cuda_mean_abs_logit_diff": 0.024887211620807648,
+  "paged_triton_cuda_decode_mean_abs_logit_diff": 0.02448621392250061,
+  "greedy_engine_triton_cuda_same_as_static": 36
+}

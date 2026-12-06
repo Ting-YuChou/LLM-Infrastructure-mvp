@@ -1,0 +1,300 @@
+[
+  {
+    "kernel": "gdn_prefill",
+    "columns": 8,
+    "num_warps": 1,
+    "matches_fp32": true,
+    "matches_bf16": true
+  },
+  {
+    "kernel": "gdn_rule",
+    "rows": 16,
+    "num_warps": 2,
+    "movers": 1,
+    "slot_tokens": 16,
+    "matches_fp32": true,
+    "matches_bf16": true
+  },
+  {
+    "kernel": "gdn_rule",
+    "rows": 32,
+    "num_warps": 4,
+    "movers": 1,
+    "slot_tokens": 16,
+    "matches_fp32": true,
+    "matches_bf16": true
+  },
+  {
+    "kernel": "gdn_chunk",
+    "build": "fla",
+    "matches_fp32": "ValueError: FLA's kernels take the keys, values and outputs in bf16 or fp16, one dtype",
+    "matches_bf16": true
+  },
+  {
+    "kernel": "gdn_prefill",
+    "sequences": 1,
+    "tokens": 1024,
+    "inputs_ms": 0.117,
+    "rule_ms": {
+      "8:1": 1.093,
+      "cuda 16:2:1:16": 0.709,
+      "cuda 32:4:1:16": 0.804,
+      "chunk fla": 0.419,
+      "fla (vLLM)": 0.717
+    },
+    "chunk_vs_rule": {
+      "chunk fla": {
+        "out_mean": 0.003117,
+        "out_max": 0.67349,
+        "state_mean": 0.002641,
+        "state_max": 0.41625
+      }
+    },
+    "inputs_fla_ms": 0.115,
+    "fla_module": "vllm.third_party.flash_linear_attention.ops",
+    "fla_heads": "grouped",
+    "fla_vs_rule": {
+      "state_mean": 0.002641,
+      "state_max": 0.41625
+    },
+    "norm_ms": 0.046,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_prefill",
+    "sequences": 1,
+    "tokens": 2048,
+    "inputs_ms": 0.208,
+    "rule_ms": {
+      "8:1": 2.662,
+      "cuda 16:2:1:16": 1.791,
+      "cuda 32:4:1:16": 2.045,
+      "chunk fla": 0.502,
+      "fla (vLLM)": 0.721
+    },
+    "chunk_vs_rule": {
+      "chunk fla": {
+        "out_mean": 0.003113,
+        "out_max": 1.07672,
+        "state_mean": 0.002649,
+        "state_max": 0.26784
+      }
+    },
+    "inputs_fla_ms": 0.208,
+    "fla_module": "vllm.third_party.flash_linear_attention.ops",
+    "fla_heads": "grouped",
+    "fla_vs_rule": {
+      "state_mean": 0.002649,
+      "state_max": 0.26784
+    },
+    "norm_ms": 0.069,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_prefill",
+    "sequences": 1,
+    "tokens": 4352,
+    "inputs_ms": 0.406,
+    "rule_ms": {
+      "8:1": 5.502,
+      "cuda 16:2:1:16": 3.694,
+      "cuda 32:4:1:16": 4.206,
+      "chunk fla": 0.98,
+      "fla (vLLM)": 0.819
+    },
+    "chunk_vs_rule": {
+      "chunk fla": {
+        "out_mean": 0.00312,
+        "out_max": 1.0779,
+        "state_mean": 0.002656,
+        "state_max": 0.53231
+      }
+    },
+    "inputs_fla_ms": 0.402,
+    "fla_module": "vllm.third_party.flash_linear_attention.ops",
+    "fla_heads": "grouped",
+    "fla_vs_rule": {
+      "state_mean": 0.002656,
+      "state_max": 0.53231
+    },
+    "norm_ms": 0.128,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_prefill",
+    "sequences": 2,
+    "tokens": 2048,
+    "inputs_ms": 0.31,
+    "rule_ms": {
+      "8:1": 2.838,
+      "cuda 16:2:1:16": 2.985,
+      "cuda 32:4:1:16": 2.236,
+      "chunk fla": 0.771,
+      "fla (vLLM)": 0.752
+    },
+    "chunk_vs_rule": {
+      "chunk fla": {
+        "out_mean": 0.003115,
+        "out_max": 1.07835,
+        "state_mean": 0.002691,
+        "state_max": 0.66535
+      }
+    },
+    "inputs_fla_ms": 0.304,
+    "fla_module": "vllm.third_party.flash_linear_attention.ops",
+    "fla_heads": "grouped",
+    "fla_vs_rule": {
+      "state_mean": 0.002692,
+      "state_max": 0.66535
+    },
+    "norm_ms": 0.094,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_prefill",
+    "sequences": 2,
+    "tokens": 4352,
+    "inputs_ms": 0.63,
+    "rule_ms": {
+      "8:1": 6.07,
+      "cuda 16:2:1:16": 6.317,
+      "cuda 32:4:1:16": 4.737,
+      "chunk fla": 1.569,
+      "fla (vLLM)": 1.28
+    },
+    "chunk_vs_rule": {
+      "chunk fla": {
+        "out_mean": 0.003117,
+        "out_max": 1.07892,
+        "state_mean": 0.002675,
+        "state_max": 0.67965
+      }
+    },
+    "inputs_fla_ms": 0.621,
+    "fla_module": "vllm.third_party.flash_linear_attention.ops",
+    "fla_heads": "grouped",
+    "fla_vs_rule": {
+      "state_mean": 0.002675,
+      "state_max": 0.67965
+    },
+    "norm_ms": 0.203,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_prefill",
+    "sequences": 4,
+    "tokens": 2048,
+    "inputs_ms": 0.594,
+    "rule_ms": {
+      "8:1": 4.269,
+      "cuda 16:2:1:16": 7.824,
+      "cuda 32:4:1:16": 3.69,
+      "chunk fla": 1.531,
+      "fla (vLLM)": 1.225
+    },
+    "chunk_vs_rule": {
+      "chunk fla": {
+        "out_mean": 0.003112,
+        "out_max": 1.07738,
+        "state_mean": 0.002646,
+        "state_max": 0.64333
+      }
+    },
+    "inputs_fla_ms": 0.584,
+    "fla_module": "vllm.third_party.flash_linear_attention.ops",
+    "fla_heads": "grouped",
+    "fla_vs_rule": {
+      "state_mean": 0.002646,
+      "state_max": 0.64333
+    },
+    "norm_ms": 0.19,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_prefill",
+    "sequences": 8,
+    "tokens": 1024,
+    "inputs_ms": 0.596,
+    "rule_ms": {
+      "8:1": 4.016,
+      "cuda 16:2:1:16": 5.126,
+      "cuda 32:4:1:16": 3.723,
+      "chunk fla": 1.469,
+      "fla (vLLM)": 1.23
+    },
+    "chunk_vs_rule": {
+      "chunk fla": {
+        "out_mean": 0.003116,
+        "out_max": 1.61666,
+        "state_mean": 0.002648,
+        "state_max": 0.59722
+      }
+    },
+    "inputs_fla_ms": 0.583,
+    "fla_module": "vllm.third_party.flash_linear_attention.ops",
+    "fla_heads": "grouped",
+    "fla_vs_rule": {
+      "state_mean": 0.002648,
+      "state_max": 0.59722
+    },
+    "norm_ms": 0.191,
+    "finite": true
+  },
+  {
+    "kernel": "gdn_prefill",
+    "sequences": 16,
+    "tokens": 272,
+    "inputs_ms": 0.328,
+    "rule_ms": {
+      "8:1": 2.035,
+      "cuda 16:2:1:16": 2.778,
+      "cuda 32:4:1:16": 1.772,
+      "chunk fla": 0.869,
+      "fla (vLLM)": 0.773
+    },
+    "chunk_vs_rule": {
+      "chunk fla": {
+        "out_mean": 0.003114,
+        "out_max": 1.07784,
+        "state_mean": 0.002676,
+        "state_max": 0.57181
+      }
+    },
+    "inputs_fla_ms": 0.321,
+    "fla_module": "vllm.third_party.flash_linear_attention.ops",
+    "fla_heads": "grouped",
+    "fla_vs_rule": {
+      "state_mean": 0.002676,
+      "state_max": 0.57181
+    },
+    "norm_ms": 0.101,
+    "finite": true
+  },
+  {
+    "kernel": "fla_configs",
+    "fla_kkt_kernel": {
+      "BK": 32,
+      "num_warps": 4,
+      "num_stages": 3
+    },
+    "fla_solve_tril_kernel": {
+      "num_warps": 4,
+      "num_stages": 3
+    },
+    "fla_w_u_kernel": {
+      "num_warps": 4,
+      "num_stages": 3
+    },
+    "fla_states_kernel": {
+      "BV": 64,
+      "num_warps": 4,
+      "num_stages": 2
+    },
+    "fla_output_kernel": {
+      "BK": 128,
+      "BV": 128,
+      "num_warps": 4,
+      "num_stages": 3
+    }
+  }
+]
